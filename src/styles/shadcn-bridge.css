@@ -1,0 +1,36 @@
+/*
+ * shadcn theme variables -> DS Mezzo semantic tokens (tokens/mezzo.css, generated).
+ * Declared on :root and .dark so each var() re-resolves wherever .dark is applied.
+ * Only variables with a matching Kalka token are mapped here.
+ *
+ * No matching Kalka token, so deliberately left undefined (add Kalka tokens first):
+ *   --chart-1 ... --chart-5             no chart / data-viz palette in Kalka
+ *   --sidebar, --sidebar-foreground, --sidebar-primary, --sidebar-primary-foreground,
+ *   --sidebar-accent, --sidebar-accent-foreground, --sidebar-border, --sidebar-ring
+ *                                       no sidebar tokens in Kalka
+ */
+:root,
+.dark {
+  --background: var(--mz-bg-canvas);
+  --foreground: var(--mz-text-primary);
+  --card: var(--mz-bg-surface);
+  --card-foreground: var(--mz-text-primary);
+  --popover: var(--mz-bg-surface);
+  --popover-foreground: var(--mz-text-primary);
+  --primary: var(--mz-primary-default);
+  --primary-foreground: var(--mz-text-on-primary);
+  --secondary: var(--mz-secondary-default);
+  --secondary-foreground: var(--mz-text-on-secondary);
+  --muted: var(--mz-bg-subtle);
+  --muted-foreground: var(--mz-text-secondary);
+  /* shadcn's accent is the ghost/menu hover fill: Kalka's Tertiary button hover
+     uses primary/subtle with primary/text. */
+  --accent: var(--mz-primary-subtle);
+  --accent-foreground: var(--mz-primary-text);
+  --destructive: var(--mz-danger-default);
+  --border: var(--mz-border-default);
+  --input: var(--mz-border-field);
+  --ring: var(--mz-focus-ring);
+  /* Kalka control radius (radius/md). */
+  --radius: var(--mz-radius-md);
+}

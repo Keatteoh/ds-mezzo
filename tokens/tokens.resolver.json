@@ -1,0 +1,47 @@
+{
+  "version": "2025-11-01",
+  "sets": {
+    "Primitives": {
+      "sources": [
+        {
+          "$ref": "Primitives/Value.tokens.json"
+        }
+      ]
+    },
+    "Dimensions": {
+      "sources": [
+        {
+          "$ref": "Dimensions/Value.tokens.json"
+        }
+      ]
+    }
+  },
+  "modifiers": {
+    "Semantic": {
+      "contexts": {
+        "Light": [
+          {
+            "$ref": "Semantic/Light.tokens.json"
+          }
+        ],
+        "Dark": [
+          {
+            "$ref": "Semantic/Dark.tokens.json"
+          }
+        ]
+      },
+      "default": "Light"
+    }
+  },
+  "resolutionOrder": [
+    {
+      "$ref": "#/sets/Primitives"
+    },
+    {
+      "$ref": "#/modifiers/Semantic"
+    },
+    {
+      "$ref": "#/sets/Dimensions"
+    }
+  ]
+}
