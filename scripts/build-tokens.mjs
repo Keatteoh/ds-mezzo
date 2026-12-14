@@ -2,7 +2,7 @@
 // Kalka or Figma export (W3C DTCG): <tokenSource>/Primitives, Semantic/Light|Dark, Dimensions.
 // Hand-written: tokens/custom/motion.tokens.json, tokens/custom/typography.tokens.json.
 // The export's path is the single `config.tokenSource` line in package.json.
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import StyleDictionary from 'style-dictionary'
 import { formattedVariables } from 'style-dictionary/utils'
 
@@ -11,16 +11,57 @@ const SOURCE = pkg.config.tokenSource
 const OUTPUT = 'src/styles/mezzo.css'
 const HAND_WRITTEN = ['tokens/custom/motion.tokens.json', 'tokens/custom/typography.tokens.json']
 
+// Stop on an incomplete export: Style Dictionary skips missing files without an error.
+const tokenFiles = (collection) => {
+  const dir = `${SOURCE}/${collection}`
+  return existsSync(dir) ? readdirSync(dir).filter((file) => file.endsWith('.tokens.json')) : []
+}
+const problems = []
+for (const collection of ['Primitives', 'Dimensions']) {
+  const count = tokenFiles(collection).length
+  if (count !== 1) problems.push(`${SOURCE}/${collection}/ needs exactly one .tokens.json file, found ${count}`)
+}
+for (const mode of ['Light', 'Dark']) {
+  if (!tokenFiles('Semantic').includes(`${mode}.tokens.json`)) problems.push(`${SOURCE}/Semantic/${mode}.tokens.json is missing`)
+}
+if (!problems.length) {
+  const names = (node, path = []) => Object.entries(node).flatMap(([key, value]) => {
+    if (key.startsWith('$') || typeof value !== 'object' || value === null) return []
+    return '$value' in value ? [[...path, key].join('/')] : names(value, [...path, key])
+  })
+  const read = (mode) => new Set(names(JSON.parse(readFileSync(`${SOURCE}/Semantic/${mode}.tokens.json`, 'utf8'))))
+  const [light, dark] = [read('Light'), read('Dark')]
+  for (const name of light) if (!dark.has(name)) problems.push(`Semantic ${name} is in Light but not in Dark`)
+  for (const name of dark) if (!light.has(name)) problems.push(`Semantic ${name} is in Dark but not in Light`)
+}
+if (problems.length) {
+  console.error(`Tokens not built:\n${problems.map((problem) => `- ${problem}`).join('\n')}`)
+  process.exit(1)
+}
+
+// Figma variables have no units, so an export may type Dimensions as plain numbers.
+// Every Dimensions token is a px length, so read those numbers as px.
+const numbersToPx = (node) => {
+  if (typeof node !== 'object' || node === null) return
+  if (node.$type === 'number' && typeof node.$value === 'number') {
+    node.$type = 'dimension'
+    node.$value = { value: node.$value, unit: 'px' }
+    return
+  }
+  Object.values(node).forEach(numbersToPx)
+}
+
 // Every exported file repeats file-level $extensions (and the hand-written files a
 // $description), which Style Dictionary reports as collisions when it merges them.
 // Drop that file-level metadata; token-level $extensions and $descriptions are kept.
 StyleDictionary.registerParser({
   name: 'mezzo/strip-file-metadata',
   pattern: /\.json$/,
-  parser: ({ contents }) => {
+  parser: ({ contents, filePath }) => {
     const json = JSON.parse(contents)
     delete json.$extensions
     delete json.$description
+    if (filePath.replaceAll('\\', '/').includes('/Dimensions/')) numbersToPx(json)
     return json
   },
 })
