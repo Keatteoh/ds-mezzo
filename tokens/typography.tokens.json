@@ -1,0 +1,41 @@
+{
+  "$description": "DS Mezzo typography. Hand-written to pair with the Kalka font-size tokens (Dimensions): each size has its line height and default weight, from the Kalka Foundations type scale.",
+  "font": {
+    "family": {
+      "sans": { "$type": "fontFamily", "$value": ["Inter Variable", "Inter", "system-ui", "sans-serif"] }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": { "$value": 400 },
+      "medium": { "$value": 500 },
+      "semibold": { "$value": 600 },
+      "bold": { "$value": 700 }
+    },
+    "line-height": {
+      "$type": "dimension",
+      "$description": "Line height per font size, paired by name with font-size.*",
+      "xs": { "$value": { "value": 16, "unit": "px" } },
+      "sm": { "$value": { "value": 20, "unit": "px" } },
+      "md": { "$value": { "value": 24, "unit": "px" } },
+      "lg": { "$value": { "value": 28, "unit": "px" } },
+      "xl": { "$value": { "value": 28, "unit": "px" } },
+      "2xl": { "$value": { "value": 32, "unit": "px" } },
+      "3xl": { "$value": { "value": 36, "unit": "px" } },
+      "4xl": { "$value": { "value": 44, "unit": "px" } },
+      "5xl": { "$value": { "value": 56, "unit": "px" } }
+    },
+    "weight-for": {
+      "$type": "fontWeight",
+      "$description": "Default weight per font size, paired by name with font-size.*. Labels at sm use font.weight.semibold instead.",
+      "xs": { "$value": "{font.weight.medium}", "$description": "Caption" },
+      "sm": { "$value": "{font.weight.regular}", "$description": "Small" },
+      "md": { "$value": "{font.weight.regular}", "$description": "Body" },
+      "lg": { "$value": "{font.weight.regular}", "$description": "Body large" },
+      "xl": { "$value": "{font.weight.semibold}", "$description": "Title" },
+      "2xl": { "$value": "{font.weight.semibold}", "$description": "Heading 3" },
+      "3xl": { "$value": "{font.weight.bold}", "$description": "Heading 2" },
+      "4xl": { "$value": "{font.weight.bold}", "$description": "Heading 1" },
+      "5xl": { "$value": "{font.weight.bold}", "$description": "Display" }
+    }
+  }
+}

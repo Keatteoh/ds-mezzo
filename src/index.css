@@ -3,25 +3,13 @@
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/inter";
 @import "../tokens/mezzo.css";
+@import "./styles/shadcn-bridge.css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
     --font-heading: var(--font-sans);
-    --font-sans: 'Inter Variable', sans-serif;
-    --color-sidebar-ring: var(--sidebar-ring);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar: var(--sidebar);
-    --color-chart-5: var(--chart-5);
-    --color-chart-4: var(--chart-4);
-    --color-chart-3: var(--chart-3);
-    --color-chart-2: var(--chart-2);
-    --color-chart-1: var(--chart-1);
+    --font-sans: var(--mz-font-family-sans);
     --color-ring: var(--ring);
     --color-input: var(--input);
     --color-border: var(--border);
@@ -41,67 +29,28 @@
     --color-foreground: var(--foreground);
     --color-background: var(--background);
     /* DS Mezzo roles shadcn has no slot for */
-    --color-primary-hover: var(--mz-color-primary-hover);
-    --color-primary-pressed: var(--mz-color-primary-pressed);
-    --color-primary-subtle: var(--mz-color-primary-subtle);
-    --color-secondary-hover: var(--mz-color-secondary-hover);
-    --color-secondary-pressed: var(--mz-color-secondary-pressed);
-    --color-highlight: var(--mz-color-highlight-default);
-    --color-success: var(--mz-color-success-default);
-    --color-warning: var(--mz-color-warning-default);
-    --color-info: var(--mz-color-info-default);
-    --color-placeholder: var(--mz-color-text-placeholder);
-    --color-disabled: var(--mz-color-bg-disabled);
-    --color-disabled-foreground: var(--mz-color-text-disabled);
-    --color-field: var(--mz-color-border-field);
-    --color-field-hover: var(--mz-color-border-field-hover);
+    --color-primary-hover: var(--mz-primary-hover);
+    --color-primary-pressed: var(--mz-primary-pressed);
+    --color-primary-subtle: var(--mz-primary-subtle);
+    --color-secondary-hover: var(--mz-secondary-hover);
+    --color-secondary-pressed: var(--mz-secondary-pressed);
+    --color-highlight: var(--mz-highlight-default);
+    --color-success: var(--mz-success-default);
+    --color-warning: var(--mz-warning-default);
+    --color-info: var(--mz-info-default);
+    --color-placeholder: var(--mz-text-placeholder);
+    --color-disabled: var(--mz-bg-disabled);
+    --color-disabled-foreground: var(--mz-text-disabled);
+    --color-field: var(--mz-border-field);
+    --color-field-hover: var(--mz-border-field-hover);
     --height-control-sm: var(--mz-size-control-sm);
     --height-control: var(--mz-size-control-md);
     --height-control-lg: var(--mz-size-control-lg);
-    --radius-sm: calc(var(--radius) * 0.6);
-    --radius-md: calc(var(--radius) * 0.8);
-    --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) * 1.4);
-    --radius-2xl: calc(var(--radius) * 1.8);
-    --radius-3xl: calc(var(--radius) * 2.2);
-    --radius-4xl: calc(var(--radius) * 2.6);
-}
-
-:root {
-    /* shadcn slots mapped to DS Mezzo semantic tokens (tokens/mezzo.css).
-       Light values live in :root there, Dark values under .dark, so nothing is repeated here. */
-    --background: var(--mz-color-bg-canvas);
-    --foreground: var(--mz-color-text-primary);
-    --card: var(--mz-color-bg-surface);
-    --card-foreground: var(--mz-color-text-primary);
-    --popover: var(--mz-color-bg-surface);
-    --popover-foreground: var(--mz-color-text-primary);
-    --primary: var(--mz-color-primary-default);
-    --primary-foreground: var(--mz-color-text-on-primary);
-    --secondary: var(--mz-color-secondary-default);
-    --secondary-foreground: var(--mz-color-text-on-secondary);
-    --muted: var(--mz-color-bg-subtle);
-    --muted-foreground: var(--mz-color-text-secondary);
-    --accent: var(--mz-color-primary-subtle);
-    --accent-foreground: var(--mz-color-primary-text);
-    --destructive: var(--mz-color-danger-default);
-    --border: var(--mz-color-border-default);
-    --input: var(--mz-color-border-field);
-    --ring: var(--mz-color-focus-ring);
-    --chart-1: var(--mz-color-spruce-700);
-    --chart-2: var(--mz-color-bronze-500);
-    --chart-3: var(--mz-color-spruce-400);
-    --chart-4: var(--mz-color-bronze-700);
-    --chart-5: var(--mz-color-neutral-500);
-    --radius: 0.625rem; /* md = 8px, the Mezzo control radius */
-    --sidebar: var(--mz-color-bg-surface);
-    --sidebar-foreground: var(--mz-color-text-primary);
-    --sidebar-primary: var(--mz-color-primary-default);
-    --sidebar-primary-foreground: var(--mz-color-text-on-primary);
-    --sidebar-accent: var(--mz-color-primary-subtle);
-    --sidebar-accent-foreground: var(--mz-color-primary-text);
-    --sidebar-border: var(--mz-color-border-default);
-    --sidebar-ring: var(--mz-color-focus-ring);
+    /* Kalka radius scale. 2xl, 3xl and 4xl have no Kalka token and keep Tailwind's defaults. */
+    --radius-sm: var(--mz-radius-sm);
+    --radius-md: var(--mz-radius-md);
+    --radius-lg: var(--mz-radius-lg);
+    --radius-xl: var(--mz-radius-xl);
 }
 
 @layer base {

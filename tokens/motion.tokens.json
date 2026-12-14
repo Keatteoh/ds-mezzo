@@ -1,0 +1,14 @@
+{
+  "$description": "DS Mezzo motion. Hand-written (Kalka has no motion variables). Interface feedback stays at or under 300 ms; every animation also needs a prefers-reduced-motion fallback.",
+  "duration": {
+    "$type": "duration",
+    "fast": { "$value": { "value": 100, "unit": "ms" }, "$description": "Hover, press, focus, toggles" },
+    "base": { "$value": { "value": 200, "unit": "ms" }, "$description": "Menus, popovers, tooltips, field states" },
+    "slow": { "$value": { "value": 300, "unit": "ms" }, "$description": "Panels, dialogs, larger layout changes" }
+  },
+  "easing": {
+    "$type": "cubicBezier",
+    "standard": { "$value": [0.2, 0, 0, 1], "$description": "Default: starts fast, settles; for most state changes" },
+    "emphasized": { "$value": [0.05, 0.7, 0.1, 1], "$description": "Elements entering the screen; strong deceleration" }
+  }
+}
