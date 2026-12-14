@@ -1,5 +1,5 @@
 /*
- * shadcn theme variables -> DS Mezzo semantic tokens (tokens/mezzo.css, generated).
+ * shadcn theme variables -> DS Mezzo semantic tokens (src/styles/mezzo.css, generated).
  * Declared on :root and .dark so each var() re-resolves wherever .dark is applied.
  * Only variables with a matching Kalka token are mapped here.
  *
