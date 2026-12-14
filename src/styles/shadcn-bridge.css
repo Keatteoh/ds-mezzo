@@ -23,8 +23,8 @@
   --secondary-foreground: var(--mz-text-on-secondary);
   --muted: var(--mz-bg-subtle);
   --muted-foreground: var(--mz-text-secondary);
-  /* shadcn's accent is the ghost/menu hover fill: Kalka's Tertiary button hover
-     uses primary/subtle with primary/text. */
+  /* shadcn's accent is the menu/list hover fill: primary/subtle with primary/text,
+     the same tint Kalka's Secondary button uses on hover. */
   --accent: var(--mz-primary-subtle);
   --accent-foreground: var(--mz-primary-text);
   --destructive: var(--mz-danger-default);

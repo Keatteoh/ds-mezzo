@@ -101,6 +101,16 @@
           "targetVariableSetName": "Primitives"
         }
       }
+    },
+    "on-danger": {
+      "$type": "color",
+      "$value": "{color.neutral.950}",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableName": "color/neutral/950",
+          "targetVariableSetName": "Primitives"
+        }
+      }
     }
   },
   "border": {
@@ -278,6 +288,26 @@
       "$extensions": {
         "com.figma.aliasData": {
           "targetVariableName": "color/red/400",
+          "targetVariableSetName": "Primitives"
+        }
+      }
+    },
+    "hover": {
+      "$type": "color",
+      "$value": "{color.red.300}",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableName": "color/red/300",
+          "targetVariableSetName": "Primitives"
+        }
+      }
+    },
+    "pressed": {
+      "$type": "color",
+      "$value": "{color.red.200}",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableName": "color/red/200",
           "targetVariableSetName": "Primitives"
         }
       }

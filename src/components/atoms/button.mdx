@@ -1,0 +1,101 @@
+import { Meta, Title, Canvas, Controls, Stories } from '@storybook/addon-docs/blocks'
+import * as ButtonStories from './button.stories'
+
+<Meta of={ButtonStories} />
+
+<Title />
+
+Starts an action: saving, submitting, deleting, opening something. Use a link for navigation to
+another page; the `tertiary` variant is a button that looks like a link.
+
+<Canvas of={ButtonStories.Default} />
+<Controls of={ButtonStories.Default} />
+
+## Variants
+
+Four variants, one per Kalka Button type (Components page, `Button` set).
+
+| Variant | Kalka type | Looks | Use for |
+| --- | --- | --- | --- |
+| `default` | Primary | Filled teal | The one main action in a view. At most one per view. |
+| `destructive` | Destructive | Primary in red | Actions that delete or can't be undone. Pair with a confirmation when the loss is large. |
+| `secondary` | Secondary | Teal outline, no fill | Alternatives next to Primary, or several equal actions. |
+| `tertiary` | Tertiary | Underlined teal text | Low-emphasis actions: Cancel, "View details", repeated row actions. Underlined so it isn't recognised by colour alone. |
+
+Every variant has six states: Default, Hover, Pressed, Focus, Disabled and Loading.
+
+## Icons
+
+Any variant takes an icon before or after the label: `iconLeft` or `iconRight`. Icons are
+`--mz-size-icon` (20 px) and sit `--mz-space-4` (4 px) from the label, in the label colour.
+Use one icon per button; the label stays, so the action is never named by an icon alone.
+In Kalka, turn on the **Icon left** or **Icon right** layer in an instance and swap the
+placeholder glyph.
+
+<Canvas of={ButtonStories.DefaultIconLeft} />
+<Canvas of={ButtonStories.SecondaryIconRight} />
+
+## Micro-interaction spec
+
+Structure: trigger, rules, feedback, loops and modes.
+
+### Trigger
+
+- **User:** pointer click or tap, `Enter` or `Space` while focused, and implicit form submission
+  (`Enter` in a field) for `type="submit"`.
+- **System:** none inside the component. The caller sets `loading` when the action it started is
+  in flight and clears it when the action settles.
+
+### Rules
+
+1. **Show loading the moment the action starts.** Set `loading` in the same event handler that
+   starts the request, so there is no frame in which a second click gets through. No delay
+   before the spinner appears.
+2. **Block repeat activation while loading.** Clicks, taps, double-clicks, `Enter`, `Space` and
+   implicit form submission are ignored: `onClick` isn't called and the form isn't submitted.
+   Pointer events are off, and the click handler also guards for keyboard and form triggers.
+3. **Keep focus.** A loading button uses `aria-disabled`, not `disabled`, so it stays focusable and
+   keyboard focus doesn't jump to the page body.
+4. **Keep the size.** The label stays in place, transparent, and the spinner sits on top of it,
+   so the button doesn't change width and the layout around it doesn't move.
+5. **Clear loading when the action settles**, on success and on error. The button never stays
+   stuck in loading. For long requests the caller sets a timeout, reports the failure and clears
+   `loading`.
+6. **Loading isn't disabled.** Disabled means the action isn't available; loading means it is
+   running. Don't set both. Loading keeps the variant's rest colours; disabled uses the
+   `disabled` tokens.
+7. **Only the button that started the action loads.** Other buttons stay usable unless the action
+   makes them meaningless, such as Cancel after Submit has gone through; disable those instead.
+8. `loading` is ignored with `asChild`.
+
+### Feedback
+
+| Moment | What changes | Tokens |
+| --- | --- | --- |
+| Hover | Primary and Destructive: fill steps darker. Secondary: tinted fill, border and text step darker. Tertiary: text steps darker | `primary-hover`, `danger-hover`, `primary-subtle` |
+| Pressed | A deeper step of the same change | `primary-pressed`, `danger-pressed`, `primary-subtle` |
+| Focus (keyboard) | 2 px ring, 2 px from the edge | `focus-ring` |
+| Loading | Spinner in the label colour replaces the label and icons visually; cursor events stop | `--mz-size-icon`, `--mz-duration-spin` |
+| Done | Button returns to rest. The outcome (toast, inline message, next page) is reported outside the button; the button doesn't flash a success state | none |
+
+State changes animate colour only, over `--mz-duration-fast` with `--mz-easing-standard`.
+
+**Screen readers:** while loading the button has `aria-busy="true"` and `aria-disabled="true"`,
+and its name becomes the label plus "Loading" (for example "Save changes Loading"). Announce the
+outcome with the page's own status message.
+
+### Loops and modes
+
+- **Loop:** the spinner turns once every `--mz-duration-spin` (800 ms), linear, for as long as
+  `loading` is true. The component has no timeout of its own (rule 5).
+- **Loading mode:** hover and pressed feedback are suspended and activation is blocked (rule 2).
+  Focus stays.
+- **Reduced motion:** with `prefers-reduced-motion: reduce` the spinner doesn't turn (it shows a
+  still arc) and colour changes are instant.
+- **Dark mode:** the same rules; the semantic tokens swap to their Dark values.
+
+<Canvas of={ButtonStories.LoadingOnClick} />
+
+## All states
+
+<Stories includePrimary={false} />

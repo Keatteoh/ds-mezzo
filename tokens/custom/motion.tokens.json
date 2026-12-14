@@ -1,10 +1,11 @@
 {
-  "$description": "DS Mezzo motion. Hand-written (Kalka has no motion variables). Interface feedback stays at or under 300 ms; every animation also needs a prefers-reduced-motion fallback.",
+  "$description": "DS Mezzo motion. Hand-written (Kalka has no motion variables). Interface feedback stays at or under 300 ms (loops such as duration.spin excepted); every animation also needs a prefers-reduced-motion fallback.",
   "duration": {
     "$type": "duration",
     "fast": { "$value": { "value": 100, "unit": "ms" }, "$description": "Hover, press, focus, toggles" },
     "base": { "$value": { "value": 200, "unit": "ms" }, "$description": "Menus, popovers, tooltips, field states" },
-    "slow": { "$value": { "value": 300, "unit": "ms" }, "$description": "Panels, dialogs, larger layout changes" }
+    "slow": { "$value": { "value": 300, "unit": "ms" }, "$description": "Panels, dialogs, larger layout changes" },
+    "spin": { "$value": { "value": 800, "unit": "ms" }, "$description": "One turn of a loading spinner. A repeating loop, not a transition, so the 300 ms ceiling doesn't apply" }
   },
   "easing": {
     "$type": "cubicBezier",
