@@ -2,7 +2,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/inter";
-@import "../tokens/mezzo.css";
+@import "./styles/mezzo.css";
 @import "./styles/shadcn-bridge.css";
 
 @custom-variant dark (&:is(.dark *));
