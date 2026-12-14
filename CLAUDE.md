@@ -1,0 +1,33 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project
+
+DS Mezzo is a design system built on Vite, React, TypeScript, Tailwind CSS v4, and shadcn/ui (Radix base, Nova preset). There is no test or story setup yet; when one is added, record how to run a single test or story here.
+
+## Commands
+
+- `npm run dev`: start the dev server
+- `npm run build`: type-check (`tsc -b`) and build
+- `npm run lint`: lint with oxlint
+- `npx shadcn@latest add <component>`: install a shadcn component into `src/components/atoms`
+
+## Structure
+
+- `src/components/atoms`, `molecules`, `organisms`: components by atomic level. `shadcn add` installs into `atoms` because the `ui` alias in `components.json` points there. Re-running `shadcn init` resets that alias to `@/components/ui`, so set it back afterward.
+- `@/` resolves to `src/` (set in `vite.config.ts` and both tsconfigs).
+- Theme variables (shadcn's semantic color, radius, and font tokens, light and dark) currently live in `src/index.css`.
+- `src/patterns`: recurring compositions of components.
+- `src/pages`: full page layouts.
+- `src/prototype`: mock data.
+- `tokens/`: design tokens.
+
+## Rules
+
+- **Components are presentational.** They take data only through props: no fetching, no global state, and no importing mock data.
+- **Mock data lives in `src/prototype/`.** Prototypes and stories pull sample data from there and pass it in through props.
+- **Use semantic tokens only.** Style with semantic tokens, never raw values or base palette tokens.
+- **Animate only with motion tokens, and respect reduced motion.** Durations and easings come from motion tokens. Every animation has a `prefers-reduced-motion` fallback.
+- **Every component has stories for all its states**, such as default, hover, focus, active, disabled, loading, empty, and error, wherever they apply.
+- **Use only components and props that exist in this repo.** Don't invent components, props, or variants. If nothing fits, say so, and propose an addition instead of improvising one.
