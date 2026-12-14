@@ -28,6 +28,8 @@
   --accent: var(--mz-primary-subtle);
   --accent-foreground: var(--mz-primary-text);
   --destructive: var(--mz-danger-default);
+  /* Not a shadcn variable: danger text on a tinted danger fill, where --destructive is too light. */
+  --destructive-text: var(--mz-danger-text);
   --border: var(--mz-border-default);
   --input: var(--mz-border-field);
   --ring: var(--mz-focus-ring);
