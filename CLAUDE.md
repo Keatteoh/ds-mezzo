@@ -58,6 +58,7 @@ If an export arrives with other folder or file names, rename them to match. Vari
 - **Components are presentational.** They take data only through props: no fetching, no global state, and no importing mock data.
 - **Mock data lives in `src/prototype/`.** Prototypes and stories pull sample data from there and pass it in through props.
 - **Flame orange (`highlight`) is for small marks only** (dividers, dots), never text on light grounds: it is 2.65:1 on Parchment.
+- **To update tokens, export from Kalka through its MCP server into `tokens/source/`, then run `npm run tokens`.**
 - **Use semantic tokens only.** Style with semantic tokens, never raw values or base palette tokens.
 - **Animate only with motion tokens, and respect reduced motion.** Durations and easings come from motion tokens (`--mz-duration-fast|base|slow`, `--mz-easing-standard|emphasized`). Every animation has a `prefers-reduced-motion` fallback.
 - **Every component has stories for all its states**, such as default, hover, focus, active, disabled, loading, empty, and error, wherever they apply.
