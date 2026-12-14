@@ -4,18 +4,20 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-DS Mezzo is a design system built on Vite, React, TypeScript, Tailwind CSS v4, and shadcn/ui (Radix base, Nova preset). There is no test or story setup yet; when one is added, record how to run a single test or story here.
+DS Mezzo is a design system built on Vite, React, TypeScript, Tailwind CSS v4, and shadcn/ui (Radix base, Nova preset), documented in Storybook 11. There is no test setup yet; when one is added, record how to run a single test here.
 
 ## Commands
 
 - `npm run dev`: start the dev server
 - `npm run build`: type-check (`tsc -b`) and build
 - `npm run lint`: lint with oxlint
+- `npm run storybook`: Storybook on port 6006; `npm run build-storybook` builds it to `storybook-static/`
 - `npx shadcn@latest add <component>`: install a shadcn component into `src/components/atoms`
 
 ## Structure
 
 - `src/components/atoms`, `molecules`, `organisms`: components by atomic level. `shadcn add` installs into `atoms` because the `ui` alias in `components.json` points there. Re-running `shadcn init` resets that alias to `@/components/ui`, so set it back afterward.
+- Stories sit next to their component (`*.stories.tsx`) and use CSF factories: `preview.meta({...})` and `meta.story({...})`, importing `preview` from `.storybook/preview.tsx`. The preview imports `src/index.css`, adds the a11y, docs, and themes addons, and toggles light/dark by putting the `dark` class on `<html>`.
 - `@/` resolves to `src/` (set in `vite.config.ts` and both tsconfigs).
 - Theme variables (shadcn's semantic color, radius, and font tokens, light and dark) currently live in `src/index.css`.
 - `src/patterns`: recurring compositions of components.

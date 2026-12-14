@@ -1,0 +1,26 @@
+import { definePreview } from '@storybook/react-vite'
+import addonA11y from '@storybook/addon-a11y'
+import addonDocs from '@storybook/addon-docs'
+import addonThemes, { withThemeByClassName } from '@storybook/addon-themes'
+
+import '../src/index.css'
+
+export default definePreview({
+  addons: [addonA11y(), addonDocs(), addonThemes()],
+  decorators: [
+    // Light/dark toggle in the toolbar. shadcn's dark theme keys off the `dark` class.
+    withThemeByClassName({
+      themes: { light: '', dark: 'dark' },
+      defaultTheme: 'light',
+      parentSelector: 'html',
+    }),
+  ],
+  parameters: {
+    controls: {
+      matchers: {
+        color: /(background|color)$/i,
+        date: /Date$/i,
+      },
+    },
+  },
+})
