@@ -1,13 +1,14 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
+@import "@fontsource-variable/inter";
+@import "../tokens/mezzo.css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
     --font-heading: var(--font-sans);
-    --font-sans: 'Geist Variable', sans-serif;
+    --font-sans: 'Inter Variable', sans-serif;
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -39,6 +40,24 @@
     --color-card: var(--card);
     --color-foreground: var(--foreground);
     --color-background: var(--background);
+    /* DS Mezzo roles shadcn has no slot for */
+    --color-primary-hover: var(--mz-color-primary-hover);
+    --color-primary-pressed: var(--mz-color-primary-pressed);
+    --color-primary-subtle: var(--mz-color-primary-subtle);
+    --color-secondary-hover: var(--mz-color-secondary-hover);
+    --color-secondary-pressed: var(--mz-color-secondary-pressed);
+    --color-highlight: var(--mz-color-highlight-default);
+    --color-success: var(--mz-color-success-default);
+    --color-warning: var(--mz-color-warning-default);
+    --color-info: var(--mz-color-info-default);
+    --color-placeholder: var(--mz-color-text-placeholder);
+    --color-disabled: var(--mz-color-bg-disabled);
+    --color-disabled-foreground: var(--mz-color-text-disabled);
+    --color-field: var(--mz-color-border-field);
+    --color-field-hover: var(--mz-color-border-field-hover);
+    --height-control-sm: var(--mz-size-control-sm);
+    --height-control: var(--mz-size-control-md);
+    --height-control-lg: var(--mz-size-control-lg);
     --radius-sm: calc(var(--radius) * 0.6);
     --radius-md: calc(var(--radius) * 0.8);
     --radius-lg: var(--radius);
@@ -49,72 +68,40 @@
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
-}
-
-.dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+    /* shadcn slots mapped to DS Mezzo semantic tokens (tokens/mezzo.css).
+       Light values live in :root there, Dark values under .dark, so nothing is repeated here. */
+    --background: var(--mz-color-bg-canvas);
+    --foreground: var(--mz-color-text-primary);
+    --card: var(--mz-color-bg-surface);
+    --card-foreground: var(--mz-color-text-primary);
+    --popover: var(--mz-color-bg-surface);
+    --popover-foreground: var(--mz-color-text-primary);
+    --primary: var(--mz-color-primary-default);
+    --primary-foreground: var(--mz-color-text-on-primary);
+    --secondary: var(--mz-color-secondary-default);
+    --secondary-foreground: var(--mz-color-text-on-secondary);
+    --muted: var(--mz-color-bg-subtle);
+    --muted-foreground: var(--mz-color-text-secondary);
+    --accent: var(--mz-color-primary-subtle);
+    --accent-foreground: var(--mz-color-primary-text);
+    --destructive: var(--mz-color-danger-default);
+    --border: var(--mz-color-border-default);
+    --input: var(--mz-color-border-field);
+    --ring: var(--mz-color-focus-ring);
+    --chart-1: var(--mz-color-spruce-700);
+    --chart-2: var(--mz-color-bronze-500);
+    --chart-3: var(--mz-color-spruce-400);
+    --chart-4: var(--mz-color-bronze-700);
+    --chart-5: var(--mz-color-neutral-500);
+    --radius: 0.625rem; /* md = 8px, the Mezzo control radius */
+    --sidebar: var(--mz-color-bg-surface);
+    --sidebar-foreground: var(--mz-color-text-primary);
+    --sidebar-primary: var(--mz-color-primary-default);
+    --sidebar-primary-foreground: var(--mz-color-text-on-primary);
+    --sidebar-accent: var(--mz-color-primary-subtle);
+    --sidebar-accent-foreground: var(--mz-color-primary-text);
+    --sidebar-border: var(--mz-color-border-default);
+    --sidebar-ring: var(--mz-color-focus-ring);
 }
 
 @layer base {
