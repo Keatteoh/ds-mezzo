@@ -271,6 +271,16 @@
           "targetVariableSetName": "Primitives"
         }
       }
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{color.red.400}",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableName": "color/red/400",
+          "targetVariableSetName": "Primitives"
+        }
+      }
     }
   },
   "success": {

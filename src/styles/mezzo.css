@@ -159,6 +159,7 @@
   --mz-focus-ring: var(--mz-color-spruce-600);
   --mz-danger-default: var(--mz-color-red-600);
   --mz-danger-subtle: var(--mz-color-red-50);
+  --mz-danger-text: var(--mz-color-red-700);
   --mz-success-default: var(--mz-color-green-700);
   --mz-warning-default: var(--mz-color-yellow-700);
   --mz-info-default: var(--mz-color-blue-600);
@@ -202,6 +203,7 @@
   --mz-focus-ring: var(--mz-color-spruce-400);
   --mz-danger-default: var(--mz-color-red-400);
   --mz-danger-subtle: var(--mz-color-red-950);
+  --mz-danger-text: var(--mz-color-red-400);
   --mz-success-default: var(--mz-color-green-400);
   --mz-warning-default: var(--mz-color-yellow-400);
   --mz-info-default: var(--mz-color-blue-400);
