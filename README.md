@@ -2,6 +2,8 @@
 
 A design system for enterprise web and mobile apps: Vite, React, Tailwind CSS v4 and shadcn/ui, documented in Storybook.
 
+**Storybook:** https://keatteoh.github.io/ds-mezzo/ (rebuilt on every push to `main`)
+
 ## Palette
 
 | Role | Token | Light | Dark |
