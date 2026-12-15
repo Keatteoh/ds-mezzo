@@ -66,7 +66,6 @@ function TextareaField({
         <div
           className={cn(
             "flex justify-between gap-4 text-sm text-muted-foreground",
-            disabled && "text-disabled-foreground"
           )}
         >
           {message && (

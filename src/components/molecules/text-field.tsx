@@ -59,7 +59,6 @@ function TextField({
           className={cn(
             "text-sm text-muted-foreground",
             invalid && "text-destructive",
-            disabled && "text-disabled-foreground"
           )}
         >
           {message}
