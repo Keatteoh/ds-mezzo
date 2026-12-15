@@ -6,6 +6,7 @@ import addonPseudoStates from 'storybook-addon-pseudo-states'
 
 import { ThemedDocsContainer } from './ThemedDocsContainer'
 import '../src/index.css'
+import './docs.css'
 
 export default definePreview({
   addons: [addonA11y(), addonDocs(), addonThemes(), addonPseudoStates()],
