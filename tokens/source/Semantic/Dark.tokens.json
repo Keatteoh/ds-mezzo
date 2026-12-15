@@ -274,10 +274,10 @@
     },
     "subtle": {
       "$type": "color",
-      "$value": "{color.red.950}",
+      "$value": "{color.red.900}",
       "$extensions": {
         "com.figma.aliasData": {
-          "targetVariableName": "color/red/950",
+          "targetVariableName": "color/red/900",
           "targetVariableSetName": "Primitives"
         }
       }
@@ -323,6 +323,16 @@
           "targetVariableSetName": "Primitives"
         }
       }
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{color.green.900}",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableName": "color/green/900",
+          "targetVariableSetName": "Primitives"
+        }
+      }
     }
   },
   "warning": {
@@ -335,6 +345,16 @@
           "targetVariableSetName": "Primitives"
         }
       }
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{color.yellow.900}",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableName": "color/yellow/900",
+          "targetVariableSetName": "Primitives"
+        }
+      }
     }
   },
   "info": {
@@ -344,6 +364,16 @@
       "$extensions": {
         "com.figma.aliasData": {
           "targetVariableName": "color/blue/400",
+          "targetVariableSetName": "Primitives"
+        }
+      }
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{color.blue.900}",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableName": "color/blue/900",
           "targetVariableSetName": "Primitives"
         }
       }
