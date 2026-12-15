@@ -1,0 +1,10 @@
+/*
+ * Tailwind's preflight removes list markers everywhere; bring them back in the MDX prose of
+ * docs pages, but not inside story canvases, so components render as they do in the app.
+ */
+.sbdocs-content ol:not(.docs-story ol) {
+  list-style: decimal;
+}
+.sbdocs-content ul:not(.docs-story ul) {
+  list-style: disc;
+}

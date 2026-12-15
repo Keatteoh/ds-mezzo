@@ -20,6 +20,7 @@ const px = (value: unknown) =>
 const primitives = read('source/Primitives/')
 const dimensions = read('source/Dimensions/')
 const typography = read('custom/typography').font as Group
+const motion = read('custom/motion')
 
 /** Colour ramps: `{ name: 'spruce', steps: [{ step: '50', hex, cssVar }] }`. */
 export const ramps = entries(primitives.color).map(([name, steps]) => ({
@@ -67,6 +68,24 @@ export const radii = entries(dimensions.radius)
 export const fontSize = (size: string) => px(((dimensions['font-size'] as Group)[size] as Token).$value)
 export const lineHeight = (size: string) => px(((typography['line-height'] as Group)[size] as Token).$value)
 export const fontWeight = (weight: string) => ((typography.weight as Group)[weight] as Token).$value as number
+
+/** Durations, shortest first: `{ name: 'fast', ms: 100, use, cssVar }`. */
+export const durations = entries(motion.duration)
+  .map(([name, token]) => ({
+    name,
+    ms: px((token as Token).$value),
+    use: (token as Token & { $description?: string }).$description ?? '',
+    cssVar: `var(--mz-duration-${name})`,
+  }))
+  .sort((a, b) => a.ms - b.ms)
+
+/** Easings as cubic-bezier control points: `{ name: 'standard', points: [x1, y1, x2, y2], use, cssVar }`. */
+export const easings = entries(motion.easing).map(([name, token]) => ({
+  name,
+  points: (token as Token).$value as [number, number, number, number],
+  use: (token as Token & { $description?: string }).$description ?? '',
+  cssVar: `var(--mz-easing-${name})`,
+}))
 
 /** Ink or Parchment, whichever has more contrast on `hex`. */
 export function textOn(hex: string) {

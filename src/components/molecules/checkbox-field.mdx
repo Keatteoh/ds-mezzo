@@ -1,0 +1,73 @@
+import { Meta, Title, Canvas, Controls, Stories } from '@storybook/addon-docs/blocks'
+import * as CheckboxStories from './checkbox-field.stories'
+
+<Meta of={CheckboxStories} />
+
+<Title />
+
+Turns one option on or off: "Notify approvers", "Include archived". The choice takes effect when
+the form is submitted. For a setting that applies the moment it changes, use a Switch; to pick one
+option from several, use Radio.
+
+<Canvas of={CheckboxStories.Unchecked} />
+<Controls of={CheckboxStories.Unchecked} />
+
+## Anatomy
+
+`CheckboxField` is a 20 px box (`Checkbox`) with its label. The Kalka design is the `Checkbox` set
+on the Components page: Checked Off and On, each with Default, Hover, Focus and Disabled. The box
+has an invisible 44 px touch target, and the label is part of the target too.
+
+Kalka has no indeterminate (mixed) design, so don't pass `checked="indeterminate"`.
+
+## Micro-interaction spec
+
+Structure: trigger, rules, feedback, loops and modes.
+
+### Trigger
+
+- **User:** pointer click or tap on the box or the label, or `Space` while focused.
+- **System:** none inside the component. The caller can set `checked` (controlled) or
+  `defaultChecked` (uncontrolled) and listens with `onCheckedChange`.
+
+### Rules
+
+1. **One action toggles.** Each click, tap or `Space` flips the state once; there's no confirm
+   step.
+2. **`Enter` doesn't toggle.** It's left to the form, so `Enter` in a form still submits it.
+3. **The label is a target.** Clicking the label toggles the box and moves focus to it.
+4. **Nothing is saved on change.** The value goes with the form. If the change must apply
+   immediately, use a Switch instead.
+5. **Disabled can't be focused or toggled.** It keeps its checked state and shows it in the
+   disabled colours. Explain nearby why it's unavailable when the reason isn't obvious.
+6. **Checkboxes in a list are independent.** Each one has its own label; ticking one never changes
+   another. To limit the choice to one, use Radio.
+
+### Feedback
+
+| Moment | What changes | Tokens |
+| --- | --- | --- |
+| Hover, unchecked | Border steps darker | `border-field` → `border-field-hover` |
+| Hover, checked | Fill and border step darker | `primary` → `primary-hover` |
+| Focus (keyboard) | 2 px ring, 2 px from the box | `focus-ring` |
+| Checked | Box fills, check mark appears in the on-primary colour | `primary`, `primary-foreground` |
+| Disabled | Grey fill and border; check mark in the disabled text colour | `bg-disabled`, `border-default`, `text-disabled` |
+
+There's no separate pressed state in Kalka: the change of state is the feedback. Colours change
+over `--mz-duration-fast` with `--mz-easing-standard`; the check mark appears at once.
+
+**Screen readers:** the box has `role="checkbox"` and `aria-checked`, named by its label, so it
+reads as "Notify approvers, checkbox, not checked" and announces the new state on toggle.
+
+### Loops and modes
+
+- **Loops:** none.
+- **Disabled mode:** hover and focus feedback are off (rule 5).
+- **Reduced motion:** with `prefers-reduced-motion: reduce` colour changes are instant.
+- **Dark mode:** the same rules; the semantic tokens swap to their Dark values.
+
+<Canvas of={CheckboxStories.KeyboardToggle} />
+
+## All states
+
+<Stories includePrimary={false} />

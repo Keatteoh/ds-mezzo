@@ -1,0 +1,76 @@
+import { Meta, Title, Canvas, Controls, Stories } from '@storybook/addon-docs/blocks'
+import * as RadioStories from './radio-field.stories'
+
+<Meta of={RadioStories} />
+
+<Title />
+
+Picks exactly one option from a short list that's all visible at once: payment terms, delivery
+speed. For more than about five options, use a Select; for a yes/no choice, use a Checkbox or
+Switch.
+
+<Canvas of={RadioStories.Group} />
+<Controls of={RadioStories.Unselected} />
+
+## Anatomy
+
+`RadioField` is one 20 px circle (`RadioGroupItem`) with its label, and always sits inside a
+`RadioGroup`. Name the group with `aria-label` or `aria-labelledby`. The Kalka design is the `Radio`
+set on the Components page: Checked Off and On, each with Default, Hover, Focus and Disabled. The
+circle has an invisible 44 px touch target, and the label is part of the target too.
+
+## Micro-interaction spec
+
+Structure: trigger, rules, feedback, loops and modes.
+
+### Trigger
+
+- **User:** pointer click or tap on a circle or its label; arrow keys while the group has focus;
+  `Space` on a focused, unselected option.
+- **System:** none inside the component. The caller sets `value` (controlled) or `defaultValue`
+  (uncontrolled) on the `RadioGroup` and listens with `onValueChange`.
+
+### Rules
+
+1. **Selecting one clears the others.** The group holds one value.
+2. **A selection can't be cleared by clicking it again.** Clicking the selected option does
+   nothing. If "none" is a valid answer, add it as an option.
+3. **The group is one tab stop.** `Tab` lands on the selected option, or the first one if none is
+   selected. Arrow keys then move focus and select as they go (`↓` `→` next, `↑` `←` previous),
+   wrapping at the ends.
+4. **`Enter` doesn't select.** It's left to the form, so `Enter` still submits it.
+5. **Start with a sensible default** when one exists, so the group is never empty by accident.
+   Leave it empty only when the person must choose on purpose.
+6. **Nothing is saved on change.** The value goes with the form.
+7. **Disabled options are skipped** by arrow keys and can't be selected. Disable the whole group
+   with `disabled` on `RadioGroup`.
+
+### Feedback
+
+| Moment | What changes | Tokens |
+| --- | --- | --- |
+| Hover, unselected | Border steps darker | `border-field` → `border-field-hover` |
+| Hover, selected | Border steps darker; the dot stays | `primary` → `primary-hover` |
+| Focus (keyboard) | 2 px ring, 2 px from the circle | `focus-ring` |
+| Selected | Border thickens to 2 px and a 10 px dot appears | `primary` |
+| Disabled | Grey fill and border; dot in the disabled text colour | `bg-disabled`, `border-default`, `text-disabled` |
+
+There's no separate pressed state in Kalka. Colours change over `--mz-duration-fast` with
+`--mz-easing-standard`; the dot appears at once.
+
+**Screen readers:** the group has `role="radiogroup"` and each option `role="radio"` with
+`aria-checked`, so it reads as "Net 30 terms, radio button, 2 of 3, checked, Payment terms".
+
+### Loops and modes
+
+- **Loops:** none. Arrow keys wrap from the last option to the first (rule 3); that's navigation,
+  not animation.
+- **Disabled mode:** hover and focus feedback are off (rule 7).
+- **Reduced motion:** with `prefers-reduced-motion: reduce` colour changes are instant.
+- **Dark mode:** the same rules; the semantic tokens swap to their Dark values.
+
+<Canvas of={RadioStories.KeyboardArrows} />
+
+## All states
+
+<Stories includePrimary={false} />

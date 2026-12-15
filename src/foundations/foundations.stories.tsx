@@ -73,13 +73,12 @@ export const PrimitiveRamps = meta.story({
             </div>
             <div className="flex min-w-0 grow gap-1">
               {steps.map(({ step, hex, cssVar }) => (
-                <div
-                  key={step}
-                  className="flex h-18 min-w-0 flex-1 flex-col justify-end rounded-sm p-2 text-xs"
-                  style={{ background: cssVar, color: textOn(hex) }}
-                >
+                // Labels sit under the swatch: on mid-tone steps neither Ink nor Parchment
+                // reaches 4.5:1, so text on the colour itself can't be read reliably.
+                <div key={step} className="flex min-w-0 flex-1 flex-col gap-1.5 text-xs">
+                  <div className="h-12 rounded-sm border border-border" style={{ background: cssVar }} />
                   <span className="font-semibold">{step}</span>
-                  <span>{hex}</span>
+                  <span className="truncate text-muted-foreground">{hex}</span>
                 </div>
               ))}
             </div>
