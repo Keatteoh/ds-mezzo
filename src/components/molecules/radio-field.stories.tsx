@@ -1,3 +1,5 @@
+import { expect, userEvent, waitFor, within } from 'storybook/test'
+
 import preview from '../../../.storybook/preview'
 import { RadioGroup } from '@/components/atoms/radio-group'
 import { paymentTerms } from '@/prototype/form-fields'
@@ -6,10 +8,10 @@ import { RadioField } from './radio-field'
 const { groupLabel, options } = paymentTerms
 const option = options[1]
 
+// Docs live in radio-field.mdx (overview, states, micro-interaction spec), so no autodocs tag.
 const meta = preview.meta({
   title: 'Molecules/Radio',
   component: RadioField,
-  tags: ['autodocs'],
   args: option,
   decorators: [
     (Story, { parameters }) => (
@@ -44,4 +46,35 @@ export const Group = meta.story({
       ))}
     </>
   ),
+})
+
+/**
+ * Arrow keys move and select, wrapping at the ends; Enter doesn't select, and clicking the
+ * selected option keeps it. Radix selects on focus only while an arrow key is down, and moves
+ * focus a tick later, so each press holds the key until the selection lands.
+ */
+export const KeyboardArrows = meta.story({
+  parameters: selected,
+  render: Group.input.render,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const [first, second, third] = options.map((o) => canvas.getByRole('radio', { name: o.label }))
+    const arrowTo = async (key: string, target: HTMLElement) => {
+      await userEvent.keyboard(`{${key}>}`)
+      await waitFor(() => expect(target).toHaveFocus())
+      await waitFor(() => expect(target).toHaveAttribute('aria-checked', 'true'))
+      await userEvent.keyboard(`{/${key}}`)
+    }
+
+    await userEvent.tab()
+    await expect(second).toHaveFocus()
+    await arrowTo('ArrowDown', third)
+    await expect(second).toHaveAttribute('aria-checked', 'false')
+    await arrowTo('ArrowDown', first)
+    await arrowTo('ArrowUp', third)
+    await userEvent.keyboard('{Enter}')
+    await expect(third).toHaveAttribute('aria-checked', 'true')
+    await userEvent.click(third)
+    await expect(third).toHaveAttribute('aria-checked', 'true')
+  },
 })
