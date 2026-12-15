@@ -1,0 +1,60 @@
+import { Meta, Title, Canvas } from '@storybook/addon-docs/blocks'
+import * as MotionStories from './motion.stories'
+
+<Meta of={MotionStories} />
+
+<Title />
+
+Motion shows what changed: a state, a position, something arriving. Every animation in Mezzo
+uses these tokens. They're hand-written in `tokens/custom/motion.tokens.json`, because Kalka
+has no motion variables, and built into `src/styles/mezzo.css` with the other tokens.
+
+## Durations
+
+Interface feedback stays at or under 300 ms: the quicker the feedback, the shorter the duration.
+
+| Token | Value | Use for |
+| --- | --- | --- |
+| `--mz-duration-fast` | 100 ms | Hover, press, focus, toggles: Button colours, the Switch thumb |
+| `--mz-duration-base` | 200 ms | Menus, popovers, tooltips, field states |
+| `--mz-duration-slow` | 300 ms | Panels, dialogs, larger layout changes |
+| `--mz-duration-spin` | 800 ms | One turn of a loading spinner. A loop, so the 300 ms ceiling doesn't apply |
+
+<Canvas of={MotionStories.Durations} />
+
+### Spinner
+
+The spinner turns once every `--mz-duration-spin` with `linear` timing, for as long as the
+action runs. It's the only looping animation, and the only place `linear` is used.
+
+<Canvas of={MotionStories.Spin} />
+
+## Easings
+
+| Token | Curve | Use for |
+| --- | --- | --- |
+| `--mz-easing-standard` | `cubic-bezier(0.2, 0, 0, 1)` | Most state changes. Starts fast and settles |
+| `--mz-easing-emphasized` | `cubic-bezier(0.05, 0.7, 0.1, 1)` | Elements entering the screen. A strong deceleration |
+
+<Canvas of={MotionStories.Easings} />
+
+## Reduced motion
+
+**Every animation has a `prefers-reduced-motion` fallback.** People turn on Reduce Motion in
+their system settings because movement can cause dizziness, nausea or distraction, so Mezzo
+treats it as a firm rule, not a nicety.
+
+1. **Keep the change, drop the movement.** With reduced motion, a component reaches the same end
+   state with no transition: colours change at once, the Switch thumb jumps to its side.
+2. **Stop loops.** The spinner shows a still arc. Loading is still clear from the arc and from
+   `aria-busy`, so no information is lost.
+3. **Never let motion carry meaning on its own.** If something appears, moves or finishes, the
+   end state has to say so without the animation.
+4. **Write the fallback next to the animation.** In Tailwind, add `motion-reduce:transition-none`
+   beside a transition and `motion-reduce:animate-none` beside an animation, as Button, Checkbox,
+   Radio and Switch do. In CSS, use `@media (prefers-reduced-motion: reduce)`.
+
+To try it, turn on **Reduce motion** in macOS (Accessibility › Display), Windows (Accessibility ›
+Visual effects › Animation effects off), iOS or Android, then press Play below.
+
+<Canvas of={MotionStories.ReducedMotion} />
