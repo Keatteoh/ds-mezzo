@@ -56,6 +56,10 @@
     --height-control-sm: var(--mz-size-control-sm);
     --height-control: var(--mz-size-control-md);
     --height-control-lg: var(--mz-size-control-lg);
+    /* Kalka avatar sizes: size-avatar-sm / size-avatar / size-avatar-lg. */
+    --size-avatar-sm: var(--mz-size-avatar-sm);
+    --size-avatar: var(--mz-size-avatar-md);
+    --size-avatar-lg: var(--mz-size-avatar-lg);
     /* Kalka radius scale. 2xl, 3xl and 4xl have no Kalka token and keep Tailwind's defaults. */
     --radius-sm: var(--mz-radius-sm);
     --radius-md: var(--mz-radius-md);

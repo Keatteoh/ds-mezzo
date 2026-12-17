@@ -4,7 +4,8 @@ import * as React from "react"
 import { cn } from "cn"
 import { Avatar as AvatarPrimitive } from "radix-ui"
 
-// From the Kalka Avatar (Components page): Size Sm 24 / Md 32 / Lg 40 px (no size tokens yet),
+// From the Kalka Avatar (Components page): Size Sm 24 / Md 32 / Lg 40 px, bound to the
+// size/avatar-sm, -md and -lg tokens (Tailwind size-avatar-sm, size-avatar, size-avatar-lg);
 // Content Image or Initials. The initials fallback shows while the image loads, when it fails,
 // and when there is no image.
 function Avatar({
@@ -20,7 +21,7 @@ function Avatar({
       data-slot="avatar"
       data-size={size}
       className={cn(
-        "group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6",
+        "group/avatar relative flex size-avatar shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-avatar-lg data-[size=sm]:size-avatar-sm",
         className
       )}
       {...props}
@@ -87,7 +88,7 @@ function AvatarGroupCount({
     <div
       data-slot="avatar-group-count"
       className={cn(
-        "relative flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-sm leading-5 font-semibold text-muted-foreground ring-2 ring-background group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=lg]/avatar-group:text-base group-has-data-[size=sm]/avatar-group:size-6 group-has-data-[size=sm]/avatar-group:text-xs",
+        "relative flex size-avatar shrink-0 items-center justify-center rounded-full bg-muted text-sm leading-5 font-semibold text-muted-foreground ring-2 ring-background group-has-data-[size=lg]/avatar-group:size-avatar-lg group-has-data-[size=lg]/avatar-group:text-base group-has-data-[size=sm]/avatar-group:size-avatar-sm group-has-data-[size=sm]/avatar-group:text-xs",
         className
       )}
       {...props}
