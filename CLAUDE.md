@@ -54,6 +54,25 @@ If an export arrives with other folder or file names, rename them to match. Vari
 
 `npm run tokens` stops with an error if a collection is missing or has extra files, if `Light` or `Dark` is missing, or if the two modes don't have the same tokens. Figma variables have no units, so plain numbers in `Dimensions` are read as `px`; keep only px lengths in that collection. Only Kalka exports have been used so far, so read the `src/styles/mezzo.css` diff closely on the first Figma export.
 
+## Design-first workflow (for every new component)
+
+1. Design it in Kalka with the agent tools, on the Components page, using only existing variables and components. If a new token is needed, list it and ask before adding it.
+2. Show every variant and state as its own frame, with 5–6 rows of sample data at most so the file stays under the node limit.
+3. Stop. Summarize what you designed, list any states you weren't sure about, and wait for my approval. Don't write code yet.
+4. After I approve: save the Kalka file over `design/ds-mezzo.kalka`, export tokens through the Kalka MCP if any changed, run `npm run tokens`, and commit as "Kalka: <component> design".
+5. Build the code from the approved design, following the Organism definition of done.
+6. Compare the code in Storybook with the Kalka design and list any differences before committing.
+
+## Organism definition of done
+
+- Built from existing atoms and molecules; add missing atoms from shadcn first and match them to Kalka.
+- Presentational: data, app-owned state (sorting, page, filters, selection) and callbacks come in through props, controlled or uncontrolled where it matters.
+- Sample data in `src/prototype/` (purchase orders domain).
+- Stories for every state, including empty, loading and error where they apply, in light and dark.
+- Docs page with usage guidance and a micro-interaction spec (trigger, rules, feedback, loops and modes).
+- Play tests for key interactions, including keyboard.
+- Motion tokens only, reduced motion respected, no accessibility violations.
+
 ## Rules
 
 - **Components are presentational.** They take data only through props: no fetching, no global state, and no importing mock data.
