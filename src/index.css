@@ -43,11 +43,14 @@
     --color-success: var(--mz-success-default);
     --color-warning: var(--mz-warning-default);
     --color-info: var(--mz-info-default);
-    /* Tinted status fills (Badge): text on them uses the status colour, or danger/text. */
+    /* Tinted status fills (Badge) and the status text that goes on them. */
     --color-destructive-subtle: var(--mz-danger-subtle);
     --color-success-subtle: var(--mz-success-subtle);
     --color-warning-subtle: var(--mz-warning-subtle);
     --color-info-subtle: var(--mz-info-subtle);
+    --color-success-text: var(--mz-success-text);
+    --color-warning-text: var(--mz-warning-text);
+    --color-info-text: var(--mz-info-text);
     --color-placeholder: var(--mz-text-placeholder);
     --color-disabled: var(--mz-bg-disabled);
     --color-disabled-foreground: var(--mz-text-disabled);

@@ -1,11 +1,16 @@
+import miraOkafor from './images/mira-okafor.jpg'
+import tomasReyes from './images/tomas-reyes.jpg'
+import hanaLindqvist from './images/hana-lindqvist.jpg'
+
 /**
  * Sample people for Avatar stories. The photos are randomuser.me portraits (free to use for
- * mock-ups); the names are invented and don't belong to the people in them.
+ * mock-ups), kept in ./images so the stories don't depend on that site; the names are invented
+ * and don't belong to the people in them.
  */
 export const people = [
-  { name: 'Mira Okafor', initials: 'MO', imageUrl: 'https://randomuser.me/api/portraits/women/44.jpg' },
-  { name: 'Tomás Reyes', initials: 'TR', imageUrl: 'https://randomuser.me/api/portraits/men/32.jpg' },
-  { name: 'Hana Lindqvist', initials: 'HL', imageUrl: 'https://randomuser.me/api/portraits/women/68.jpg' },
+  { name: 'Mira Okafor', initials: 'MO', imageUrl: miraOkafor },
+  { name: 'Tomás Reyes', initials: 'TR', imageUrl: tomasReyes },
+  { name: 'Hana Lindqvist', initials: 'HL', imageUrl: hanaLindqvist },
   { name: 'Dev Anand', initials: 'DA' },
 ]
 

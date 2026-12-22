@@ -333,6 +333,16 @@
           "targetVariableSetName": "Primitives"
         }
       }
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{color.green.400}",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableName": "color/green/400",
+          "targetVariableSetName": "Primitives"
+        }
+      }
     }
   },
   "warning": {
@@ -355,6 +365,16 @@
           "targetVariableSetName": "Primitives"
         }
       }
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{color.yellow.400}",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableName": "color/yellow/400",
+          "targetVariableSetName": "Primitives"
+        }
+      }
     }
   },
   "info": {
@@ -374,6 +394,16 @@
       "$extensions": {
         "com.figma.aliasData": {
           "targetVariableName": "color/blue/900",
+          "targetVariableSetName": "Primitives"
+        }
+      }
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{color.blue.400}",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableName": "color/blue/400",
           "targetVariableSetName": "Primitives"
         }
       }
