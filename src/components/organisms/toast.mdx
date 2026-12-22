@@ -1,0 +1,84 @@
+import { Meta, Title, Canvas, Controls, Stories } from '@storybook/addon-docs/blocks'
+import * as ToastStories from './toast.stories'
+
+<Meta of={ToastStories} />
+
+<Title />
+
+A short message about something that just happened, shown at the bottom right of the page without
+interrupting work. Use it to confirm an action or report a problem with one. Never make a toast the
+only place something can be done or read: it closes on its own, and screen reader users may not
+reach it in time.
+
+<Canvas of={ToastStories.Success} />
+<Controls of={ToastStories.Success} />
+
+## Anatomy
+
+A `card` box (Kalka `bg/surface`) with a `border/default` hairline, `rounded-md`, 360 px wide.
+From left to right: a 20 px status icon in the tone's text colour (none for Neutral), the title
+(14 px semibold, `text/primary`) with an optional description (14 px, `text/secondary`) and one
+optional action (Tertiary Button, small), then a 36 px close button. The Kalka design is the
+`Toast` set on the Components page, Tone Neutral, Success, Warning, Danger and Info, State Default
+and Focus. Wrap the app once in `ToastProvider` and place one `ToastViewport` inside it.
+
+| Tone | Icon | Use for |
+| --- | --- | --- |
+| Neutral | none | A plain confirmation, often with Undo |
+| Success | `circle-check` in `success/text` | Something finished as asked |
+| Warning | `triangle-alert` in `warning/text` | It worked, but needs a look |
+| Danger | `circle-alert` in `danger/text` | It failed; say what was kept and offer a retry |
+| Info | `info` in `info/text` | Something happened that the person didn't do |
+
+## Micro-interaction spec
+
+Structure: trigger, rules, feedback, loops and modes.
+
+### Trigger
+
+- **System:** the result of something the person just did (sent an order, archived it) or an event
+  that concerns them (an approval was requested). Never on page load.
+- **User:** none directly. The page that handled the action renders a `Toast`.
+
+### Rules
+
+1. **Where:** bottom right, 24 px from the edges, newest at the bottom, 8 px apart.
+2. **How long:** closes on its own after 5 s. **Danger stays** until it is dismissed, because an
+   error needs reading and usually a decision.
+3. **Pauses** while the pointer is over any toast, while keyboard focus is inside them, and while
+   the window is in the background. It carries on with the time that was left.
+4. **Dismiss** with the close button, Escape while the toast has focus, or a swipe to the right
+   of more than 50 px.
+5. **Keyboard:** F8 moves focus to the toasts; Tab reaches the newest toast, then its action and
+   close button.
+6. **One action at most**, one or two words. It must also be possible elsewhere on the page
+   (`altText` says where, for screen readers).
+7. **Copy:** the title says what happened in a few words, sentence case, no full stop. The
+   description is one sentence, only when the title isn't enough.
+
+### Feedback
+
+| Moment | What changes | Tokens |
+| --- | --- | --- |
+| Appears | Rises 8 px and fades in | `--mz-duration-base`, `--mz-easing-emphasized` |
+| Announced | Success, Warning, Info and Neutral are read politely after the current speech; Danger is read at once | none |
+| Paused | Nothing moves; the toast simply stays | none |
+| Focus | 2 px `focus-ring` outline, 2 px outside the toast (Kalka State Focus) | none |
+| Swiped | Follows the pointer, then slides off; snaps back if released early | `--mz-duration-fast` |
+| Closes | Fades out | `--mz-duration-fast`, `--mz-easing-standard` |
+
+The action and close button keep their own Button hover, pressed and focus states. The action's
+focus ring sits on the button's edge so it clears the description.
+
+### Loops and modes
+
+- **Loop:** each new toast starts its own timer; several stack without replacing each other.
+- **Reduced motion:** with `prefers-reduced-motion: reduce` toasts appear and disappear without
+  animation, and a swipe no longer slides them off.
+- **Touch:** no hover, so the timer runs unless the toast is touched; swiping right dismisses.
+- **Dark mode:** the same rules; the box takes the dark `bg/surface` and the icons the dark text
+  colours.
+
+## All states
+
+<Stories includePrimary={false} />
