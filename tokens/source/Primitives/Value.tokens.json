@@ -12,6 +12,13 @@
           ],
           "alpha": 1,
           "hex": "#f3f8f3"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "100": {
@@ -25,6 +32,13 @@
           ],
           "alpha": 1,
           "hex": "#e8f2e8"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "200": {
@@ -38,6 +52,13 @@
           ],
           "alpha": 1,
           "hex": "#d7e6d8"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "300": {
@@ -51,6 +72,13 @@
           ],
           "alpha": 1,
           "hex": "#bed5c0"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "400": {
@@ -64,6 +92,13 @@
           ],
           "alpha": 1,
           "hex": "#97bd9b"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "500": {
@@ -77,6 +112,13 @@
           ],
           "alpha": 1,
           "hex": "#62a46c"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "600": {
@@ -90,6 +132,13 @@
           ],
           "alpha": 1,
           "hex": "#368847"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "700": {
@@ -103,6 +152,13 @@
           ],
           "alpha": 1,
           "hex": "#206f33"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "800": {
@@ -116,6 +172,13 @@
           ],
           "alpha": 1,
           "hex": "#125323"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "900": {
@@ -129,6 +192,13 @@
           ],
           "alpha": 1,
           "hex": "#0b3816"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "950": {
@@ -142,6 +212,13 @@
           ],
           "alpha": 1,
           "hex": "#04210a"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       }
     },
@@ -157,6 +234,13 @@
           ],
           "alpha": 1,
           "hex": "#fff7f6"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "100": {
@@ -170,6 +254,13 @@
           ],
           "alpha": 1,
           "hex": "#ffece9"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "200": {
@@ -183,6 +274,13 @@
           ],
           "alpha": 1,
           "hex": "#ffdfdb"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "300": {
@@ -196,6 +294,13 @@
           ],
           "alpha": 1,
           "hex": "#f9cbc4"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "400": {
@@ -209,6 +314,13 @@
           ],
           "alpha": 1,
           "hex": "#f2a89e"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "500": {
@@ -222,6 +334,13 @@
           ],
           "alpha": 1,
           "hex": "#e0685d"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "600": {
@@ -235,6 +354,13 @@
           ],
           "alpha": 1,
           "hex": "#ba2b28"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "700": {
@@ -248,6 +374,13 @@
           ],
           "alpha": 1,
           "hex": "#a2191b"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "800": {
@@ -261,6 +394,13 @@
           ],
           "alpha": 1,
           "hex": "#77030a"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "900": {
@@ -274,6 +414,13 @@
           ],
           "alpha": 1,
           "hex": "#4f0104"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "950": {
@@ -287,6 +434,13 @@
           ],
           "alpha": 1,
           "hex": "#320001"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       }
     },
@@ -302,6 +456,13 @@
           ],
           "alpha": 1,
           "hex": "#f6fbff"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "100": {
@@ -315,6 +476,13 @@
           ],
           "alpha": 1,
           "hex": "#eaf3fe"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "200": {
@@ -328,6 +496,13 @@
           ],
           "alpha": 1,
           "hex": "#dce9fb"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "300": {
@@ -341,6 +516,13 @@
           ],
           "alpha": 1,
           "hex": "#c5d9f3"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "400": {
@@ -354,6 +536,13 @@
           ],
           "alpha": 1,
           "hex": "#a0c0eb"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "500": {
@@ -367,6 +556,13 @@
           ],
           "alpha": 1,
           "hex": "#5e94da"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "600": {
@@ -380,6 +576,13 @@
           ],
           "alpha": 1,
           "hex": "#2769b7"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "700": {
@@ -393,6 +596,13 @@
           ],
           "alpha": 1,
           "hex": "#1857a0"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "800": {
@@ -406,6 +616,13 @@
           ],
           "alpha": 1,
           "hex": "#063c76"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "900": {
@@ -419,6 +636,13 @@
           ],
           "alpha": 1,
           "hex": "#03264e"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "950": {
@@ -432,6 +656,13 @@
           ],
           "alpha": 1,
           "hex": "#011532"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       }
     },
@@ -447,6 +678,13 @@
           ],
           "alpha": 1,
           "hex": "#fcfaf2"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "100": {
@@ -460,6 +698,13 @@
           ],
           "alpha": 1,
           "hex": "#f5f2e4"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "200": {
@@ -473,6 +718,13 @@
           ],
           "alpha": 1,
           "hex": "#ece9d2"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "300": {
@@ -486,6 +738,13 @@
           ],
           "alpha": 1,
           "hex": "#ded9b7"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "400": {
@@ -499,6 +758,13 @@
           ],
           "alpha": 1,
           "hex": "#c9bf87"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "500": {
@@ -512,6 +778,13 @@
           ],
           "alpha": 1,
           "hex": "#a59321"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "600": {
@@ -525,6 +798,13 @@
           ],
           "alpha": 1,
           "hex": "#7e6800"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "700": {
@@ -538,6 +818,13 @@
           ],
           "alpha": 1,
           "hex": "#6c5700"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "800": {
@@ -551,6 +838,13 @@
           ],
           "alpha": 1,
           "hex": "#4d3c00"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "900": {
@@ -564,6 +858,13 @@
           ],
           "alpha": 1,
           "hex": "#312600"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "950": {
@@ -577,6 +878,13 @@
           ],
           "alpha": 1,
           "hex": "#1e1500"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       }
     },
@@ -592,6 +900,13 @@
           ],
           "alpha": 1,
           "hex": "#f3f8f7"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "100": {
@@ -605,6 +920,13 @@
           ],
           "alpha": 1,
           "hex": "#e7f1ee"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "200": {
@@ -618,6 +940,13 @@
           ],
           "alpha": 1,
           "hex": "#d5e5e1"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "300": {
@@ -631,6 +960,13 @@
           ],
           "alpha": 1,
           "hex": "#bcd4cd"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "400": {
@@ -644,6 +980,13 @@
           ],
           "alpha": 1,
           "hex": "#93bbb1"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "500": {
@@ -657,6 +1000,13 @@
           ],
           "alpha": 1,
           "hex": "#59a292"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "600": {
@@ -670,6 +1020,13 @@
           ],
           "alpha": 1,
           "hex": "#268674"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "700": {
@@ -683,6 +1040,13 @@
           ],
           "alpha": 1,
           "hex": "#006a5a"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "800": {
@@ -696,6 +1060,13 @@
           ],
           "alpha": 1,
           "hex": "#005145"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "900": {
@@ -709,6 +1080,13 @@
           ],
           "alpha": 1,
           "hex": "#01372d"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "950": {
@@ -722,6 +1100,13 @@
           ],
           "alpha": 1,
           "hex": "#00211a"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       }
     },
@@ -737,6 +1122,13 @@
           ],
           "alpha": 1,
           "hex": "#fcf5ef"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "100": {
@@ -750,6 +1142,13 @@
           ],
           "alpha": 1,
           "hex": "#f9ece1"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "200": {
@@ -763,6 +1162,13 @@
           ],
           "alpha": 1,
           "hex": "#f1ddcc"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "300": {
@@ -776,6 +1182,13 @@
           ],
           "alpha": 1,
           "hex": "#e4c8ae"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "400": {
@@ -789,6 +1202,13 @@
           ],
           "alpha": 1,
           "hex": "#d5a77c"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "500": {
@@ -802,6 +1222,13 @@
           ],
           "alpha": 1,
           "hex": "#d58936"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "600": {
@@ -815,6 +1242,13 @@
           ],
           "alpha": 1,
           "hex": "#b15b00"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "700": {
@@ -828,6 +1262,13 @@
           ],
           "alpha": 1,
           "hex": "#944500"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "800": {
@@ -841,6 +1282,13 @@
           ],
           "alpha": 1,
           "hex": "#703100"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "900": {
@@ -854,6 +1302,13 @@
           ],
           "alpha": 1,
           "hex": "#4c2000"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "950": {
@@ -867,6 +1322,13 @@
           ],
           "alpha": 1,
           "hex": "#301100"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       }
     },
@@ -882,6 +1344,13 @@
           ],
           "alpha": 1,
           "hex": "#f9f6f4"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "50": {
@@ -895,6 +1364,13 @@
           ],
           "alpha": 1,
           "hex": "#eee6e1"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "100": {
@@ -908,6 +1384,13 @@
           ],
           "alpha": 1,
           "hex": "#dfd9d4"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "200": {
@@ -921,6 +1404,13 @@
           ],
           "alpha": 1,
           "hex": "#cdcac5"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "300": {
@@ -934,6 +1424,13 @@
           ],
           "alpha": 1,
           "hex": "#b4b4b0"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "400": {
@@ -947,6 +1444,13 @@
           ],
           "alpha": 1,
           "hex": "#8f948f"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "500": {
@@ -960,6 +1464,13 @@
           ],
           "alpha": 1,
           "hex": "#717a75"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "600": {
@@ -973,6 +1484,13 @@
           ],
           "alpha": 1,
           "hex": "#54615d"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "700": {
@@ -986,6 +1504,13 @@
           ],
           "alpha": 1,
           "hex": "#3c4c48"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "800": {
@@ -999,6 +1524,13 @@
           ],
           "alpha": 1,
           "hex": "#273a36"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "900": {
@@ -1012,6 +1544,13 @@
           ],
           "alpha": 1,
           "hex": "#162b27"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "950": {
@@ -1025,6 +1564,13 @@
           ],
           "alpha": 1,
           "hex": "#011916"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       }
     },
@@ -1040,6 +1586,13 @@
           ],
           "alpha": 1,
           "hex": "#ff8259"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       },
       "500": {
@@ -1053,6 +1606,13 @@
           ],
           "alpha": 1,
           "hex": "#ff5100"
+        },
+        "$extensions": {
+          "design.kalka": {
+            "scopes": [
+              "ALL_SCOPES"
+            ]
+          }
         }
       }
     }

@@ -1,0 +1,48 @@
+import { Meta, Title, Canvas, Stories } from '@storybook/addon-docs/blocks'
+import * as DropdownMenuStories from './dropdown-menu.stories'
+
+<Meta of={DropdownMenuStories} />
+
+<Title />
+
+A list of choices that opens from a button. Use it for actions on one thing (a row's View, Edit
+and Delete), for picking one option, or for picking several. For a form field that keeps its
+value on screen, use Select instead.
+
+<Canvas of={DropdownMenuStories.Actions} />
+
+## Three kinds
+
+| Kind | Parts | Looks like | Closes on a choice |
+| --- | --- | --- | --- |
+| Actions | `DropdownMenuItem`, `variant="destructive"` for Delete | 16 px icon, label; Delete in `danger/text` after a separator | Yes |
+| Single select | `DropdownMenuRadioGroup` with `DropdownMenuRadioItem` | A check in `primary/text` on the right of the chosen option | Yes |
+| Multi select | `DropdownMenuCheckboxItem` | The Checkbox box on the left of every option | No: add `onSelect={(e) => e.preventDefault()}` |
+
+Put the current choice in the trigger: the chosen option for single select ("Newest first"), the
+count for multi select ("Status (2)"). Use `DropdownMenuLabel` to name the list ("Sort by").
+
+## Density
+
+`density` on `DropdownMenuContent`:
+
+- **default:** 36 px items (`size/control-sm`), 12 px side padding. Most screens.
+- **dense:** 32 px items (`size/control-xs`), 8 px side padding. With dense tables and toolbars;
+  open it from a small (`size="sm"`) button.
+
+## Micro-interaction spec
+
+- **Trigger:** a click, or Enter, Space or Arrow Down on the focused button.
+- **Rules:** the menu opens below the button and focus moves to the first item. Arrow keys move
+  through the items and skip disabled ones; typing a letter jumps to the next item that starts with
+  it. Enter or Space chooses. Escape, a click outside or Tab closes it and returns focus to the
+  button.
+- **Feedback:** the highlighted item turns `bg/canvas`; a chosen radio item shows its check and a
+  checked checkbox item fills `primary` (both announced through `aria-checked`). The menu fades in
+  and out over `--mz-duration-fast` with `--mz-easing-standard`. No shadow.
+- **Loops and modes:** reduced motion drops the fade. Dark mode uses the same roles. Touch has no
+  hover; items stay 32 px or taller.
+
+## All states
+
+<Stories includePrimary={false} />
