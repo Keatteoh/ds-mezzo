@@ -3,20 +3,44 @@ import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 
 import preview from '../../../.storybook/preview'
 import { purchaseOrders, selectedPurchaseOrderIds } from '@/prototype/purchase-orders'
-import { DataTable, type DataTableSort } from './data-table'
+import {
+  purchaseOrderBulkActions,
+  purchaseOrderColumns,
+  purchaseOrderCopy,
+  purchaseOrderDefaultSort,
+  purchaseOrderRowActions,
+  type PurchaseOrder,
+} from '@/prototype/purchase-order-columns'
+import { DataTable, type DataTableProps, type DataTableSort } from './data-table'
+
+type Args = DataTableProps<PurchaseOrder>
+/** The spies inside the action lists, for the play tests. */
+const spies = ({ rowActions = [], bulkActions = [], errorMessage }: Args) => {
+  return {
+    onView: rowActions[0].onSelect,
+    onDelete: rowActions[2].onSelect,
+    onExportSelected: bulkActions[0].onSelect,
+    onDeleteSelected: bulkActions[1].onSelect,
+    onRetry: errorMessage!.action!.onClick!,
+  }
+}
 
 // Docs live in data-table.mdx (overview, states, micro-interaction spec), so no autodocs tag.
 const meta = preview.meta({
   title: 'Organisms/DataTable',
-  component: DataTable,
+  // DataTable is generic; the stories use it with purchase orders.
+  component: DataTable as (props: Args) => React.ReactElement,
   args: {
+    columns: purchaseOrderColumns,
     rows: purchaseOrders,
-    onView: fn(),
-    onEdit: fn(),
-    onDelete: fn(),
-    onExportSelected: fn(),
-    onDeleteSelected: fn(),
-    onRetry: fn(),
+    getRowId: (order: PurchaseOrder) => order.id,
+    getRowLabel: (order: PurchaseOrder) => order.number,
+    label: purchaseOrderCopy.label,
+    defaultSort: purchaseOrderDefaultSort,
+    rowActions: purchaseOrderRowActions({ onView: fn(), onEdit: fn(), onDelete: fn() }),
+    bulkActions: purchaseOrderBulkActions({ onExport: fn(), onDelete: fn() }),
+    empty: purchaseOrderCopy.empty,
+    errorMessage: { ...purchaseOrderCopy.error, action: { label: purchaseOrderCopy.retry, onClick: fn() } },
     onSortChange: fn(),
     onSelectedIdsChange: fn(),
     onPageChange: fn(),
@@ -24,6 +48,13 @@ const meta = preview.meta({
   },
   argTypes: {
     density: { control: 'inline-radio', options: ['default', 'dense'] },
+    // Code, not settings: listed in the docs table without an editor.
+    columns: { control: false },
+    rows: { control: false },
+    rowActions: { control: false },
+    bulkActions: { control: false },
+    empty: { control: false },
+    errorMessage: { control: false },
   },
   decorators: [
     (Story) => (
@@ -79,7 +110,7 @@ export const RowMenuOpen = meta.story({
 
 /** No orders yet, with the button that makes one. */
 export const Empty = meta.story({
-  args: { rows: [], emptyAction: { label: 'New purchase order', onClick: fn() } },
+  args: { rows: [], empty: { ...purchaseOrderCopy.empty, action: { label: purchaseOrderCopy.newOrder, onClick: fn() } } },
 })
 
 /** Loading: skeleton rows at the real 52 px height, one per row on the page. */
@@ -176,9 +207,13 @@ export const BulkActions = meta.story({
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.click(canvas.getByRole('button', { name: 'Export' }))
-    await expect(args.onExportSelected).toHaveBeenCalledWith(selectedPurchaseOrderIds)
+    const { onExportSelected, onDeleteSelected } = spies(args)
+    await expect(onExportSelected).toHaveBeenCalledWith(
+      selectedPurchaseOrderIds,
+      selectedPurchaseOrderIds.map((id) => expect.objectContaining({ id }))
+    )
     await userEvent.click(canvas.getByRole('button', { name: 'Delete' }))
-    await expect(args.onDeleteSelected).toHaveBeenCalledWith(selectedPurchaseOrderIds)
+    await expect(onDeleteSelected).toHaveBeenCalledWith(selectedPurchaseOrderIds, expect.any(Array))
     await userEvent.click(canvas.getByRole('button', { name: 'Clear selection' }))
     await expect(canvas.queryByText('2 selected')).toBeNull()
   },
@@ -194,7 +229,7 @@ export const RowMenuWithKeyboard = meta.story({
     await waitFor(() => expect(within(menu).getByRole('menuitem', { name: 'View' })).toHaveFocus())
     await expect(trigger).toHaveAttribute('aria-expanded', 'true')
     await userEvent.keyboard('{ArrowDown}{ArrowDown}{Enter}')
-    await expect(args.onDelete).toHaveBeenCalledWith(expect.objectContaining({ number: 'PO-20417' }))
+    await expect(spies(args).onDelete).toHaveBeenCalledWith(expect.objectContaining({ number: 'PO-20417' }))
     await waitFor(() => expect(trigger).toHaveFocus())
   },
 })
@@ -229,7 +264,7 @@ export const ChangesPageSize = meta.story({
   },
 })
 
-function ControlledTable(args: React.ComponentProps<typeof DataTable>) {
+function ControlledTable(args: Args) {
   const [sort, setSort] = useState<DataTableSort>({ key: 'amount', direction: 'descending' })
   const [selectedIds, setSelectedIds] = useState<string[]>([])
   const [page, setPage] = useState(0)
@@ -269,6 +304,6 @@ export const Retries = meta.story({
     const canvas = within(canvasElement)
     await expect(canvas.getByRole('alert')).toHaveTextContent("Couldn't load purchase orders")
     await userEvent.click(canvas.getByRole('button', { name: 'Try again' }))
-    await expect(args.onRetry).toHaveBeenCalledTimes(1)
+    await expect(spies(args).onRetry).toHaveBeenCalledTimes(1)
   },
 })
