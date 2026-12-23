@@ -21,7 +21,28 @@ a detail page instead.
   file small; that is not the product default.
 - **Left-aligned headers.** Every header label is left-aligned, including Amount, even though the
   amounts themselves are right-aligned so their digits line up.
-- **No shadows.** Hover, selection and the open row menu use fills and outlines only.
+- **Shadows only for depth.** Atoms and molecules never use shadows. The table is an organism, so it
+  may use one where depth helps people understand the layout: the `shadow/sticky-edge` edge on the
+  sticky columns, shown only while the table is scrolled sideways. Hover, selection and the open
+  row menu still use fills and outlines only.
+
+## Narrow screens
+
+The layout follows the table's own width (a container query at 576 px), not the window's, so a
+table in a narrow panel behaves the same as one on a phone.
+
+- **Sticky columns.** The checkbox and the first data column stay put while the rest scrolls
+  sideways. Once the table has scrolled, an 8 px `shadow/sticky-edge` gradient appears at the
+  first column's right edge to show that content is passing underneath.
+- **Scroll box.** When the table is wider than its box, the box can be focused with Tab and is
+  named "…, scrolls sideways", so keyboard users can scroll it with the arrow keys.
+- **Messages.** Empty, error and loading messages are centred in the visible width, not the full
+  table width.
+- **Bulk bar.** The count and Clear selection sit on one line, the actions on the next. Actions
+  that don't fit move into a More actions menu, in order; destructive actions always go into the
+  menu, after a separator.
+- **Pagination.** Rows per page sits on one line; the range with Previous and Next sits on the
+  next.
 
 ## Anatomy
 
@@ -171,15 +192,18 @@ Structure: trigger, rules, feedback, loops and modes.
 | Menu appears and closes | Fades | `--mz-duration-fast`, `--mz-easing-standard` |
 | Page changes | The range text updates and is announced politely | none |
 | Focus | 2 px `focus-ring` outline on the checkbox, sort button or button | none |
+| Scrolled sideways | The sticky edge shadow fades in; it fades out back at the start | `--mz-shadow-sticky-edge`, `--mz-duration-fast`, `--mz-easing-standard` |
 
 ### Loops and modes
 
 - **Loop:** every sort, selection or page change starts the same cycle; nothing repeats by itself.
   Skeletons don't pulse.
 - **Reduced motion:** with `prefers-reduced-motion: reduce` hover, sort and menu changes happen
-  without transitions.
+  without transitions, and the edge shadow appears without fading.
 - **Touch:** no hover; the checkbox's touch target is 44 px; the row actions button is 36 px.
-- **Narrow screens:** the table keeps its 1040 px minimum width and scrolls sideways inside its box.
+- **Narrow screens:** the table keeps its 1040 px minimum width and scrolls sideways inside its box,
+  with the first two columns sticky. Below 576 px the bulk bar and pagination wrap onto two lines
+  (see Narrow screens above).
 - **Dark mode:** the same rules on the dark `bg/surface`, `bg/canvas` and `primary/subtle`.
 
 ## All states

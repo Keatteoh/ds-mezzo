@@ -618,13 +618,6 @@
         ],
         "alpha": 0.121569,
         "hex": "#011916"
-      },
-      "$extensions": {
-        "design.kalka": {
-          "scopes": [
-            "ALL_SCOPES"
-          ]
-        }
       }
     }
   },
