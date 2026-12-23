@@ -56,6 +56,8 @@
     --color-disabled-foreground: var(--mz-text-disabled);
     --color-field: var(--mz-border-field);
     --color-field-hover: var(--mz-border-field-hover);
+    /* Backdrop behind dialogs (Kalka overlay/scrim). */
+    --color-scrim: var(--mz-overlay-scrim);
     --height-control-sm: var(--mz-size-control-sm);
     --height-control: var(--mz-size-control-md);
     --height-control-lg: var(--mz-size-control-lg);

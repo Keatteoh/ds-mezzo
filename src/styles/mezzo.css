@@ -85,6 +85,7 @@
   --mz-color-flame-400: #ff8259;
   --mz-color-flame-500: #ff5100;
   --mz-shadow-sticky-edge: rgba(1, 25, 22, 0.121569);
+  --mz-overlay-scrim: rgba(1, 25, 22, 0.4);
   --mz-space-0: 0px;
   --mz-space-4: 4px;
   --mz-space-8: 8px;
@@ -193,6 +194,7 @@
 /* Dark: Semantic tokens only; primitives come from :root. */
 .dark {
   --mz-shadow-sticky-edge: rgba(0, 0, 0, 0.4);
+  --mz-overlay-scrim: rgba(0, 0, 0, 0.6);
   --mz-bg-canvas: var(--mz-color-neutral-950);
   --mz-bg-surface: var(--mz-color-neutral-900);
   --mz-bg-subtle: var(--mz-color-neutral-800);
