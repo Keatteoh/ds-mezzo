@@ -1,7 +1,18 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 
 import preview from '../../../.storybook/preview'
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/atoms/alert-dialog'
+import { deleteOrdersCopy } from '@/prototype/confirmations'
 import { purchaseOrders, selectedPurchaseOrderIds } from '@/prototype/purchase-orders'
 import {
   purchaseOrderBulkActions,
@@ -12,6 +23,8 @@ import {
   type PurchaseOrder,
 } from '@/prototype/purchase-order-columns'
 import { DataTable, type DataTableProps, type DataTableSort } from './data-table'
+import { Toaster } from './toast'
+import { toast } from './toast-store'
 
 type Args = DataTableProps<PurchaseOrder>
 /** The spies inside the action lists, for the play tests. */
@@ -310,9 +323,12 @@ export const Retries = meta.story({
 
 // Narrow screens: the Kalka DataTable / Mobile frames, at 375 px.
 
-/** A 375 px box, the width of the Kalka Mobile frames. The layout follows the box, not the window. */
+/**
+ * At most 375 px wide, the width of the Kalka Mobile frames, so it also fits inside Storybook's
+ * smaller mobile viewports. The layout follows the box, not the window.
+ */
 const narrow = (Story: () => React.ReactNode) => (
-  <div className="w-[375px]">
+  <div className="w-full max-w-[375px]">
     <Story />
   </div>
 )
@@ -435,3 +451,178 @@ export const MobileEmpty = meta.story({
 })
 
 export const MobileError = meta.story({ decorators: [narrow], args: { error: true } })
+
+// Delete flow: the DataTable, AlertDialog and Toast together, wired the way a page would.
+
+/**
+ * A page that owns the rows. Delete, from a row menu or the bulk bar, asks first; confirming
+ * removes the rows and shows a success toast whose Undo puts them back.
+ */
+function DeleteFlowPage(args: Args) {
+  const [rows, setRows] = useState(purchaseOrders)
+  const [selectedIds, setSelectedIds] = useState<string[]>([])
+  const [open, setOpen] = useState(false)
+  // Kept after closing, so the dialog's text doesn't vanish while it fades out.
+  const [pending, setPending] = useState<PurchaseOrder[]>([])
+  const pageId = useId()
+  const pageElement = () => document.getElementById(pageId)!
+  // Where focus goes if they cancel: the button that asked.
+  const [askedFrom, setAskedFrom] = useState<HTMLElement | null>(null)
+  const [confirmed, setConfirmed] = useState(false)
+  const copy = deleteOrdersCopy(pending.map((order) => order.number))
+
+  const ask = (orders: PurchaseOrder[], from: HTMLElement | null) => {
+    setAskedFrom(from)
+    setConfirmed(false)
+    setPending(orders)
+    setOpen(true)
+  }
+
+  const askForRow = (order: PurchaseOrder) =>
+    ask([order], pageElement().querySelector<HTMLElement>(`[aria-label="Actions for ${order.number}"]`))
+  const askForSelection = (_ids: string[], orders: PurchaseOrder[]) =>
+    ask(orders, document.activeElement as HTMLElement | null)
+
+  const remove = () => {
+    const deleted = pending
+    const ids = new Set(deleted.map((order) => order.id))
+    setConfirmed(true)
+    setRows((current) => current.filter((order) => !ids.has(order.id)))
+    setSelectedIds((current) => current.filter((id) => !ids.has(id)))
+    toast({
+      tone: 'success',
+      ...copy.deleted,
+      action: {
+        ...copy.deleted.action,
+        // Back in their old places: the sample list keeps the original order.
+        onClick: () => setRows((current) => purchaseOrders.filter((order) => current.includes(order) || ids.has(order.id))),
+      },
+    })
+  }
+
+  return (
+    <div id={pageId}>
+      <DataTable
+        {...args}
+        rows={rows}
+        selectedIds={selectedIds}
+        onSelectedIdsChange={setSelectedIds}
+        rowActions={purchaseOrderRowActions({ onView: fn(), onEdit: fn(), onDelete: askForRow })}
+        bulkActions={purchaseOrderBulkActions({ onExport: fn(), onDelete: askForSelection })}
+      />
+      <AlertDialog open={open} onOpenChange={setOpen}>
+        <AlertDialogContent
+          onCloseAutoFocus={(event) => {
+            // The button that asked is gone after a delete, so focus moves to the table.
+            event.preventDefault()
+            const target = confirmed
+              ? pageElement().querySelector<HTMLElement>('[aria-label="Select all on this page"]')
+              : askedFrom
+            target?.focus()
+          }}
+        >
+          <AlertDialogHeader>
+            <AlertDialogTitle>{copy.title}</AlertDialogTitle>
+            <AlertDialogDescription>{copy.description}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{copy.cancel}</AlertDialogCancel>
+            <AlertDialogAction variant="destructive" onClick={remove}>
+              {copy.confirm}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+      <Toaster />
+    </div>
+  )
+}
+
+/** Presses Tab (or Shift+Tab) until focus reaches the element, as a keyboard user would. */
+const tabTo = async (element: HTMLElement, shift = false) => {
+  for (let i = 0; i < 40 && document.activeElement !== element; i++) await userEvent.tab({ shift })
+  await expect(element).toHaveFocus()
+}
+
+/**
+ * Delete from the bulk bar or a row menu: the AlertDialog asks, confirming removes the rows and a
+ * success toast offers Undo, which puts them back. The play test uses only the keyboard.
+ */
+export const DeleteFlow = meta.story({
+  render: (args) => <DeleteFlowPage {...args} />,
+  beforeEach: () => {
+    toast.dismiss()
+  },
+  play: async ({ canvasElement, step }) => {
+    const canvas = within(canvasElement)
+    const page = within(canvasElement.ownerDocument.body)
+    const checkbox = (number: string) => canvas.getByRole('checkbox', { name: `Select ${number}` })
+
+    await step('Select two rows with Space', async () => {
+      await tabTo(checkbox('PO-20417'))
+      await userEvent.keyboard(' ')
+      await tabTo(checkbox('PO-20415'))
+      await userEvent.keyboard(' ')
+      await expect(canvas.getByText('2 selected')).toBeVisible()
+    })
+
+    await step('Delete from the bulk bar: the dialog asks, focus on Cancel', async () => {
+      await tabTo(canvas.getByRole('button', { name: 'Delete' }), true)
+      await userEvent.keyboard('{Enter}')
+      const dialog = await page.findByRole('alertdialog', { name: 'Delete 2 purchase orders?' })
+      await expect(dialog).toHaveAccessibleDescription(
+        "PO-20417 and PO-20415 will be deleted for everyone. This can't be undone."
+      )
+      await waitFor(() => expect(page.getByRole('button', { name: 'Cancel' })).toHaveFocus())
+    })
+
+    await step('Confirm: the rows go and a success toast offers Undo', async () => {
+      await userEvent.tab()
+      await expect(page.getByRole('button', { name: 'Delete 2 orders' })).toHaveFocus()
+      await userEvent.keyboard('{Enter}')
+      await waitFor(() => expect(page.queryByRole('alertdialog')).toBeNull())
+      await expect(canvas.queryByRole('checkbox', { name: 'Select PO-20417' })).toBeNull()
+      await expect(canvas.queryByRole('checkbox', { name: 'Select PO-20415' })).toBeNull()
+      await expect(canvas.getByText('1–10 of 28')).toBeVisible()
+      await expect(canvas.getByRole('checkbox', { name: 'Select all on this page' })).toHaveFocus()
+      await expect(await canvas.findByText('2 purchase orders deleted')).toBeVisible()
+    })
+
+    await step('Undo from the toast: F8, Tab to Undo, Enter', async () => {
+      await userEvent.keyboard('[F8]')
+      await userEvent.tab()
+      await tabTo(canvas.getByRole('button', { name: 'Undo' }))
+      await userEvent.keyboard('{Enter}')
+      await waitFor(() => expect(checkbox('PO-20417')).toBeInTheDocument())
+      await expect(checkbox('PO-20415')).toBeInTheDocument()
+      await expect(canvas.getByText('1–10 of 30')).toBeVisible()
+    })
+
+    await step('Delete from a row menu, then cancel: nothing changes, focus goes back', async () => {
+      const actions = canvas.getByRole('button', { name: 'Actions for PO-20416' })
+      await tabTo(actions)
+      await userEvent.keyboard('{Enter}')
+      await waitFor(() => expect(page.getByRole('menuitem', { name: 'View' })).toHaveFocus())
+      await userEvent.keyboard('{End}')
+      await expect(page.getByRole('menuitem', { name: 'Delete' })).toHaveFocus()
+      await userEvent.keyboard('{Enter}')
+      await page.findByRole('alertdialog', { name: 'Delete PO-20416?' })
+      await userEvent.keyboard('{Escape}')
+      await waitFor(() => expect(page.queryByRole('alertdialog')).toBeNull())
+      await expect(actions).toHaveFocus()
+      await expect(checkbox('PO-20416')).toBeInTheDocument()
+    })
+
+    await step('Delete from a row menu and confirm', async () => {
+      await userEvent.keyboard('{Enter}')
+      await waitFor(() => expect(page.getByRole('menuitem', { name: 'View' })).toHaveFocus())
+      await userEvent.keyboard('{End}{Enter}')
+      await page.findByRole('alertdialog', { name: 'Delete PO-20416?' })
+      await userEvent.tab()
+      await expect(page.getByRole('button', { name: 'Delete order' })).toHaveFocus()
+      await userEvent.keyboard('{Enter}')
+      await waitFor(() => expect(canvas.queryByRole('checkbox', { name: 'Select PO-20416' })).toBeNull())
+      await expect(await canvas.findByText('PO-20416 deleted')).toBeVisible()
+    })
+  },
+})
