@@ -1,0 +1,116 @@
+import { Meta, Title, Canvas, Controls, Stories } from '@storybook/addon-docs/blocks'
+import * as DataTableStories from './data-table.stories'
+
+<Meta of={DataTableStories} />
+
+<Title />
+
+A table of purchase orders that people can sort, select, page through and act on, one row at a
+time or in bulk. Use it wherever a list of orders needs comparing or acting on; for a single order,
+use a detail page instead.
+
+<Canvas of={DataTableStories.Default} />
+<Controls of={DataTableStories.Default} />
+
+## Rules for every table
+
+- **10 rows by default.** Every table built with this component opens at 10 rows per page
+  (`defaultPageSize` is 10). It shows fewer only when there are fewer than 10 results. People can
+  switch to 25 or 50 with Rows per page. The Kalka frames show 5–6 rows only to keep the design
+  file small; that is not the product default.
+- **Left-aligned headers.** Every header label is left-aligned, including Amount, even though the
+  amounts themselves are right-aligned so their digits line up.
+- **No shadows.** Hover, selection and the open row menu use fills and outlines only.
+
+## Anatomy
+
+From top to bottom, on `card` (Kalka `bg/surface`), `rounded-md`, with `border/default` hairlines
+between parts:
+
+1. **Bulk action bar** (only while rows are selected): the count, Clear selection (Tertiary),
+   then Export (Secondary) and Delete (Destructive) on the right, on `primary/subtle`.
+2. **Header** (44 px, 36 px dense): a select-all checkbox, then PO number, Vendor, Requester,
+   Amount, Status and Date. Each label is a sort button with a 16 px icon.
+3. **Rows** (52 px, 36 px dense): checkbox, order number (semibold), vendor, requester with a small
+   initials Avatar, amount, status Badge, date (`text/secondary`), and a 36 px row actions button.
+4. **Pagination**: Rows per page (Select), the range ("1–10 of 46"), Previous and Next
+   (Secondary).
+
+The Kalka design is on the Components page: the frames DataTable / Default, Selection, Row menu
+open, Empty, Loading, Error, Dense and Dense selection, built from the Table header, Table row,
+Table row skeleton, Bulk action bar and Table pagination components.
+
+| Status | Badge | Icon |
+| --- | --- | --- |
+| Draft | Neutral | `circle-dashed` |
+| In review | Primary | `clock` |
+| Approved | Success | `check` |
+| Due soon | Warning | `triangle-alert` |
+| Overdue | Danger | `circle-alert` |
+| Scheduled | Info | `calendar` |
+
+## Data and state
+
+The table is presentational. Pass every order in `rows`; it sorts them and shows one page. Sort,
+selection, page and page size each work uncontrolled (`defaultSort`, `defaultSelectedIds`,
+`defaultPage`, `defaultPageSize`) or controlled (`sort`, `selectedIds`, `page`, `pageSize` with
+their `on…Change` callbacks). Loading, error and the actions are the app's: `loading`, `error`
+with `onRetry`, `onView`, `onEdit`, `onDelete`, `onExportSelected` and `onDeleteSelected`.
+
+## Micro-interaction spec
+
+Structure: trigger, rules, feedback, loops and modes.
+
+### Trigger
+
+- **User:** clicks or presses Enter or Space on a header to sort; Space or a click on a checkbox to
+  select; Enter, Space or a click on the row actions button to open its menu; the bulk and
+  pagination buttons; Rows per page.
+- **System:** the app sets `loading` while it fetches and `error` when the fetch fails.
+
+### Rules
+
+1. **Sort:** the table opens sorted by Date, newest first. A header cycles ascending, descending,
+   then unsorted. Sorting goes back to page 1. Only one column sorts at a time.
+2. **Select:** a row checkbox toggles that row. The header checkbox shows checked when every row on
+   the page is selected, indeterminate when some are, and selects or clears the whole page.
+   Selection is kept across pages and sorts.
+3. **Bulk bar:** appears above the header while one or more rows are selected and goes when the
+   selection is cleared. Its actions act on every selected row, on any page.
+4. **Row menu:** View, Edit, then a separator and Delete (destructive). It opens below the button,
+   aligned to its right edge. Escape or a choice closes it and returns focus to the button.
+5. **Pages:** 10 rows per page by default (see the rules above). Changing the page size goes back to
+   page 1. Previous is disabled on the first page and Next on the last.
+6. **Loading:** the header stays (its checkbox and sort buttons disabled) and each body row is a
+   skeleton at the real row height, one per row on the page, so nothing jumps when the data comes.
+7. **Empty and error:** replace the rows with a message and one button; no pagination. The error
+   is announced as an alert.
+8. **Dense:** 36 px rows and header, 12 px cell padding and small (36 px) buttons. Use it for
+   screens that compare many rows; the default suits most pages.
+
+### Feedback
+
+| Moment | What changes | Tokens |
+| --- | --- | --- |
+| Row hover | Row turns `bg/canvas` | `--mz-duration-fast`, `--mz-easing-standard` |
+| Row selected | Row turns `primary/subtle`; the count in the bulk bar updates and is announced | `--mz-duration-fast` |
+| Sorted | The label turns `text/primary` and its icon becomes an arrow in `primary/text`; `aria-sort` changes | `--mz-duration-fast` |
+| Unsorted header | Label in `text/secondary`, up-down icon in `text/disabled` | none |
+| Menu open | The row actions button gets an inset `border/field` outline (tables only) | none |
+| Menu appears and closes | Fades | `--mz-duration-fast`, `--mz-easing-standard` |
+| Page changes | The range text updates and is announced politely | none |
+| Focus | 2 px `focus-ring` outline on the checkbox, sort button or button | none |
+
+### Loops and modes
+
+- **Loop:** every sort, selection or page change starts the same cycle; nothing repeats by itself.
+  Skeletons don't pulse.
+- **Reduced motion:** with `prefers-reduced-motion: reduce` hover, sort and menu changes happen
+  without transitions.
+- **Touch:** no hover; the checkbox's touch target is 44 px; the row actions button is 36 px.
+- **Narrow screens:** the table keeps its 1040 px minimum width and scrolls sideways inside its box.
+- **Dark mode:** the same rules on the dark `bg/surface`, `bg/canvas` and `primary/subtle`.
+
+## All states
+
+<Stories includePrimary={false} />

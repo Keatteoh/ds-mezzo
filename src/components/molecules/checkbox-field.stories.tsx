@@ -24,6 +24,24 @@ export const CheckedHover = meta.story({ args: { defaultChecked: true }, paramet
 export const CheckedFocus = meta.story({ args: { defaultChecked: true }, parameters: focus })
 export const CheckedDisabled = meta.story({ args: { defaultChecked: true, disabled: true } })
 
+/** A parent box whose children are only partly checked, such as a table's select-all. */
+export const Indeterminate = meta.story({ args: { defaultChecked: 'indeterminate' } })
+export const IndeterminateHover = meta.story({ args: { defaultChecked: 'indeterminate' }, parameters: hover })
+export const IndeterminateFocus = meta.story({ args: { defaultChecked: 'indeterminate' }, parameters: focus })
+export const IndeterminateDisabled = meta.story({ args: { defaultChecked: 'indeterminate', disabled: true } })
+
+/** Clicking an indeterminate box checks it. */
+export const IndeterminateToChecked = meta.story({
+  args: { defaultChecked: 'indeterminate' },
+  play: async ({ args, canvasElement }) => {
+    const box = within(canvasElement).getByRole('checkbox', { name: notifyApprovers.label })
+    await expect(box).toHaveAttribute('aria-checked', 'mixed')
+    await userEvent.click(box)
+    await expect(box).toHaveAttribute('aria-checked', 'true')
+    await expect(args.onCheckedChange).toHaveBeenCalledWith(true)
+  },
+})
+
 /** Space toggles; Enter doesn't, so it can still submit the form. Clicking the label toggles too. */
 export const KeyboardToggle = meta.story({
   play: async ({ args, canvasElement }) => {

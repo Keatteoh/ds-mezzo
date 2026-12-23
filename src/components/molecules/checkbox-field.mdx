@@ -15,10 +15,13 @@ option from several, use Radio.
 ## Anatomy
 
 `CheckboxField` is a 20 px box (`Checkbox`) with its label. The Kalka design is the `Checkbox` set
-on the Components page: Checked Off and On, each with Default, Hover, Focus and Disabled. The box
+on the Components page: Checked Off, On and Indeterminate, each with Default, Hover, Focus and
+Disabled. The box
 has an invisible 44 px touch target, and the label is part of the target too.
 
-Kalka has no indeterminate (mixed) design, so don't pass `checked="indeterminate"`.
+**Indeterminate** (`checked="indeterminate"`) is for a parent box whose children are only partly
+checked, such as a table's select-all. It shows a minus on the checked fill and reads as "mixed".
+Clicking it checks the box (and so all its children). Never use it for a box that stands alone.
 
 ## Micro-interaction spec
 
@@ -51,6 +54,7 @@ Structure: trigger, rules, feedback, loops and modes.
 | Hover, checked | Fill and border step darker | `primary` → `primary-hover` |
 | Focus (keyboard) | 2 px ring, 2 px from the box | `focus-ring` |
 | Checked | Box fills, check mark appears in the on-primary colour | `primary`, `primary-foreground` |
+| Indeterminate | Box fills, minus appears in the on-primary colour | `primary`, `primary-foreground` |
 | Disabled | Grey fill and border; check mark in the disabled text colour | `bg-disabled`, `border-default`, `text-disabled` |
 
 There's no separate pressed state in Kalka: the change of state is the feedback. Colours change
