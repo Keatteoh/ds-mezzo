@@ -2,9 +2,10 @@ import * as React from 'react'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 
 import preview from '../../../.storybook/preview'
-import { toastMessages, toastTrigger } from '@/prototype/toasts'
+import { ordersToApprove, toastMessages, toastTrigger } from '@/prototype/toasts'
 import { Button } from '@/components/atoms/button'
-import { Toast, ToastProvider, ToastViewport, type ToastTone } from './toast'
+import { Toast, Toaster, ToastProvider, ToastViewport, type ToastTone } from './toast'
+import { toast, type ToastOptions } from './toast-store'
 
 const tones = ['neutral', 'success', 'warning', 'danger', 'info'] as const
 
@@ -16,30 +17,46 @@ const message = (tone: ToastTone) => ({
   action: { ...toastMessages[tone].action, onClick: fn() },
 })
 
-// Docs live in toast.mdx (overview, states, micro-interaction spec), so no autodocs tag.
+// Docs live in toast.mdx (overview, API, micro-interaction spec), so no autodocs tag.
 const meta = preview.meta({
   title: 'Organisms/Toast',
   component: Toast,
-  // State stories stay open (duration Infinity) so they can be looked at; the interaction
-  // stories below send real toasts with real timers.
+  // State stories render one Toast directly and stay open (duration Infinity) so they can be
+  // looked at. The stories further down send real toasts with toast() and a Toaster.
   args: { ...message('success'), duration: Infinity },
   argTypes: {
     tone: { control: 'inline-radio', options: tones },
     duration: { control: 'number' },
   },
+  // The story name in the label keeps each region's name unique when the docs page shows many.
+  render: (args, { name }) => (
+    <ToastProvider>
+      <Toast {...args} />
+      <ToastViewport label={`${name} notifications ({hotkey})`} />
+    </ToastProvider>
+  ),
   decorators: [
+    // The transform makes this box the containing block of the fixed viewport, so each story
+    // shows its toasts in its own canvas instead of the page corner.
     (Story) => (
-      <ToastProvider>
-        {/* The transform makes this box the containing block of the fixed viewport, so each
-            story shows its toasts in its own canvas instead of the page corner. */}
-        <div className="relative min-h-64 [transform:translateZ(0)]">
-          <Story />
-          <ToastViewport />
-        </div>
-      </ToastProvider>
+      <div className="relative min-h-64 [transform:translateZ(0)]">
+        <Story />
+      </div>
     ),
   ],
+  // toast() keeps its list for the whole page, so close what an earlier story left open.
+  beforeEach: () => {
+    toast.dismiss()
+  },
 })
+
+/** Adds the one Toaster a page needs, after the story. */
+const withToaster = (Story: () => React.ReactNode) => (
+  <>
+    <Story />
+    <Toaster />
+  </>
+)
 
 // Kalka Tone = Neutral, Success, Warning, Danger, Info.
 export const Neutral = meta.story({ args: message('neutral') })
@@ -76,30 +93,51 @@ export const ActionHover = meta.story({ parameters: { pseudo: { hover: ['[data-t
 /** Pointer on the close button. */
 export const CloseHover = meta.story({ parameters: { pseudo: { hover: ['[data-toast-part="close"]'] } } })
 
+/**
+ * One button per tone, each calling toast(). Click several: they stack from the bottom, newest
+ * last, and a fourth closes the oldest.
+ */
+export const TriggerEachTone = meta.story({
+  render: () => (
+    <div className="flex flex-wrap gap-2 p-6">
+      {tones.map((tone) => (
+        <Button key={tone} variant="secondary" onClick={() => toast(message(tone))}>
+          {tone[0].toUpperCase() + tone.slice(1)}
+        </Button>
+      ))}
+    </div>
+  ),
+  decorators: [withToaster, (Story) => <div className="min-h-112"><Story /></div>],
+})
+
+/** Shows the given toasts once, by id, so a re-render doesn't add them again. */
+function ShowOnMount({ toasts }: { toasts: ToastOptions[] }) {
+  React.useEffect(() => {
+    toasts.forEach((options) => toast(options))
+  }, [toasts])
+  return null
+}
+
+const stack: ToastOptions[] = [
+  { id: 'stack-success', ...message('success'), duration: Infinity },
+  { id: 'stack-warning', ...message('warning'), duration: Infinity },
+  { id: 'stack-neutral', tone: 'neutral', title: toastMessages.titleOnly.title, duration: Infinity },
+]
+
 /** Several at once stack from the bottom, newest last, 8 px apart. */
 export const Stack = meta.story({
-  render: () => (
-    <>
-      <Toast {...message('success')} duration={Infinity} />
-      <Toast {...message('warning')} duration={Infinity} />
-      <Toast tone="neutral" title={toastMessages.titleOnly.title} duration={Infinity} />
-    </>
-  ),
+  render: () => <ShowOnMount toasts={stack} />,
   // The toasts are out of the page flow, so give the canvas room for all three.
-  decorators: [(Story) => <div className="min-h-112"><Story /></div>],
+  decorators: [withToaster, (Story) => <div className="min-h-112"><Story /></div>],
 })
 
 type SendOrderProps = { tone?: ToastTone; duration?: number }
 
 /** A button that sends a toast each time it is clicked, as a page would after saving. */
 function SendOrder({ tone = 'success', duration }: SendOrderProps) {
-  const [sent, setSent] = React.useState<number[]>([])
   return (
     <div className="p-6">
-      <Button onClick={() => setSent((ids) => [...ids, ids.length])}>{toastTrigger}</Button>
-      {sent.map((id) => (
-        <Toast key={id} {...message(tone)} duration={duration} />
-      ))}
+      <Button onClick={() => toast({ ...message(tone), duration })}>{toastTrigger}</Button>
     </div>
   )
 }
@@ -112,6 +150,7 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 /** Sending the order shows the toast, with its title, description, action and close button. */
 export const ShowsOnAction = meta.story({
   render: () => <SendOrder />,
+  decorators: [withToaster],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(canvas.queryByText(toastMessages.success.title)).toBeNull()
@@ -127,6 +166,7 @@ export const ShowsOnAction = meta.story({
 /** It closes by itself after its duration (shortened to 1 s here; 5 s by default). */
 export const AutoDismisses = meta.story({
   render: () => <SendOrder duration={1000} />,
+  decorators: [withToaster],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await sendOrder(canvasElement)
@@ -141,15 +181,16 @@ export const AutoDismisses = meta.story({
 /** The timer stops while the pointer is on the toast, and starts again when it leaves. */
 export const PausesOnHover = meta.story({
   render: () => <SendOrder duration={1000} />,
+  decorators: [withToaster],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await sendOrder(canvasElement)
     const title = await canvas.findByText(toastMessages.success.title)
-    const toast = title.closest<HTMLElement>('[data-slot="toast"]')!
-    await userEvent.hover(toast)
+    const toastElement = title.closest<HTMLElement>('[data-slot="toast"]')!
+    await userEvent.hover(toastElement)
     await wait(2000)
     await expect(canvas.getByText(toastMessages.success.title)).toBeVisible()
-    await userEvent.unhover(toast)
+    await userEvent.unhover(toastElement)
     await waitFor(() => expect(canvas.queryByText(toastMessages.success.title)).toBeNull(), {
       timeout: 4000,
     })
@@ -159,16 +200,93 @@ export const PausesOnHover = meta.story({
 /** F8 jumps to the toasts, Tab focuses the newest, Escape dismisses it. */
 export const DismissWithKeyboard = meta.story({
   render: () => <SendOrder />,
+  decorators: [withToaster],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await sendOrder(canvasElement)
     const title = await canvas.findByText(toastMessages.success.title)
-    const toast = title.closest<HTMLElement>('[data-slot="toast"]')!
+    const toastElement = title.closest<HTMLElement>('[data-slot="toast"]')!
     await userEvent.keyboard('[F8]')
     await expect(canvasElement.querySelector('[data-slot="toast-viewport"]')).toHaveFocus()
     await userEvent.tab()
-    await expect(toast).toHaveFocus()
+    await expect(toastElement).toHaveFocus()
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(canvas.queryByText(toastMessages.success.title)).toBeNull())
+  },
+})
+
+/** The Save button sits two components down and calls toast() itself: no props, no state. */
+function SaveButton() {
+  return (
+    <Button type="submit" onClick={() => toast({ tone: 'success', ...toastMessages.saved })}>
+      Save
+    </Button>
+  )
+}
+
+function OrderFormFooter() {
+  return (
+    <div className="flex justify-end gap-2 border-t border-border pt-4">
+      <Button type="button" variant="secondary">
+        Cancel
+      </Button>
+      <SaveButton />
+    </div>
+  )
+}
+
+function EditOrderForm() {
+  return (
+    <form
+      aria-label={`Edit ${ordersToApprove[0]}`}
+      className="m-6 flex max-w-96 flex-col gap-4 rounded-md border border-border bg-card p-4"
+      onSubmit={(event) => event.preventDefault()}
+    >
+      <h2 className="text-base leading-6 font-semibold text-foreground">{`Edit ${ordersToApprove[0]}`}</h2>
+      <OrderFormFooter />
+    </form>
+  )
+}
+
+/** A Save button nested in a form shows a toast through toast(), with the Toaster at the root. */
+export const ShowsFromNestedButton = meta.story({
+  render: () => <EditOrderForm />,
+  decorators: [withToaster],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const form = canvas.getByRole('form', { name: `Edit ${ordersToApprove[0]}` })
+    await userEvent.click(within(form).getByRole('button', { name: 'Save' }))
+    await waitFor(() => expect(canvas.getByText(toastMessages.saved.title)).toBeVisible())
+  },
+})
+
+/** Approving a fourth order closes the oldest toast, so no more than three are open. */
+export const KeepsThreeAtMost = meta.story({
+  render: () => {
+    let next = 0
+    return (
+      <div className="p-6">
+        <Button
+          onClick={() => {
+            const order = ordersToApprove[next++ % ordersToApprove.length]
+            toast({ tone: 'success', title: `${order} approved`, duration: Infinity })
+          }}
+        >
+          Approve next order
+        </Button>
+      </div>
+    )
+  },
+  decorators: [withToaster, (Story) => <div className="min-h-112"><Story /></div>],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const approve = canvas.getByRole('button', { name: 'Approve next order' })
+    for (let i = 0; i < 3; i++) await userEvent.click(approve)
+    await waitFor(() => expect(canvas.getByText(`${ordersToApprove[2]} approved`)).toBeVisible())
+    await expect(canvasElement.querySelectorAll('[data-slot="toast"]')).toHaveLength(3)
+    await userEvent.click(approve)
+    await waitFor(() => expect(canvas.queryByText(`${ordersToApprove[0]} approved`)).toBeNull())
+    await expect(canvas.getByText(`${ordersToApprove[3]} approved`)).toBeVisible()
+    await expect(canvasElement.querySelectorAll('[data-slot="toast"]')).toHaveLength(3)
   },
 })

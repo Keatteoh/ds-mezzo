@@ -1,4 +1,4 @@
-import { Meta, Title, Canvas, Controls, Stories } from '@storybook/addon-docs/blocks'
+import { Meta, Title, Canvas, Controls } from '@storybook/addon-docs/blocks'
 import * as ToastStories from './toast.stories'
 
 <Meta of={ToastStories} />
@@ -20,7 +20,7 @@ From left to right: a 20 px status icon in the tone's text colour (none for Neut
 (14 px semibold, `text/primary`) with an optional description (14 px, `text/secondary`) and one
 optional action (Tertiary Button, small), then a 36 px close button. The Kalka design is the
 `Toast` set on the Components page, Tone Neutral, Success, Warning, Danger and Info, State Default
-and Focus. Wrap the app once in `ToastProvider` and place one `ToastViewport` inside it.
+and Focus.
 
 | Tone | Icon | Use for |
 | --- | --- | --- |
@@ -30,6 +30,54 @@ and Focus. Wrap the app once in `ToastProvider` and place one `ToastViewport` in
 | Danger | `circle-alert` in `danger/text` | It failed; say what was kept and offer a retry |
 | Info | `info` in `info/text` | Something happened that the person didn't do |
 
+## Showing a toast
+
+Place one `Toaster` near the root of the app. Then any component, however deeply nested, shows a
+toast by calling `toast()`. Nothing is passed down and no component keeps toast state.
+
+```tsx
+import { Toaster } from "@/components/organisms/toast"
+import { toast } from "@/components/organisms/toast-store"
+
+// Once, at the root
+<App />
+<Toaster />
+
+// Anywhere, usually in an event handler
+toast({
+  tone: "success",
+  title: "PO-20417 approved",
+  action: { label: "Undo", altText: "Move it back from Approved orders", onClick: undoApproval },
+})
+```
+
+<Canvas of={ToastStories.TriggerEachTone} />
+
+### `toast(options)`
+
+Returns the toast's id.
+
+| Option | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | required | What happened, in a few words |
+| `tone` | `"neutral" \| "success" \| "warning" \| "danger" \| "info"` | `"neutral"` | Sets the icon; Danger stays open and is announced at once |
+| `description` | `ReactNode` | none | One sentence more, only if the title isn't enough |
+| `action` | `{ label, altText, onClick }` | none | One follow-up, such as Undo. `altText` says where else it can be done |
+| `duration` | `number` (ms) | the Toaster's, 5000 | `Infinity` keeps it open. Danger defaults to `Infinity` |
+| `id` | `string` | generated | Send the same id again to update that toast in place instead of adding one |
+| `closeLabel` | `string` | `"Dismiss"` | Accessible name of the close button |
+
+### `toast.dismiss(id?)`
+
+Closes the toast with that id, or every open toast when no id is given. It animates out like any
+other close.
+
+### `Toaster`
+
+Takes the `ToastProvider` props (`duration`, `swipeDirection`, `label`) and `viewportClassName`.
+At most **3** toasts are open at once: a fourth closes the oldest. `Toast`, `ToastProvider` and
+`ToastViewport` stay exported for a toast whose open state a page wants to control itself.
+
 ## Micro-interaction spec
 
 Structure: trigger, rules, feedback, loops and modes.
@@ -38,11 +86,12 @@ Structure: trigger, rules, feedback, loops and modes.
 
 - **System:** the result of something the person just did (sent an order, archived it) or an event
   that concerns them (an approval was requested). Never on page load.
-- **User:** none directly. The page that handled the action renders a `Toast`.
+- **User:** none directly. The code that handled the action calls `toast()`.
 
 ### Rules
 
-1. **Where:** bottom right, 24 px from the edges, newest at the bottom, 8 px apart.
+1. **Where:** bottom right, 24 px from the edges, newest at the bottom, 8 px apart. **At most
+   3** are open; a fourth closes the oldest.
 2. **How long:** closes on its own after 5 s. **Danger stays** until it is dismissed, because an
    error needs reading and usually a decision.
 3. **Pauses** while the pointer is over any toast, while keyboard focus is inside them, and while
@@ -72,7 +121,8 @@ focus ring sits on the button's edge so it clears the description.
 
 ### Loops and modes
 
-- **Loop:** each new toast starts its own timer; several stack without replacing each other.
+- **Loop:** each new toast starts its own timer; several stack without replacing each other, up
+  to 3. Sending a toast with an id that is already open updates it instead.
 - **Reduced motion:** with `prefers-reduced-motion: reduce` toasts appear and disappear without
   animation, and a swipe no longer slides them off.
 - **Touch:** no hover, so the timer runs unless the toast is touched; swiping right dismisses.
@@ -81,4 +131,18 @@ focus ring sits on the button's edge so it clears the description.
 
 ## All states
 
-<Stories includePrimary={false} />
+Each tone and state (Success is at the top), rendered as a single `Toast` that stays open. The interaction stories (show,
+auto-dismiss, pause, keyboard, nested Save button, the cap of 3, the stack) are in the sidebar:
+they share one toast list, so they are kept off this page.
+
+<Canvas of={ToastStories.Neutral} />
+<Canvas of={ToastStories.Warning} />
+<Canvas of={ToastStories.Danger} />
+<Canvas of={ToastStories.Info} />
+<Canvas of={ToastStories.TitleOnly} />
+<Canvas of={ToastStories.WithoutAction} />
+<Canvas of={ToastStories.LongText} />
+<Canvas of={ToastStories.Focus} />
+<Canvas of={ToastStories.ActionFocus} />
+<Canvas of={ToastStories.ActionHover} />
+<Canvas of={ToastStories.CloseHover} />

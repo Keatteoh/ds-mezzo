@@ -6,6 +6,7 @@ import { Toast as ToastPrimitive } from "radix-ui"
 import { cn } from "cn"
 
 import { Button } from "@/components/atoms/button"
+import { toast, useToastRecords } from "./toast-store"
 
 // From the Kalka Toast (Components page): Tone Neutral, Success, Warning, Danger and Info, State
 // Default and Focus. 360 px wide on bg/surface with a border/default hairline and radius md;
@@ -164,5 +165,34 @@ function Toast({
   )
 }
 
-export { Toast, ToastProvider, ToastViewport }
-export type { ToastAction, ToastProps, ToastTone }
+type ToasterProps = Omit<React.ComponentProps<typeof ToastPrimitive.Provider>, "children"> & {
+  /** Extra classes for the viewport, such as a different corner. */
+  viewportClassName?: string
+}
+
+/**
+ * Place once near the root of the app. It holds the provider, the viewport and every toast sent
+ * with `toast()`, so components that show a toast keep no state of their own.
+ */
+function Toaster({ viewportClassName, ...props }: ToasterProps) {
+  const records = useToastRecords()
+
+  return (
+    <ToastProvider {...props}>
+      {records.map(({ id, open, ...options }) => (
+        <Toast
+          key={id}
+          {...options}
+          open={open}
+          onOpenChange={(next) => {
+            if (!next) toast.dismiss(id)
+          }}
+        />
+      ))}
+      <ToastViewport className={viewportClassName} />
+    </ToastProvider>
+  )
+}
+
+export { Toast, Toaster, ToastProvider, ToastViewport }
+export type { ToastAction, ToasterProps, ToastProps, ToastTone }
