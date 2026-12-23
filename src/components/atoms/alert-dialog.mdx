@@ -1,0 +1,123 @@
+import { Meta, Title, Canvas, Controls, Stories } from '@storybook/addon-docs/blocks'
+import * as AlertDialogStories from './alert-dialog.stories'
+
+<Meta of={AlertDialogStories} />
+
+<Title />
+
+Asks people to confirm an action they can't take back, such as deleting purchase orders. It
+interrupts the page on purpose, so use it only when a mistake would be costly. For anything that
+can be undone, act at once and offer Undo in a toast instead.
+
+<Canvas of={AlertDialogStories.Open} />
+<Controls of={AlertDialogStories.Open} />
+
+## Writing it
+
+- **Title:** the question, with the verb and what it acts on: "Delete 2 purchase orders?"
+- **Description:** what is lost and for whom, and that it can't be undone. Name the items when
+  there are only a few.
+- **Action:** repeat the verb and the count, "Delete 2 orders", never "OK" or "Yes", so the
+  button makes sense on its own.
+- **Cancel:** always "Cancel".
+
+## Anatomy
+
+The Kalka design is the AlertDialog frames on the Components page: Open, Confirm hover, Confirm
+focus, Deleting, Error and Mobile.
+
+- **Scrim:** `overlay/scrim` over the whole page (Tailwind `bg-scrim`): neutral-950 at 40% in
+  light mode, black at 60% in dark mode.
+- **Box:** 440 px wide at most and 16 px from each edge on small screens, on `card` (Kalka
+  `bg/surface`) with a `border/default` hairline, `rounded-lg`, 24 px padding and 24 px between
+  its parts. No shadow: this is an atom, and the scrim already separates it from the page.
+- **Header:** the title, 18/28 px semibold `text/primary`; 8 px below it the description,
+  14/20 px `text/secondary`.
+- **Error** (`AlertDialogError`, only after a failure): a 20 px alert icon in `danger/default`
+  and 14/20 px text in `danger/text`.
+- **Footer:** Cancel (Secondary) then the action (Destructive for deletes), 12 px apart, on the
+  right. When the box is narrower than 384 px inside, which covers phones, the buttons stack
+  full width with the action on top. This follows the box's width (a container query), not the
+  window's.
+
+```tsx
+<AlertDialog>
+  <AlertDialogTrigger asChild>
+    <Button variant="secondary">Delete selected</Button>
+  </AlertDialogTrigger>
+  <AlertDialogContent busy={deleting}>
+    <AlertDialogHeader>
+      <AlertDialogTitle>Delete 2 purchase orders?</AlertDialogTitle>
+      <AlertDialogDescription>PO-20417 and PO-20415 will be deleted for everyone. This can't be undone.</AlertDialogDescription>
+    </AlertDialogHeader>
+    {failed && <AlertDialogError>Couldn't delete the orders. Check your connection, then try again.</AlertDialogError>}
+    <AlertDialogFooter>
+      <AlertDialogCancel disabled={deleting}>Cancel</AlertDialogCancel>
+      <AlertDialogAction
+        variant="destructive"
+        loading={deleting}
+        onClick={(event) => {
+          event.preventDefault() // stay open until the delete finishes
+          deleteOrders()
+        }}
+      >
+        Delete 2 orders
+      </AlertDialogAction>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>
+```
+
+`AlertDialogAction` closes the dialog when clicked. When the action takes time, call
+`event.preventDefault()` to keep it open, set `busy` on the content, `loading` on the action and
+`disabled` on Cancel, then close it yourself (controlled `open`) when it succeeds.
+
+## Micro-interaction spec
+
+Structure: trigger, rules, feedback, loops and modes.
+
+### Trigger
+
+- **User:** activates the control that starts a destructive action, such as Delete in the
+  DataTable bulk bar.
+- **System:** none. Never open a confirmation that the person didn't ask for.
+
+### Rules
+
+1. **Focus starts on Cancel**, the safe choice, so pressing Enter by reflex does nothing harmful.
+2. **Focus stays inside.** Tab and Shift+Tab move between Cancel and the action and wrap. The
+   page behind is hidden from screen readers.
+3. **Only a deliberate answer closes it:** Cancel, Escape, or the action. Clicking the scrim does
+   nothing.
+4. **While the action runs** (`busy`): the action shows its spinner at the same width, Cancel is
+   disabled, Escape is ignored, and the box is `aria-busy`.
+5. **If it fails**, the dialog stays open with the error above the buttons, and both buttons work
+   again so people can retry or cancel.
+6. **On close**, focus goes back to the control that opened it. After a successful delete, that
+   control may be gone, so move focus to something sensible, such as the table.
+
+### Feedback
+
+| Moment | What changes | Tokens |
+| --- | --- | --- |
+| Opens | Scrim and box fade in; the title and description are announced | `--mz-duration-base`, `--mz-easing-standard`, `overlay/scrim` |
+| Closes | Scrim and box fade out | `--mz-duration-fast`, `--mz-easing-standard` |
+| Action hover | The action turns `danger/hover` | `--mz-duration-fast` |
+| Focus | 2 px `focus-ring` outline, 2 px out | none |
+| Running | Spinner over the action's label; Cancel turns disabled | `--mz-duration-spin` |
+| Failed | The error row appears and is announced as an alert | none |
+
+### Loops and modes
+
+- **Loop:** each confirmation is one cycle. A failed action can be retried from the same dialog.
+- **Reduced motion:** with `prefers-reduced-motion: reduce` the dialog appears and disappears
+  without fading, and the spinner stops turning.
+- **Touch:** both buttons are 44 px high; on phones they are full width.
+- **Narrow screens:** stacked buttons with the action on top (Kalka Mobile).
+- **Dark mode:** the darker scrim, the dark `bg/surface` and the dark Destructive button.
+
+## All states
+
+Each story opens in its own frame, because an open dialog takes over the page.
+
+<Stories includePrimary={false} />
