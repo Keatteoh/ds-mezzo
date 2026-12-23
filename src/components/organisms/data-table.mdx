@@ -5,9 +5,10 @@ import * as DataTableStories from './data-table.stories'
 
 <Title />
 
-A table of purchase orders that people can sort, select, page through and act on, one row at a
-time or in bulk. Use it wherever a list of orders needs comparing or acting on; for a single order,
-use a detail page instead.
+A table that people can sort, select, page through and act on, one row at a time or in bulk. It
+takes any kind of row: the app gives it the columns, rows, actions and messages. The examples here
+are purchase orders. Use it wherever a list needs comparing or acting on; for a single record, use
+a detail page instead.
 
 <Canvas of={DataTableStories.Default} />
 <Controls of={DataTableStories.Default} />
@@ -20,7 +21,28 @@ use a detail page instead.
   file small; that is not the product default.
 - **Left-aligned headers.** Every header label is left-aligned, including Amount, even though the
   amounts themselves are right-aligned so their digits line up.
-- **No shadows.** Hover, selection and the open row menu use fills and outlines only.
+- **Shadows only for depth.** Atoms and molecules never use shadows. The table is an organism, so it
+  may use one where depth helps people understand the layout: the `shadow/sticky-edge` edge on the
+  sticky columns, shown only while the table is scrolled sideways. Hover, selection and the open
+  row menu still use fills and outlines only.
+
+## Narrow screens
+
+The layout follows the table's own width (a container query at 576 px), not the window's, so a
+table in a narrow panel behaves the same as one on a phone.
+
+- **Sticky columns.** The checkbox and the first data column stay put while the rest scrolls
+  sideways. Once the table has scrolled, an 8 px `shadow/sticky-edge` gradient appears at the
+  first column's right edge to show that content is passing underneath.
+- **Scroll box.** When the table is wider than its box, the box can be focused with Tab and is
+  named "…, scrolls sideways", so keyboard users can scroll it with the arrow keys.
+- **Messages.** Empty, error and loading messages are centred in the visible width, not the full
+  table width.
+- **Bulk bar.** The count and Clear selection sit on one line, the actions on the next. Actions
+  that don't fit move into a More actions menu, in order; destructive actions always go into the
+  menu, after a separator.
+- **Pagination.** Rows per page sits on one line; the range with Previous and Next sits on the
+  next.
 
 ## Anatomy
 
@@ -28,9 +50,9 @@ From top to bottom, on `card` (Kalka `bg/surface`), `rounded-md`, with `border/d
 between parts:
 
 1. **Bulk action bar** (only while rows are selected): the count, Clear selection (Tertiary),
-   then Export (Secondary) and Delete (Destructive) on the right, on `primary/subtle`.
-2. **Header** (44 px, 36 px dense): a select-all checkbox, then PO number, Vendor, Requester,
-   Amount, Status and Date. Each label is a sort button with a 16 px icon.
+   then the `bulkActions` on the right (Secondary, or Destructive for destructive ones; Export and Delete for purchase orders), on `primary/subtle`.
+2. **Header** (44 px, 36 px dense): a select-all checkbox, then the columns (for purchase orders: PO number, Vendor, Requester,
+   Amount, Status and Date). Each label is a sort button with a 16 px icon.
 3. **Rows** (52 px, 36 px dense): checkbox, order number (semibold), vendor, requester with a small
    initials Avatar, amount, status Badge, date (`text/secondary`), and a 36 px row actions button.
 4. **Pagination**: Rows per page (Select), the range ("1–10 of 30"), Previous and Next
@@ -39,6 +61,8 @@ between parts:
 The Kalka design is on the Components page: the frames DataTable / Default, Selection, Row menu
 open, Empty, Loading, Error, Dense and Dense selection, built from the Table header, Table row,
 Table row skeleton, Bulk action bar and Table pagination components.
+
+The purchase order example shows each status as a Badge:
 
 | Status | Badge | Icon |
 | --- | --- | --- |
@@ -49,16 +73,78 @@ Table row skeleton, Bulk action bar and Table pagination components.
 | Overdue | Danger | `circle-alert` |
 | Scheduled | Info | `calendar` |
 
+## Define your columns
+
+`DataTable<T>` works with any row type. Make the columns with `createDataTableColumnHelper<T>()`,
+which is TanStack's column helper typed for the table. Each column can say its width, the cell's
+classes and its skeleton in `meta`. The checkbox column and the row menu column are added for you.
+
+```tsx
+import { DataTable } from "@/components/organisms/data-table"
+import { createDataTableColumnHelper, formatAmount } from "@/components/organisms/data-table-columns"
+
+type Invoice = { id: string; vendor: string; total: number }
+
+const column = createDataTableColumnHelper<Invoice>()
+
+const columns = column.columns([
+  column.accessor("id", {
+    header: "Invoice",
+    sortFn: "alphanumeric",
+    meta: { width: "w-30", cellClassName: "font-semibold" },
+  }),
+  column.accessor("vendor", { header: "Vendor", sortFn: "text", meta: { cellClassName: "truncate" } }),
+  column.accessor("total", {
+    header: "Total",
+    sortFn: "basic",
+    // The table's locale travels in table meta.
+    cell: (info) => formatAmount(info.getValue(), info.table.options.meta?.locale),
+    meta: { width: "w-32", cellClassName: "text-right tabular-nums" },
+  }),
+])
+
+<DataTable
+  label="Invoices"
+  columns={columns}
+  rows={invoices}
+  getRowId={(invoice) => invoice.id}
+  rowActions={[
+    { label: "View", icon: Eye, onSelect: (invoice) => openInvoice(invoice.id) },
+    { label: "Delete", icon: Trash2, onSelect: confirmDelete, destructive: true },
+  ]}
+  bulkActions={[{ label: "Export", onSelect: (ids) => exportInvoices(ids) }]}
+  empty={{ title: "No invoices yet", description: "Invoices you receive show up here." }}
+  error={failed}
+  errorMessage={{ title: "Couldn't load invoices", action: { label: "Try again", onClick: refetch } }}
+/>
+```
+
+Keep these in a module, not inside a component, so they aren't rebuilt on every render. The full
+purchase order example is `src/prototype/purchase-order-columns.tsx`.
+
+| Prop | What it is |
+| --- | --- |
+| `columns` | The data columns, left to right. Sort keys are the column ids |
+| `rows`, `getRowId` | Every row, and a stable unique id for each (used for selection) |
+| `getRowLabel` | Names a row in "Select …" and "Actions for …". Defaults to the id |
+| `label` | The table's accessible name |
+| `rowActions` | The row menu: `{ label, icon, onSelect(row), destructive }`. A separator comes before the first destructive item. Leave it out for no menu column |
+| `bulkActions` | The bulk bar's buttons: `{ label, icon, onSelect(ids, rows), destructive }`. Destructive ones use the Destructive button |
+| `empty`, `errorMessage` | `{ title, description, action: { label, onClick } }` for the empty and error states |
+| `locale` | For dates and amounts. Defaults to `en-GB`, which gives "$12,480.00" and "18 Dec 2026" as in Kalka. Pass another, such as `en-US`, to change both |
+
+`formatAmount(amount, locale, currency)` and `formatDate(isoDate, locale)` format in the same
+way, US dollars by default.
+
 ## Data and state
 
 The table is built on TanStack Table v9 (`useTable` with the sorting, row selection and pagination
 features); the Table, Checkbox, DropdownMenu, Pagination and Skeleton atoms draw it. Pass every
-order in `rows`; it sorts them and shows one page. Sort,
-selection, page and page size each work uncontrolled (`defaultSort`, `defaultSelectedIds`,
-`defaultPage`, `defaultPageSize`) or controlled (`sort`, `selectedIds`, `page`, `pageSize` with
-their `on…Change` callbacks). Mix them freely: an app can own the page and leave sorting to the
-table. The Controlled story shows all three owned by the app. Loading, error and the actions are the app's: `loading`, `error`
-with `onRetry`, `onView`, `onEdit`, `onDelete`, `onExportSelected` and `onDeleteSelected`.
+row in `rows`; it sorts them and shows one page. Sort, selection, page and page size each work
+uncontrolled (`defaultSort`, `defaultSelectedIds`, `defaultPage`, `defaultPageSize`) or controlled
+(`sort`, `selectedIds`, `page`, `pageSize` with their `on…Change` callbacks). Mix them freely: an
+app can own the page and leave sorting to the table. The Controlled story shows all three owned by
+the app. Loading and error are the app's: `loading`, and `error` with `errorMessage`.
 
 ## Micro-interaction spec
 
@@ -74,14 +160,16 @@ Structure: trigger, rules, feedback, loops and modes.
 
 ### Rules
 
-1. **Sort:** the table opens sorted by Date, newest first. A header cycles ascending, descending,
+1. **Sort:** the table opens in the order the rows came in, unless `defaultSort` says otherwise;
+   the purchase orders open sorted by Date, newest first. A header cycles ascending, descending,
    then unsorted. Sorting goes back to page 1. Only one column sorts at a time.
 2. **Select:** a row checkbox toggles that row. The header checkbox shows checked when every row on
    the page is selected, indeterminate when some are, and selects or clears the whole page.
    Selection is kept across pages and sorts.
 3. **Bulk bar:** appears above the header while one or more rows are selected and goes when the
    selection is cleared. Its actions act on every selected row, on any page.
-4. **Row menu:** View, Edit, then a separator and Delete (destructive). It opens below the button,
+4. **Row menu:** the `rowActions` in order, with a separator before the destructive ones (for
+   purchase orders: View, Edit, then Delete). It opens below the button,
    aligned to its right edge. Escape or a choice closes it and returns focus to the button.
 5. **Pages:** 10 rows per page by default (see the rules above). Changing the page size goes back to
    page 1. Previous is disabled on the first page and Next on the last.
@@ -104,15 +192,18 @@ Structure: trigger, rules, feedback, loops and modes.
 | Menu appears and closes | Fades | `--mz-duration-fast`, `--mz-easing-standard` |
 | Page changes | The range text updates and is announced politely | none |
 | Focus | 2 px `focus-ring` outline on the checkbox, sort button or button | none |
+| Scrolled sideways | The sticky edge shadow fades in; it fades out back at the start | `--mz-shadow-sticky-edge`, `--mz-duration-fast`, `--mz-easing-standard` |
 
 ### Loops and modes
 
 - **Loop:** every sort, selection or page change starts the same cycle; nothing repeats by itself.
   Skeletons don't pulse.
 - **Reduced motion:** with `prefers-reduced-motion: reduce` hover, sort and menu changes happen
-  without transitions.
+  without transitions, and the edge shadow appears without fading.
 - **Touch:** no hover; the checkbox's touch target is 44 px; the row actions button is 36 px.
-- **Narrow screens:** the table keeps its 1040 px minimum width and scrolls sideways inside its box.
+- **Narrow screens:** the table keeps its 1040 px minimum width and scrolls sideways inside its box,
+  with the first two columns sticky. Below 576 px the bulk bar and pagination wrap onto two lines
+  (see Narrow screens above).
 - **Dark mode:** the same rules on the dark `bg/surface`, `bg/canvas` and `primary/subtle`.
 
 ## All states

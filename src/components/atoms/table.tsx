@@ -10,13 +10,20 @@ import { cn } from "cn"
 function Table({
   className,
   density = "default",
+  containerProps,
   ...props
 }: React.ComponentProps<"table"> & {
   /** dense = Kalka Density Dense: 36 px header and rows, 12 px cell padding. */
   density?: "default" | "dense"
+  /** Props for the box that scrolls sideways, such as a ref, onScroll or tabIndex. */
+  containerProps?: React.ComponentProps<"div">
 }) {
   return (
-    <div data-slot="table-container" className="relative w-full overflow-x-auto">
+    <div
+      data-slot="table-container"
+      {...containerProps}
+      className={cn("relative w-full overflow-x-auto", containerProps?.className)}
+    >
       <table
         data-slot="table"
         data-density={density}

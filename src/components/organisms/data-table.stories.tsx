@@ -3,20 +3,44 @@ import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 
 import preview from '../../../.storybook/preview'
 import { purchaseOrders, selectedPurchaseOrderIds } from '@/prototype/purchase-orders'
-import { DataTable, type DataTableSort } from './data-table'
+import {
+  purchaseOrderBulkActions,
+  purchaseOrderColumns,
+  purchaseOrderCopy,
+  purchaseOrderDefaultSort,
+  purchaseOrderRowActions,
+  type PurchaseOrder,
+} from '@/prototype/purchase-order-columns'
+import { DataTable, type DataTableProps, type DataTableSort } from './data-table'
+
+type Args = DataTableProps<PurchaseOrder>
+/** The spies inside the action lists, for the play tests. */
+const spies = ({ rowActions = [], bulkActions = [], errorMessage }: Args) => {
+  return {
+    onView: rowActions[0].onSelect,
+    onDelete: rowActions[2].onSelect,
+    onExportSelected: bulkActions[0].onSelect,
+    onDeleteSelected: bulkActions[1].onSelect,
+    onRetry: errorMessage!.action!.onClick!,
+  }
+}
 
 // Docs live in data-table.mdx (overview, states, micro-interaction spec), so no autodocs tag.
 const meta = preview.meta({
   title: 'Organisms/DataTable',
-  component: DataTable,
+  // DataTable is generic; the stories use it with purchase orders.
+  component: DataTable as (props: Args) => React.ReactElement,
   args: {
+    columns: purchaseOrderColumns,
     rows: purchaseOrders,
-    onView: fn(),
-    onEdit: fn(),
-    onDelete: fn(),
-    onExportSelected: fn(),
-    onDeleteSelected: fn(),
-    onRetry: fn(),
+    getRowId: (order: PurchaseOrder) => order.id,
+    getRowLabel: (order: PurchaseOrder) => order.number,
+    label: purchaseOrderCopy.label,
+    defaultSort: purchaseOrderDefaultSort,
+    rowActions: purchaseOrderRowActions({ onView: fn(), onEdit: fn(), onDelete: fn() }),
+    bulkActions: purchaseOrderBulkActions({ onExport: fn(), onDelete: fn() }),
+    empty: purchaseOrderCopy.empty,
+    errorMessage: { ...purchaseOrderCopy.error, action: { label: purchaseOrderCopy.retry, onClick: fn() } },
     onSortChange: fn(),
     onSelectedIdsChange: fn(),
     onPageChange: fn(),
@@ -24,6 +48,13 @@ const meta = preview.meta({
   },
   argTypes: {
     density: { control: 'inline-radio', options: ['default', 'dense'] },
+    // Code, not settings: listed in the docs table without an editor.
+    columns: { control: false },
+    rows: { control: false },
+    rowActions: { control: false },
+    bulkActions: { control: false },
+    empty: { control: false },
+    errorMessage: { control: false },
   },
   decorators: [
     (Story) => (
@@ -79,7 +110,7 @@ export const RowMenuOpen = meta.story({
 
 /** No orders yet, with the button that makes one. */
 export const Empty = meta.story({
-  args: { rows: [], emptyAction: { label: 'New purchase order', onClick: fn() } },
+  args: { rows: [], empty: { ...purchaseOrderCopy.empty, action: { label: purchaseOrderCopy.newOrder, onClick: fn() } } },
 })
 
 /** Loading: skeleton rows at the real 52 px height, one per row on the page. */
@@ -176,9 +207,13 @@ export const BulkActions = meta.story({
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.click(canvas.getByRole('button', { name: 'Export' }))
-    await expect(args.onExportSelected).toHaveBeenCalledWith(selectedPurchaseOrderIds)
+    const { onExportSelected, onDeleteSelected } = spies(args)
+    await expect(onExportSelected).toHaveBeenCalledWith(
+      selectedPurchaseOrderIds,
+      selectedPurchaseOrderIds.map((id) => expect.objectContaining({ id }))
+    )
     await userEvent.click(canvas.getByRole('button', { name: 'Delete' }))
-    await expect(args.onDeleteSelected).toHaveBeenCalledWith(selectedPurchaseOrderIds)
+    await expect(onDeleteSelected).toHaveBeenCalledWith(selectedPurchaseOrderIds, expect.any(Array))
     await userEvent.click(canvas.getByRole('button', { name: 'Clear selection' }))
     await expect(canvas.queryByText('2 selected')).toBeNull()
   },
@@ -194,7 +229,7 @@ export const RowMenuWithKeyboard = meta.story({
     await waitFor(() => expect(within(menu).getByRole('menuitem', { name: 'View' })).toHaveFocus())
     await expect(trigger).toHaveAttribute('aria-expanded', 'true')
     await userEvent.keyboard('{ArrowDown}{ArrowDown}{Enter}')
-    await expect(args.onDelete).toHaveBeenCalledWith(expect.objectContaining({ number: 'PO-20417' }))
+    await expect(spies(args).onDelete).toHaveBeenCalledWith(expect.objectContaining({ number: 'PO-20417' }))
     await waitFor(() => expect(trigger).toHaveFocus())
   },
 })
@@ -229,7 +264,7 @@ export const ChangesPageSize = meta.story({
   },
 })
 
-function ControlledTable(args: React.ComponentProps<typeof DataTable>) {
+function ControlledTable(args: Args) {
   const [sort, setSort] = useState<DataTableSort>({ key: 'amount', direction: 'descending' })
   const [selectedIds, setSelectedIds] = useState<string[]>([])
   const [page, setPage] = useState(0)
@@ -269,6 +304,134 @@ export const Retries = meta.story({
     const canvas = within(canvasElement)
     await expect(canvas.getByRole('alert')).toHaveTextContent("Couldn't load purchase orders")
     await userEvent.click(canvas.getByRole('button', { name: 'Try again' }))
-    await expect(args.onRetry).toHaveBeenCalledTimes(1)
+    await expect(spies(args).onRetry).toHaveBeenCalledTimes(1)
   },
 })
+
+// Narrow screens: the Kalka DataTable / Mobile frames, at 375 px.
+
+/** A 375 px box, the width of the Kalka Mobile frames. The layout follows the box, not the window. */
+const narrow = (Story: () => React.ReactNode) => (
+  <div className="w-[375px]">
+    <Story />
+  </div>
+)
+
+const container = (canvasElement: HTMLElement) =>
+  canvasElement.querySelector<HTMLElement>('[data-slot="table-container"]')!
+const dataTable = (canvasElement: HTMLElement) => canvasElement.querySelector<HTMLElement>('[data-slot="data-table"]')!
+
+/** Not scrolled yet: no edge shadow. The checkbox and PO number columns will stay put. */
+export const MobileAtStart = meta.story({
+  decorators: [narrow],
+  play: async ({ canvasElement }) => {
+    await expect(dataTable(canvasElement)).toHaveAttribute('data-scrolled', 'false')
+    // It scrolls sideways, so the scroll box takes keyboard focus.
+    await expect(container(canvasElement)).toHaveAttribute('tabindex', '0')
+  },
+})
+
+/** Scrolled 228 px: the rest of the row passes under the sticky columns, which cast the edge shadow. */
+export const MobileScrolled = meta.story({
+  decorators: [narrow],
+  play: async ({ canvasElement }) => {
+    const box = container(canvasElement)
+    box.scrollLeft = 228
+    await waitFor(() => expect(dataTable(canvasElement)).toHaveAttribute('data-scrolled', 'true'))
+    // The checkbox and the order number haven't moved.
+    const checkbox = within(box).getByRole('checkbox', { name: 'Select PO-20417' })
+    await expect(checkbox.getBoundingClientRect().left - box.getBoundingClientRect().left).toBeLessThan(52)
+    await userEvent.click(checkbox)
+    await expect(checkbox).toHaveAttribute('aria-checked', 'true')
+  },
+})
+
+/** The edge shadow in dark mode, black at 40%. */
+export const MobileScrolledDark = meta.story({
+  decorators: [narrow],
+  globals: { theme: 'dark' },
+  play: async ({ canvasElement }) => {
+    container(canvasElement).scrollLeft = 228
+    await waitFor(() => expect(dataTable(canvasElement)).toHaveAttribute('data-scrolled', 'true'))
+  },
+})
+
+/** Two rows selected: the bulk bar takes two lines, the count and Clear selection, then the actions. */
+export const MobileSelection = meta.story({
+  decorators: [narrow],
+  args: { defaultSelectedIds: selectedPurchaseOrderIds },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const count = canvas.getByText('2 selected')
+    const exportButton = canvas.getByRole('button', { name: 'Export' })
+    await expect(exportButton.getBoundingClientRect().top).toBeGreaterThan(count.getBoundingClientRect().bottom)
+    await expect(canvas.getByRole('button', { name: 'Delete' })).toBeVisible()
+    await expect(canvas.queryByRole('button', { name: 'More actions' })).toBeNull()
+  },
+})
+
+const fourBulkActions = () => [
+  { label: 'Approve', onSelect: fn() },
+  { label: 'Export', onSelect: fn() },
+  { label: 'Archive', onSelect: fn() },
+  { label: 'Delete', onSelect: fn(), destructive: true },
+]
+
+/**
+ * Four actions don't fit in 375 px: Approve and Export stay, Archive and Delete move into the
+ * More menu, Delete last after a separator.
+ */
+export const MobileBulkOverflow = meta.story({
+  decorators: [narrow],
+  args: { defaultSelectedIds: selectedPurchaseOrderIds, bulkActions: fourBulkActions() },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getByRole('button', { name: 'Approve' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Export' })).toBeVisible()
+    await expect(canvas.queryByRole('button', { name: 'Archive' })).toBeNull()
+    await userEvent.click(canvas.getByRole('button', { name: 'More actions' }))
+    const menu = await within(document.body).findByRole('menu')
+    await expect(within(menu).getAllByRole('menuitem').map((item) => item.textContent)).toEqual(['Archive', 'Delete'])
+    await expect(within(menu).getByRole('separator')).toBeInTheDocument()
+    await userEvent.click(within(menu).getByRole('menuitem', { name: 'Delete' }))
+    await expect(args.bulkActions![3].onSelect).toHaveBeenCalledWith(selectedPurchaseOrderIds, expect.any(Array))
+  },
+})
+
+/** The same four actions at full width all fit, in order, with no More menu. */
+export const BulkActionsFit = meta.story({
+  args: { defaultSelectedIds: selectedPurchaseOrderIds, bulkActions: fourBulkActions() },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    for (const name of ['Approve', 'Export', 'Archive', 'Delete']) {
+      await expect(canvas.getByRole('button', { name })).toBeVisible()
+    }
+    await expect(canvas.queryByRole('button', { name: 'More actions' })).toBeNull()
+  },
+})
+
+/** Rows per page on one line; the range, Previous and Next on the next. */
+export const MobilePagination = meta.story({
+  decorators: [narrow],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const pageSize = canvas.getByRole('combobox', { name: 'Rows per page' })
+    const next = canvas.getByRole('button', { name: 'Next' })
+    await expect(next.getBoundingClientRect().top).toBeGreaterThan(pageSize.getBoundingClientRect().bottom)
+    await expect(canvas.getByText('1–10 of 30')).toBeVisible()
+  },
+})
+
+/** The message is centred in the 375 px that can be seen, not the full 1040 px table. */
+export const MobileEmpty = meta.story({
+  decorators: [narrow],
+  args: { rows: [], empty: { ...purchaseOrderCopy.empty, action: { label: purchaseOrderCopy.newOrder, onClick: fn() } } },
+  play: async ({ canvasElement }) => {
+    const button = within(canvasElement).getByRole('button', { name: purchaseOrderCopy.newOrder })
+    const box = container(canvasElement).getBoundingClientRect()
+    const { left, right } = button.getBoundingClientRect()
+    await expect(Math.abs((left + right) / 2 - (box.left + box.right) / 2)).toBeLessThan(2)
+  },
+})
+
+export const MobileError = meta.story({ decorators: [narrow], args: { error: true } })

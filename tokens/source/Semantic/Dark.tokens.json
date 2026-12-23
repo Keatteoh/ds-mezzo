@@ -606,6 +606,21 @@
       }
     }
   },
+  "shadow": {
+    "sticky-edge": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "alpha": 0.4,
+        "hex": "#000000"
+      }
+    }
+  },
   "$extensions": {
     "design.kalka": {
       "collection": "Semantic",
