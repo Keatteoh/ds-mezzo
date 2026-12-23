@@ -111,7 +111,7 @@ function DropdownMenuCheckboxItem({
       <span
         aria-hidden="true"
         data-slot="dropdown-menu-checkbox-item-box"
-        className="flex size-5 shrink-0 items-center justify-center rounded-sm border-[1.5px] border-field bg-card transition-colors duration-(--mz-duration-fast) ease-(--mz-easing-standard) group-data-disabled/item:border-border group-data-disabled/item:bg-disabled group-data-[state=checked]/item:border-primary group-data-[state=checked]/item:bg-primary group-data-[state=indeterminate]/item:border-primary group-data-[state=indeterminate]/item:bg-primary motion-reduce:transition-none"
+        className="mx-0.5 flex size-5 shrink-0 items-center justify-center rounded-sm border-[1.5px] border-field bg-card transition-colors duration-(--mz-duration-fast) ease-(--mz-easing-standard) group-data-disabled/item:border-border group-data-disabled/item:bg-disabled group-data-[state=checked]/item:border-primary group-data-[state=checked]/item:bg-primary group-data-[state=indeterminate]/item:border-primary group-data-[state=indeterminate]/item:bg-primary motion-reduce:transition-none"
       >
         <DropdownMenuPrimitive.ItemIndicator className="grid place-content-center">
           {checked === "indeterminate" ? (
@@ -177,7 +177,7 @@ function DropdownMenuLabel({
       data-slot="dropdown-menu-label"
       data-inset={inset}
       className={cn(
-        "px-3 py-2 text-xs leading-4 font-semibold text-muted-foreground data-inset:pl-9 group-data-[density=dense]/menu:px-2 group-data-[density=dense]/menu:py-1.5 group-data-[density=dense]/menu:data-inset:pl-8",
+        "px-3 py-2 text-xs leading-4 font-semibold text-muted-foreground data-inset:pl-9 group-data-[density=dense]/menu:px-2 group-data-[density=dense]/menu:py-1 group-data-[density=dense]/menu:data-inset:pl-8",
         className
       )}
       {...props}
