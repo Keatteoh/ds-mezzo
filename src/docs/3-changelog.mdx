@@ -9,6 +9,19 @@ to the full pull request on GitHub.
 
 ## 23 December 2026
 
+### [#19](https://github.com/Keatteoh/ds-mezzo/pull/19) Changelog: #18, and an entry for every merged PR · 17:25
+
+Adds #18 to this page. From now on, every pull request adds its own entry here before it merges.
+
+### [#18](https://github.com/Keatteoh/ds-mezzo/pull/18) Intro, MCP Server and Changelog pages · 17:19
+
+Three pages now open the sidebar, above Journeys: Intro, MCP Server and this Changelog.
+Storybook moves to 11.1 and runs an MCP server at `http://localhost:6006/mcp` while
+`npm run storybook` runs, so coding agents can look up components and stories. TypeScript moves
+to 7.1 so Storybook reads component props again, and the AlertDialog, Tooltip and DataTable
+stories now name the real components. The sidebar's "Get started" card is hidden, and the Select
+`options` control is off, because its editor failed an accessibility check.
+
 ### [#17](https://github.com/Keatteoh/ds-mezzo/pull/17) DataTable: delete flow · 16:19
 
 A Delete flow story wires the DataTable, AlertDialog and Toast together: Delete from a row menu
