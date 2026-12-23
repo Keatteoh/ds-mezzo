@@ -33,7 +33,7 @@ between parts:
    Amount, Status and Date. Each label is a sort button with a 16 px icon.
 3. **Rows** (52 px, 36 px dense): checkbox, order number (semibold), vendor, requester with a small
    initials Avatar, amount, status Badge, date (`text/secondary`), and a 36 px row actions button.
-4. **Pagination**: Rows per page (Select), the range ("1–10 of 46"), Previous and Next
+4. **Pagination**: Rows per page (Select), the range ("1–10 of 30"), Previous and Next
    (Secondary).
 
 The Kalka design is on the Components page: the frames DataTable / Default, Selection, Row menu
@@ -51,10 +51,13 @@ Table row skeleton, Bulk action bar and Table pagination components.
 
 ## Data and state
 
-The table is presentational. Pass every order in `rows`; it sorts them and shows one page. Sort,
+The table is built on TanStack Table v9 (`useTable` with the sorting, row selection and pagination
+features); the Table, Checkbox, DropdownMenu, Pagination and Skeleton atoms draw it. Pass every
+order in `rows`; it sorts them and shows one page. Sort,
 selection, page and page size each work uncontrolled (`defaultSort`, `defaultSelectedIds`,
 `defaultPage`, `defaultPageSize`) or controlled (`sort`, `selectedIds`, `page`, `pageSize` with
-their `on…Change` callbacks). Loading, error and the actions are the app's: `loading`, `error`
+their `on…Change` callbacks). Mix them freely: an app can own the page and leave sorting to the
+table. The Controlled story shows all three owned by the app. Loading, error and the actions are the app's: `loading`, `error`
 with `onRetry`, `onView`, `onEdit`, `onDelete`, `onExportSelected` and `onDeleteSelected`.
 
 ## Micro-interaction spec
@@ -63,7 +66,8 @@ Structure: trigger, rules, feedback, loops and modes.
 
 ### Trigger
 
-- **User:** clicks or presses Enter or Space on a header to sort; Space or a click on a checkbox to
+- **User:** clicks, or presses Enter or Space on, a header's sort button to sort (`aria-sort` on the
+  header follows); Space or a click on a checkbox to
   select; Enter, Space or a click on the row actions button to open its menu; the bulk and
   pagination buttons; Rows per page.
 - **System:** the app sets `loading` while it fetches and `error` when the fetch fails.
