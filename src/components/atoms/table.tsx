@@ -1,0 +1,105 @@
+import * as React from "react"
+import { cn } from "cn"
+
+// From the Kalka Table header, Table row and Table row skeleton sets (Components page). Rows sit
+// on bg/surface with border/default hairlines between them. Header 44 px (size/control-md), body
+// rows 52 px (size/control-lg), 16 px cell padding; Density Dense makes the header and rows 36 px
+// (size/control-sm) with 12 px padding. Hover is bg/canvas; a selected row (data-state="selected")
+// is primary/subtle. Header labels are 14 px semibold text/secondary, left-aligned. No shadows.
+
+function Table({
+  className,
+  density = "default",
+  ...props
+}: React.ComponentProps<"table"> & {
+  /** dense = Kalka Density Dense: 36 px header and rows, 12 px cell padding. */
+  density?: "default" | "dense"
+}) {
+  return (
+    <div data-slot="table-container" className="relative w-full overflow-x-auto">
+      <table
+        data-slot="table"
+        data-density={density}
+        className={cn("group/table w-full border-collapse text-sm leading-5 text-foreground", className)}
+        {...props}
+      />
+    </div>
+  )
+}
+
+function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
+  return (
+    <thead
+      data-slot="table-header"
+      className={cn("[&_tr]:border-b [&_tr]:border-border [&_tr]:hover:bg-transparent", className)}
+      {...props}
+    />
+  )
+}
+
+function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
+  return (
+    <tbody data-slot="table-body" className={cn("[&_tr:last-child]:border-0", className)} {...props} />
+  )
+}
+
+function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
+  return (
+    <tfoot
+      data-slot="table-footer"
+      className={cn("border-t border-border font-semibold [&>tr]:last:border-b-0", className)}
+      {...props}
+    />
+  )
+}
+
+function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
+  return (
+    <tr
+      data-slot="table-row"
+      className={cn(
+        "border-b border-border transition-colors duration-(--mz-duration-fast) ease-(--mz-easing-standard) hover:bg-background motion-reduce:transition-none data-[state=selected]:bg-primary-subtle",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function TableHead({ className, ...props }: React.ComponentProps<"th">) {
+  return (
+    <th
+      data-slot="table-head"
+      className={cn(
+        "h-(--mz-size-control-md) px-4 text-left align-middle font-semibold whitespace-nowrap text-muted-foreground group-data-[density=dense]/table:h-(--mz-size-control-sm) group-data-[density=dense]/table:px-3",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function TableCell({ className, ...props }: React.ComponentProps<"td">) {
+  return (
+    <td
+      data-slot="table-cell"
+      className={cn(
+        "h-(--mz-size-control-lg) px-4 align-middle whitespace-nowrap group-data-[density=dense]/table:h-(--mz-size-control-sm) group-data-[density=dense]/table:px-3",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function TableCaption({ className, ...props }: React.ComponentProps<"caption">) {
+  return (
+    <caption
+      data-slot="table-caption"
+      className={cn("mt-4 text-sm text-muted-foreground", className)}
+      {...props}
+    />
+  )
+}
+
+export { Table, TableHeader, TableBody, TableFooter, TableHead, TableRow, TableCell, TableCaption }

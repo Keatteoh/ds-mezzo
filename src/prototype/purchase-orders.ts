@@ -1,7 +1,7 @@
 import { people } from './people'
 
 /**
- * Sample purchase orders for DataTable stories: 46 orders, newest first. The first six match
+ * Sample purchase orders for DataTable stories: 30 orders, newest first. The first six match
  * the rows in the Kalka DataTable frames; the rest are made up from the lists below so paging,
  * sorting and selection have something to work on. Vendors, people and amounts are invented.
  */
@@ -39,7 +39,7 @@ const earlier = (iso: string, days: number) => {
   return date.toISOString().slice(0, 10)
 }
 
-const generated = Array.from({ length: 40 }, (_, index) => ({
+const generated = Array.from({ length: 24 }, (_, index) => ({
   number: `PO-${20411 - index}`,
   vendor: vendors[index % vendors.length],
   requester: requesters[index % requesters.length],
