@@ -5,6 +5,13 @@
       "$value": {
         "value": 0,
         "unit": "px"
+      },
+      "$extensions": {
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
+        }
       }
     },
     "4": {
@@ -12,6 +19,13 @@
       "$value": {
         "value": 4,
         "unit": "px"
+      },
+      "$extensions": {
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
+        }
       }
     },
     "8": {
@@ -19,6 +33,13 @@
       "$value": {
         "value": 8,
         "unit": "px"
+      },
+      "$extensions": {
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
+        }
       }
     },
     "12": {
@@ -26,6 +47,13 @@
       "$value": {
         "value": 12,
         "unit": "px"
+      },
+      "$extensions": {
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
+        }
       }
     },
     "16": {
@@ -33,6 +61,13 @@
       "$value": {
         "value": 16,
         "unit": "px"
+      },
+      "$extensions": {
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
+        }
       }
     },
     "24": {
@@ -40,6 +75,13 @@
       "$value": {
         "value": 24,
         "unit": "px"
+      },
+      "$extensions": {
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
+        }
       }
     },
     "32": {
@@ -47,6 +89,13 @@
       "$value": {
         "value": 32,
         "unit": "px"
+      },
+      "$extensions": {
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
+        }
       }
     },
     "48": {
@@ -54,6 +103,13 @@
       "$value": {
         "value": 48,
         "unit": "px"
+      },
+      "$extensions": {
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
+        }
       }
     },
     "64": {
@@ -61,6 +117,13 @@
       "$value": {
         "value": 64,
         "unit": "px"
+      },
+      "$extensions": {
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
+        }
       }
     },
     "96": {
@@ -68,6 +131,13 @@
       "$value": {
         "value": 96,
         "unit": "px"
+      },
+      "$extensions": {
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
+        }
       }
     },
     "128": {
@@ -75,6 +145,13 @@
       "$value": {
         "value": 128,
         "unit": "px"
+      },
+      "$extensions": {
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
+        }
       }
     }
   },
@@ -84,6 +161,13 @@
       "$value": {
         "value": 0,
         "unit": "px"
+      },
+      "$extensions": {
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
+        }
       }
     },
     "sm": {
@@ -91,6 +175,13 @@
       "$value": {
         "value": 4,
         "unit": "px"
+      },
+      "$extensions": {
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
+        }
       }
     },
     "md": {
@@ -98,6 +189,13 @@
       "$value": {
         "value": 8,
         "unit": "px"
+      },
+      "$extensions": {
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
+        }
       }
     },
     "lg": {
@@ -105,6 +203,13 @@
       "$value": {
         "value": 12,
         "unit": "px"
+      },
+      "$extensions": {
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
+        }
       }
     },
     "xl": {
@@ -112,6 +217,13 @@
       "$value": {
         "value": 16,
         "unit": "px"
+      },
+      "$extensions": {
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
+        }
       }
     },
     "full": {
@@ -119,6 +231,13 @@
       "$value": {
         "value": 999,
         "unit": "px"
+      },
+      "$extensions": {
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
+        }
       }
     }
   },
@@ -128,6 +247,13 @@
       "$value": {
         "value": 36,
         "unit": "px"
+      },
+      "$extensions": {
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
+        }
       }
     },
     "control-md": {
@@ -135,6 +261,13 @@
       "$value": {
         "value": 44,
         "unit": "px"
+      },
+      "$extensions": {
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
+        }
       }
     },
     "control-lg": {
@@ -142,6 +275,13 @@
       "$value": {
         "value": 52,
         "unit": "px"
+      },
+      "$extensions": {
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
+        }
       }
     },
     "icon": {
@@ -149,6 +289,13 @@
       "$value": {
         "value": 20,
         "unit": "px"
+      },
+      "$extensions": {
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
+        }
       }
     },
     "avatar-sm": {
@@ -171,6 +318,13 @@
         "value": 40,
         "unit": "px"
       }
+    },
+    "control-xs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
     }
   },
   "font-size": {
@@ -179,6 +333,13 @@
       "$value": {
         "value": 12,
         "unit": "px"
+      },
+      "$extensions": {
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
+        }
       }
     },
     "sm": {
@@ -186,6 +347,13 @@
       "$value": {
         "value": 14,
         "unit": "px"
+      },
+      "$extensions": {
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
+        }
       }
     },
     "md": {
@@ -193,6 +361,13 @@
       "$value": {
         "value": 16,
         "unit": "px"
+      },
+      "$extensions": {
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
+        }
       }
     },
     "lg": {
@@ -200,6 +375,13 @@
       "$value": {
         "value": 18,
         "unit": "px"
+      },
+      "$extensions": {
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
+        }
       }
     },
     "xl": {
@@ -207,6 +389,13 @@
       "$value": {
         "value": 20,
         "unit": "px"
+      },
+      "$extensions": {
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
+        }
       }
     },
     "2xl": {
@@ -214,6 +403,13 @@
       "$value": {
         "value": 24,
         "unit": "px"
+      },
+      "$extensions": {
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
+        }
       }
     },
     "3xl": {
@@ -221,6 +417,13 @@
       "$value": {
         "value": 30,
         "unit": "px"
+      },
+      "$extensions": {
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
+        }
       }
     },
     "4xl": {
@@ -228,6 +431,13 @@
       "$value": {
         "value": 36,
         "unit": "px"
+      },
+      "$extensions": {
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
+        }
       }
     },
     "5xl": {
@@ -235,6 +445,13 @@
       "$value": {
         "value": 48,
         "unit": "px"
+      },
+      "$extensions": {
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
+        }
       }
     }
   },

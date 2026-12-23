@@ -7,6 +7,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/neutral/950",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     },
@@ -17,6 +22,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/neutral/900",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     },
@@ -27,6 +37,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/neutral/800",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     },
@@ -37,6 +52,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/neutral/800",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     }
@@ -49,6 +69,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/neutral/50",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     },
@@ -59,6 +84,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/neutral/300",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     },
@@ -69,6 +99,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/neutral/400",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     },
@@ -79,6 +114,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/neutral/600",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     },
@@ -89,6 +129,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/neutral/950",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     },
@@ -99,6 +144,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/neutral/950",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     },
@@ -109,6 +159,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/neutral/950",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     }
@@ -121,6 +176,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/neutral/800",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     },
@@ -131,6 +191,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/neutral/500",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     },
@@ -141,6 +206,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/neutral/400",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     }
@@ -153,6 +223,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/spruce/400",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     },
@@ -163,6 +238,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/spruce/300",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     },
@@ -173,6 +253,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/spruce/200",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     },
@@ -183,6 +268,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/spruce/900",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     },
@@ -193,6 +283,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/spruce/400",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     }
@@ -205,6 +300,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/bronze/500",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     },
@@ -215,6 +315,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/bronze/400",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     },
@@ -225,6 +330,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/bronze/300",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     },
@@ -235,6 +345,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/bronze/900",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     },
@@ -245,6 +360,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/bronze/400",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     }
@@ -257,6 +377,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/spruce/400",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     }
@@ -269,6 +394,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/red/400",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     },
@@ -279,6 +409,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/red/900",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     },
@@ -289,6 +424,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/red/400",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     },
@@ -299,6 +439,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/red/300",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     },
@@ -309,6 +454,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/red/200",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     }
@@ -321,6 +471,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/green/400",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     },
@@ -331,6 +486,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/green/900",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     },
@@ -353,6 +513,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/yellow/400",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     },
@@ -363,6 +528,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/yellow/900",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     },
@@ -385,6 +555,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/blue/400",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     },
@@ -395,6 +570,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/blue/900",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     },
@@ -417,6 +597,11 @@
         "com.figma.aliasData": {
           "targetVariableName": "color/flame/500",
           "targetVariableSetName": "Primitives"
+        },
+        "design.kalka": {
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     }
