@@ -1,0 +1,69 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Intro" />
+
+# DS Mezzo
+
+A design system for enterprise web and mobile apps, built with Vite, React, TypeScript,
+Tailwind CSS v4 and shadcn/ui (Radix), and documented here in Storybook. The source is on GitHub
+at [Keatteoh/ds-mezzo](https://github.com/Keatteoh/ds-mezzo), and this site is rebuilt on every
+push to `main`.
+
+## Who built it, and how
+
+Keat Teoh designs and runs DS Mezzo, working with Claude Code as a pair. Every component starts
+in Kalka, the design file in `design/ds-mezzo.kalka`, using only existing variables and
+components. Once the design is approved, it's built in code from shadcn atoms matched to the
+Kalka frames, then compared with the design in Storybook before it merges.
+
+Tokens flow one way: they're designed as Kalka variables, exported as W3C DTCG files into
+`tokens/source/`, and built into CSS variables (`--mz-…`) by `npm run tokens`. Components use
+only those variables, so a change in Kalka reaches every component through one export.
+
+## What's in it
+
+- **Foundations:** colour, type, spacing, radius, size and motion tokens in light and dark, plus
+  the Lucide icon set.
+- **Atoms:** Button, Badge, Avatar, Tooltip, Separator, Skeleton, Table, Pagination, DropdownMenu
+  and AlertDialog.
+- **Molecules:** Text field, Textarea, Select, Checkbox, Radio and Switch, each with its label,
+  helper text and error.
+- **Organisms:** DataTable (sorting, selection with bulk actions, pagination, row menus, empty,
+  loading and error states, and a narrow-screen layout) and Toast (a `toast()` function and one
+  `Toaster` per app).
+- **Journeys:** maps of how screens connect, from the design kit.
+
+Every component has stories for each state in light and dark. Interactive ones have play tests,
+including keyboard use, and a micro-interaction spec on their docs page. Every story is checked
+for accessibility.
+
+## Palette
+
+| Role | Token | Light | Dark |
+| --- | --- | --- | --- |
+| Primary (Blue Spruce) | `primary/default` | #006A5A | spruce 400 |
+| Secondary (Bronze) | `secondary/default` | #D58936, Ink text | #D58936, Ink text |
+| Text (Ink) | `text/primary` | #011916 | #EEE6E1 |
+| Canvas (Parchment) | `bg/canvas` | #EEE6E1 | #011916 |
+| Highlight (Flame) | `highlight/default` | #FF5100, marks only | #FF5100 |
+
+Secondary hover and pressed get lighter, not darker, so Ink text keeps its contrast. Flame never
+sets text on light grounds.
+
+## Rules that hold everywhere
+
+- Components are presentational: data, state and callbacks come in through props. Sample data
+  lives in `src/prototype/`.
+- Atoms and molecules never use shadows. Organisms may, only where it explains depth, and only
+  from a `shadow/*` token.
+- Motion uses the motion tokens and stops under reduced motion.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the app |
+| `npm run storybook` | Storybook on port 6006 |
+| `npm run tokens` | Rebuild `src/styles/mezzo.css` from the token files |
+| `npm run build` | Type-check and build |
+| `npm run lint` | Lint with oxlint |

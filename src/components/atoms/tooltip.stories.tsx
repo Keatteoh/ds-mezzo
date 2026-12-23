@@ -30,7 +30,10 @@ function TooltipDemo({ label, side = 'top', open }: DemoProps) {
 // Docs live in tooltip.mdx (overview, states, micro-interaction spec), so no autodocs tag.
 const meta = preview.meta({
   title: 'Atoms/Tooltip',
-  component: TooltipDemo,
+  // Tooltip is the component this page documents, so the components manifest names it; the
+  // stories draw it through the icon-button demo above, whose props are the controls.
+  component: Tooltip,
+  render: (args: DemoProps) => <TooltipDemo {...args} />,
   args: { label: tooltipLabels.copyLink },
   argTypes: {
     side: { control: 'inline-radio', options: ['top', 'bottom', 'left', 'right'] },

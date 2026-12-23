@@ -11,6 +11,9 @@ const meta = preview.meta({
   component: SelectField,
   tags: ['autodocs'],
   args: { label, options, placeholder, helperText, defaultValue: value },
+  // Storybook's object editor puts an <li> outside a list, which fails axe on the docs page.
+  // The props table still describes `options`; it just can't be edited there.
+  argTypes: { options: { control: false } },
   decorators: [
     (Story) => (
       <div className="w-80">

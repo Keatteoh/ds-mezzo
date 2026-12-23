@@ -1,0 +1,101 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Changelog" />
+
+# Changelog
+
+Every pull request merged into `main`, newest first. Times are when it merged, in UTC. Each links
+to the full pull request on GitHub.
+
+## 23 December 2026
+
+### [#17](https://github.com/Keatteoh/ds-mezzo/pull/17) DataTable: delete flow · 16:19
+
+A Delete flow story wires the DataTable, AlertDialog and Toast together: Delete from a row menu
+or the bulk bar asks first, confirming removes the rows, and the success toast's Undo puts them
+back. Its play test uses only the keyboard. The mobile stories now fit Storybook's mobile
+viewports (at most 375 px wide).
+
+### [#16](https://github.com/Keatteoh/ds-mezzo/pull/16) AlertDialog · 15:58
+
+A destructive confirmation ("Delete 2 purchase orders?"), designed in Kalka first. Focus starts
+on Cancel, the scrim doesn't close it, the action shows a spinner while it runs, and failures
+show an error above the buttons. On phones the buttons stack with the action on top. Adds the
+`overlay/scrim` token.
+
+### [#15](https://github.com/Keatteoh/ds-mezzo/pull/15) DataTable: generic and narrow screens · 14:57
+
+DataTable becomes generic: columns, rows, row actions, bulk actions and messages come in as
+props, with purchase orders as the sample. At narrow widths the checkbox and first column stay
+put while the rest scrolls, the bulk bar and pagination wrap, and extra bulk actions move into a
+More menu. Adds the `shadow/sticky-edge` token and the rule that only organisms may use shadows.
+
+### [#14](https://github.com/Keatteoh/ds-mezzo/pull/14) Toast: `toast()` and Toaster · 08:09
+
+Any component can show a toast with `toast({ tone, title, action })`, without managing state.
+One `Toaster` per app holds the open toasts, at most three at once.
+
+### [#13](https://github.com/Keatteoh/ds-mezzo/pull/13) DropdownMenu: density, single and multi select · 07:46
+
+A dense size (32 px items, new `size/control-xs` token), single-select menus with a check on
+the chosen item, and multi-select menus with checkboxes.
+
+### [#12](https://github.com/Keatteoh/ds-mezzo/pull/12) DataTable · 03:28
+
+The DataTable organism on TanStack Table: sorting, row selection with a bulk bar, pagination at
+10 rows by default, row menus, a dense variant, and empty, loading and error states. Adds the
+Table, Skeleton, Pagination and DropdownMenu atoms and 30 sample purchase orders.
+
+## 22 December 2026
+
+### [#10](https://github.com/Keatteoh/ds-mezzo/pull/10) Design-first workflow · 20:36
+
+Every new component is designed in Kalka and approved before code. Also sets what an organism
+needs before it's done: stories, docs, play tests, sample data, motion and accessibility.
+
+### [#9](https://github.com/Keatteoh/ds-mezzo/pull/9) Toast · 20:36
+
+The Toast organism in five tones, with a new Icon button in Kalka for its close button.
+Auto-dismiss pauses on hover and focus. Also stops the Tooltip animating under reduced motion.
+
+### [#8](https://github.com/Keatteoh/ds-mezzo/pull/8) Status text tokens and Badge contrast · 18:33
+
+`success/text`, `warning/text` and `info/text` tokens for status text on tinted fills, used by
+the Badge. Avatar photos are now stored in the repo.
+
+## 17 December 2026
+
+### [#7](https://github.com/Keatteoh/ds-mezzo/pull/7) Avatar size tokens · 00:57
+
+`size/avatar-sm`, `size/avatar-md` and `size/avatar-lg` (24, 32 and 40 px) from Kalka. Avatars
+look the same and now follow the tokens.
+
+## 15 December 2026
+
+### [#6](https://github.com/Keatteoh/ds-mezzo/pull/6) Design kit · 17:14
+
+Adds Raya Boustan's storybook-design-kit, pinned to 0.4.0, for screen sizes, Journeys and
+accessibility tools.
+
+### [#5](https://github.com/Keatteoh/ds-mezzo/pull/5) Badge, Avatar, Tooltip and Separator · 16:39
+
+Four components from Kalka, and the `success/subtle`, `warning/subtle` and `info/subtle` tokens.
+
+### [#4](https://github.com/Keatteoh/ds-mezzo/pull/4) Control specs, Motion page, accessibility fixes · 06:35
+
+Micro-interaction specs and keyboard tests for Checkbox, Radio and Switch, tables that render in
+the docs, the Foundations › Motion page, and colour-contrast fixes from the first full
+accessibility run.
+
+## 14 December 2026
+
+### [#2](https://github.com/Keatteoh/ds-mezzo/pull/2) Token folders and Button stories · 20:35
+
+Splits exported tokens (`tokens/source/`) from hand-written ones (`tokens/custom/`), documents
+how to change tokens, and adds the first Button stories.
+
+### [#1](https://github.com/Keatteoh/ds-mezzo/pull/1) Tokens from Kalka · 20:13
+
+The first design tokens, exported from Kalka and built into CSS variables with Style
+Dictionary, and the shadcn theme mapped to them. Sets the palette: Blue Spruce, Bronze, Ink,
+Parchment and Flame.

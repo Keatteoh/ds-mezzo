@@ -1,0 +1,153 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="MCP Server" />
+
+# MCP Server
+
+DS Mezzo's Storybook runs an MCP server, so a coding agent can look up the components, read
+their props and examples, and link to their stories before it writes UI. It comes from
+Storybook's own addon, `@storybook/addon-mcp`.
+
+The server runs inside the Storybook dev server on your machine. This published site is static,
+so it has no MCP server: start Storybook locally first.
+
+## Start it
+
+```sh
+git clone https://github.com/Keatteoh/ds-mezzo.git
+cd ds-mezzo
+npm install
+npm run storybook
+```
+
+The server is then at **`http://localhost:6006/mcp`**, over HTTP. Open that address in a browser
+to see its tools. It stops when Storybook stops.
+
+## Connect your app
+
+Use the same name everywhere, such as `ds-mezzo-storybook`, so your agent's instructions can
+refer to it.
+
+### Any app, in one step
+
+Storybook's helper writes the config for most coding agents. Run it in your project and pick your
+apps when it asks:
+
+```sh
+npx mcp-add --type http --url "http://localhost:6006/mcp" --scope project
+```
+
+### Claude Code
+
+```sh
+claude mcp add --transport http ds-mezzo-storybook http://localhost:6006/mcp
+```
+
+Add `--scope project` to share it with your team through the project's `.mcp.json`.
+
+### Cursor
+
+In `.cursor/mcp.json` (this project) or `~/.cursor/mcp.json` (every project):
+
+```json
+{
+  "mcpServers": {
+    "ds-mezzo-storybook": { "url": "http://localhost:6006/mcp" }
+  }
+}
+```
+
+### VS Code with GitHub Copilot
+
+In `.vscode/mcp.json`:
+
+```json
+{
+  "servers": {
+    "ds-mezzo-storybook": { "type": "http", "url": "http://localhost:6006/mcp" }
+  }
+}
+```
+
+### Windsurf
+
+In `~/.codeium/windsurf/mcp_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "ds-mezzo-storybook": { "serverUrl": "http://localhost:6006/mcp" }
+  }
+}
+```
+
+### OpenAI Codex
+
+In `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.ds-mezzo-storybook]
+url = "http://localhost:6006/mcp"
+```
+
+### Gemini CLI
+
+In `.gemini/settings.json`:
+
+```json
+{
+  "mcpServers": {
+    "ds-mezzo-storybook": { "httpUrl": "http://localhost:6006/mcp" }
+  }
+}
+```
+
+### Claude Desktop
+
+Claude Desktop's Connectors need a public HTTPS address, so reach the local server through the
+`mcp-remote` bridge instead. In `claude_desktop_config.json` (Settings › Developer › Edit Config):
+
+```json
+{
+  "mcpServers": {
+    "ds-mezzo-storybook": {
+      "command": "npx",
+      "args": ["mcp-remote", "http://localhost:6006/mcp"]
+    }
+  }
+}
+```
+
+Restart Claude Desktop after saving.
+
+### Design apps
+
+Design tools such as Figma and Kalka offer their own MCP servers rather than connecting to
+others. To use DS Mezzo with a design file, connect one coding agent to both: the design tool's
+server for the frames, and this one for the components that build them.
+
+## Check the connection
+
+With Storybook running, ask your agent: "List all documented components." It should call
+`docs-list` and answer with Mezzo's atoms, molecules and organisms.
+
+If your agent reaches Storybook through another host name than `localhost`, such as a proxy, add
+that name to `core.allowedHosts` in `.storybook/main.ts`.
+
+## Tools
+
+| Tool | What it gives the agent |
+| --- | --- |
+| `docs-list` | Every documented component and docs page, with the ids the other docs tools take |
+| `docs-show` | A component's documentation: props, description and story examples |
+| `docs-show-story` | One story in detail, for more usage examples |
+| `stories-preview` | Direct links to stories, to check a change in Storybook |
+| `stories-find-by-component` | The stories that render a given component file |
+| `stories-changed` | The stories your uncommitted changes affect |
+| `review-create` | A review page in Storybook that collects changed stories to look over |
+
+Storybook's `test-run` tool, which runs story tests, isn't available here: it needs the Vitest
+addon, which DS Mezzo doesn't use. Run the play tests in Storybook instead.
+
+The docs tools read Storybook's components manifest, which the addon turns on. Every story and
+docs page is in it unless it's tagged `!manifest`.

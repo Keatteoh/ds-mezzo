@@ -118,7 +118,10 @@ function DeleteOrdersDialog({
 // modal dialog traps focus and hides the rest of the page from screen readers.
 const meta = preview.meta({
   title: 'Atoms/AlertDialog',
-  component: DeleteOrdersDialog,
+  // AlertDialog is the component this page documents, so the components manifest names it; the
+  // stories draw it through the delete-orders demo above, whose props are the controls.
+  component: AlertDialog,
+  render: (args: DemoProps) => <DeleteOrdersDialog {...args} />,
   args: { onConfirm: fn(), onOpenChange: fn() },
   argTypes: {
     phase: { control: 'inline-radio', options: ['idle', 'deleting', 'error'] },

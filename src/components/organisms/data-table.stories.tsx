@@ -42,7 +42,8 @@ const spies = ({ rowActions = [], bulkActions = [], errorMessage }: Args) => {
 const meta = preview.meta({
   title: 'Organisms/DataTable',
   // DataTable is generic; the stories use it with purchase orders.
-  component: DataTable as (props: Args) => React.ReactElement,
+  component: DataTable,
+  render: (args: Args) => <DataTable {...args} />,
   args: {
     columns: purchaseOrderColumns,
     rows: purchaseOrders,
