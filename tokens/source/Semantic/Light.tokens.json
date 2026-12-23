@@ -621,6 +621,21 @@
       }
     }
   },
+  "overlay": {
+    "scrim": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.003922,
+          0.098039,
+          0.086275
+        ],
+        "alpha": 0.4,
+        "hex": "#011916"
+      }
+    }
+  },
   "$extensions": {
     "design.kalka": {
       "collection": "Semantic",
