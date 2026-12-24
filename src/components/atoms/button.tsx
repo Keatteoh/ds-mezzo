@@ -5,7 +5,7 @@ import { Slot } from "radix-ui"
 
 // From the Kalka Button (Components page). Variant -> Kalka Type: default = Primary,
 // destructive = Destructive (Primary in red), secondary = Secondary (outlined in primary),
-// tertiary = Tertiary (link style). Every type has Default, Hover, Pressed, Focus, Disabled
+// tertiary = Tertiary (link style; Pressed, and open as a menu trigger, fill with primary/subtle). Every type has Default, Hover, Pressed, Focus, Disabled
 // and Loading states, and an optional icon on either side of the label, 4 px away.
 const buttonVariants = cva(
   "group/button relative inline-flex shrink-0 items-center justify-center rounded-md border border-transparent text-base font-semibold whitespace-nowrap transition-colors duration-(--mz-duration-fast) ease-(--mz-easing-standard) select-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:text-disabled-foreground motion-reduce:transition-none data-loading:pointer-events-none aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
@@ -19,7 +19,7 @@ const buttonVariants = cva(
         secondary:
           "border-primary text-primary-text hover:border-primary-hover hover:bg-primary-subtle hover:text-primary-hover active:border-primary-pressed active:bg-primary-subtle active:text-primary-pressed aria-expanded:bg-primary-subtle disabled:border-transparent disabled:bg-disabled",
         tertiary:
-          "text-primary-text underline underline-offset-4 hover:text-primary-hover active:text-primary-pressed disabled:no-underline",
+          "text-primary-text underline underline-offset-4 hover:text-primary-hover active:bg-primary-subtle active:text-primary-pressed aria-expanded:bg-primary-subtle aria-expanded:text-primary-pressed disabled:no-underline",
       },
       size: {
         default:
