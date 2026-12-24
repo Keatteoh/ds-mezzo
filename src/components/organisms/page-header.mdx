@@ -1,0 +1,124 @@
+import { Meta, Title, Canvas, Controls, Stories } from '@storybook/addon-docs/blocks'
+import * as PageHeaderStories from './page-header.stories'
+
+<Meta of={PageHeaderStories} />
+
+<Title />
+
+The top of a page: where you are, what the page is, and what you can do on it. Use one per page,
+above the page's content. It takes its content through props; the examples here are purchase
+orders.
+
+<Canvas of={PageHeaderStories.Detail} />
+<Controls of={PageHeaderStories.Detail} />
+
+## Rules for every page header
+
+- **The title is the page's h1.** Each page has exactly one. Don't put another h1 in the page body.
+- **Breadcrumbs are the way back.** Every crumb except the current page is a link, so the crumb
+  before the current one takes you to the page above. There is no separate back link prop. Pass
+  the pages above this one in `breadcrumbs`; the title is added as the current page.
+- **One primary action at most.** Put other frequent actions in `secondaryActions` and the rest,
+  including destructive ones, in `overflowActions`.
+- **Status follows the title.** The badge sits after the title's last word and wraps with it, so it
+  never ends up alone on a line. Always give it an icon so the status isn't told by colour alone.
+- **No shadow.** The header sits on `bg/canvas` with no shadow or border; the page decides what
+  separates it from the content.
+
+## Narrow screens
+
+The layout follows the header's own width (a container query at 672 px), not the window's, so a
+header in a narrow panel behaves the same as one on a phone.
+
+- **Back link.** The breadcrumbs collapse to their last link, shown as "← Purchase orders". Screen
+  readers hear "Back to Purchase orders". Its 44 px touch target overlaps the padding, so it takes
+  20 px of layout.
+- **Actions.** They move under the description. The primary fills the row, with More actions
+  beside it.
+- **Secondary actions move into the menu**, ahead of the overflow actions (Edit, separator, Delete).
+  With `showOverflow={false}` there is no menu, so they stay visible as buttons and share the row.
+- **Padding** drops from 24 to 16 px. The title stays 24 px.
+
+## Anatomy
+
+From top to bottom, on `background` (Kalka `bg/canvas`), 24 px padding:
+
+1. **Breadcrumbs** (Breadcrumb atom): earlier pages in `text/secondary` as links, 16 px chevrons,
+   the current page in `text/primary` at weight 500. The current page cuts off with "…" at 240 px.
+2. **Title row**: the h1 (24/32 semibold, `text/primary`) with the optional status Badge. It is
+   padded 6 px above and below so a one-line title centres with the 44 px buttons.
+3. **Description** (optional): 14/20, `text/secondary`, 4 px under the title.
+4. **Actions**, 24 px right of the heading, 12 px apart: Secondary buttons, the Primary button,
+   then More actions (Tertiary icon button) last.
+
+## Long titles
+
+A title wraps to two lines, with the badge after its last word. A longer title stops at two lines
+with an ellipsis:
+
+- The heading keeps the whole title, so screen readers read all of it.
+- It becomes focusable, and hovering or focusing it shows the full title in a Tooltip.
+- The badge moves beside the two lines, so it stays visible.
+
+Keep titles short where you can; the breadcrumb shows the same title, cut at 240 px.
+
+<Canvas of={PageHeaderStories.TruncatedTitle} />
+
+## Data and state
+
+PageHeader is presentational. The app passes the title, crumbs, status and actions, and handles
+each action's `onSelect`. It keeps no state of its own beyond what fits on screen. Set
+`primaryAction.loading` while the primary action runs; set `disabled` on an action that isn't
+available. Crumbs are plain links (`href`); to use a router, handle navigation on the page.
+
+## Micro-interaction spec
+
+Structure: trigger, rules, feedback, loops and modes.
+
+### Trigger
+
+- **User:** clicks, or presses Enter, on a crumb or the back link; clicks, or presses Enter or
+  Space, on an action button; opens More actions with a click, Enter, Space or the down arrow;
+  hovers or focuses a cut-short title.
+- **System:** the header's width crossing 672 px (container query), and the title's length.
+
+### Rules
+
+1. **Tab order:** crumbs, then the cut-short title (only when cut short), then Secondary, Primary
+   and More actions, in that order.
+2. **More actions menu:** opens below the button, aligned to its right edge. It lists the overflow
+   actions, plus the secondary actions first on narrow screens. A separator comes before the first
+   destructive action. Escape or a choice closes it and returns focus to the button.
+3. **The More actions button** appears only when the menu would have something in it: on wide
+   screens when there are overflow actions; on narrow screens when there are secondary or overflow
+   actions. `showOverflow={false}` removes it everywhere.
+4. **Narrow layout:** see [Narrow screens](#narrow-screens). The same action runs whether it is
+   chosen from a button or from the menu.
+5. **Long titles:** two lines, then truncation with a tooltip (see [Long titles](#long-titles)).
+6. **Loading:** only the primary button loads; the rest of the header stays usable.
+
+### Feedback
+
+| Moment | What changes | Tokens |
+| --- | --- | --- |
+| Hover a crumb or the back link | Text steps to `text/primary` (back link: `primary/hover`) and underlines | `text-primary`, `primary-hover` |
+| Hover or press an action | The Button states | see Button |
+| Menu open | More actions keeps the Tertiary pressed fill while the menu is open | `primary-subtle`, `primary-pressed` |
+| Focus (keyboard) | 2 px ring, 2 px from the edge, on crumbs, the back link, a cut-short title and every action | `focus-ring` |
+| Cut-short title | Tooltip with the full title after Radix's hover delay, or at once on focus | Tooltip tokens |
+
+Colour changes take `--mz-duration-fast` with `--mz-easing-standard`; the menu fades over
+`--mz-duration-fast`.
+
+### Loops and modes
+
+- **Loop:** none. The primary button's spinner turns while `loading` is true (see Button).
+- **Narrow mode:** set by the header's width, not the device, and switches as soon as the width
+  crosses 672 px, for example when a side panel opens.
+- **Reduced motion:** with `prefers-reduced-motion: reduce` the menu and tooltip appear without
+  animation and colour changes are instant.
+- **Dark mode:** the same rules; the semantic tokens swap to their Dark values.
+
+## All states
+
+<Stories />
