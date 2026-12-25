@@ -1,0 +1,79 @@
+import { Meta, Title, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as SearchBarStories from './search-bar.stories'
+
+<Meta of={SearchBarStories} />
+
+<Title />
+
+A search field for narrowing a list as you type: "Search purchase orders". Put it above the list
+it searches, beside the Filters trigger when there is one (see
+[Search and filters](?path=/docs/patterns-search-and-filters--docs)).
+
+<Canvas of={SearchBarStories.Filled} />
+<Controls of={SearchBarStories.Filled} />
+
+## Anatomy
+
+The Input atom, 44 px tall, with a 20 px search icon in `text/secondary` 12 px from the left and
+8 px before the text. Once there is text, a 44 px Clear search button (Tertiary icon) sits at the
+right end. The Kalka design is the SearchBar frames on the Components page: Empty, Filled and
+Focus. The width comes from the page: 360 px in the desktop toolbar, the rest of the row on phones.
+
+## Data and state
+
+SearchBar is **controlled**. Keep the text in the page's state, pass it as `value`, and update it
+in `onChange`.
+
+- **`onChange` runs on every change**, with the whole text: each keystroke, a paste, the Clear
+  search button and Escape. Nothing is delayed.
+- **Debouncing is the app's job.** Filtering rows already on the page is fast enough to run on
+  every keystroke. If each search goes to a server, keep updating `value` at once (so typing never
+  lags) and debounce the request, for example by 300 ms. Cancel a request that is still running
+  when the next one starts.
+- **Empty text means no search**: show the whole list.
+
+## Accessibility
+
+- **`label` is required.** It is the field's accessible name. It isn't shown, because the search
+  icon and the placeholder make the purpose clear to sighted users. Screen readers hear "Search
+  purchase orders, search text field".
+- The field is `type="search"`, so it has the `searchbox` role. The browser's own clear button is
+  hidden in favour of Clear search, which has a 44 px target.
+
+## Micro-interaction spec
+
+Structure: trigger, rules, feedback, loops and modes.
+
+### Trigger
+
+- **User:** typing, pasting or deleting in the field; Escape while it has text; a click, Enter or
+  Space on Clear search.
+- **System:** the page changing `value`, such as a Clear search and filters button elsewhere.
+
+### Rules
+
+1. **Every change reports at once** through `onChange` (see [Data and state](#data-and-state)).
+2. **Escape clears the field** when it has text, and stops there. On an empty field Escape passes
+   on, so it can still close a sheet or dialog around the search.
+3. **Clear search empties the field and puts focus back in it**, ready for the next search. The
+   button only shows while there is text.
+4. **Tab order:** the field, then Clear search.
+5. **Disabled:** no typing, no Clear search, and greyed text and icon.
+
+### Feedback
+
+| Moment | What changes | Tokens |
+| --- | --- | --- |
+| Hover | Border steps darker | `border-field` → `border-field-hover` |
+| Focus | 2 px ring inside the border | `focus-ring` |
+| Text entered | Clear search appears | `primary-text` |
+| Hover or press Clear search | Tertiary button states | see Button |
+| Disabled | Grey fill, border and text | `bg-disabled`, `text-disabled` |
+
+Colour changes run over `--mz-duration-base` with `--mz-easing-standard`.
+
+### Loops and modes
+
+- **Loop:** none. Results update as fast as the page filters them.
+- **Reduced motion:** colour changes are instant.
+- **Dark mode:** the same rules; the semantic tokens swap to their Dark values.

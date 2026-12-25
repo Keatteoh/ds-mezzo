@@ -1,0 +1,74 @@
+import { Meta, Title, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as ActiveFiltersStories from './active-filters.stories'
+
+<Meta of={ActiveFiltersStories} />
+
+<Title />
+
+The filters applied to a list, as chips you can remove one at a time, with Clear all. Put it
+between the toolbar (search and Filters) and the list, so people can always see why rows are
+missing. See [Search and filters](?path=/docs/patterns-search-and-filters--docs).
+
+<Canvas of={ActiveFiltersStories.Desktop} />
+<Controls of={ActiveFiltersStories.Desktop} />
+
+## Anatomy
+
+From the Kalka Filter chip component (Default, Hover, Focus) and the Active filters frames on the
+Components page.
+
+- **Chip:** 32 px tall, fully rounded, on `primary/subtle`, 12 px in on the left. The label is 14/20
+  medium in `text/primary`, then 4 px, then the Remove button.
+- **Remove:** a 24 px round button with a 16 px x in `primary/text`. Its touch target reaches 4 px
+  past it on every side (32 px). It is smaller than our 44 px controls but meets WCAG 2.2 AA (24 px).
+- **Clear all:** a small Tertiary button after the last chip.
+
+Chips sit 8 px apart and wrap onto more lines; at 375 px Clear all usually wraps onto its own line.
+
+## Data and state
+
+ActiveFilters is **controlled** and keeps no state. The app turns its applied filters into
+`filters` (an `id` and a `label` each), removes one in `onRemove(id)` and all of them in
+`onClearAll`. Label chips "Field: value", such as "Status: In review" or "Amount: $1,000–$10,000",
+with one chip per removable filter. With no filters it renders nothing.
+
+Pass `returnFocusRef`, usually the Filters trigger, so focus has somewhere to go when the last
+chip goes.
+
+## Micro-interaction spec
+
+Structure: trigger, rules, feedback, loops and modes.
+
+### Trigger
+
+- **User:** a click, Enter or Space on a chip's Remove button or on Clear all.
+- **System:** the app changing `filters`, such as after Apply in the FilterPanel.
+
+### Rules
+
+1. **Removing a chip removes that filter at once.** There is no confirmation; the Filters panel
+   or the chip's own control puts it back.
+2. **Focus stays in place.** After a chip goes, focus moves to the Remove button of the chip that
+   took its place, or else the one before it. With no chips left, it moves to `returnFocusRef`.
+3. **Clear all removes every filter** (not the search text) and moves focus to `returnFocusRef`.
+4. **Tab order:** each chip's Remove button in order, then Clear all. The chip label isn't
+   focusable.
+5. **Screen readers** hear the group as "Active filters" and each button as "Remove Status: In
+   review".
+
+### Feedback
+
+| Moment | What changes | Tokens |
+| --- | --- | --- |
+| Hover Remove | The button fills | `bg-surface` |
+| Focus Remove (keyboard) | 2 px ring around the button | `focus-ring` |
+| Hover or press Clear all | Tertiary button states | see Button |
+| Chip removed | The chips after it move along; the list updates | none |
+
+The fill fades over `--mz-duration-fast` with `--mz-easing-standard`.
+
+### Loops and modes
+
+- **Loop:** none.
+- **Reduced motion:** the fill change is instant.
+- **Dark mode:** the same rules; the semantic tokens swap to their Dark values.
