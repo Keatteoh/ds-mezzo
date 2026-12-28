@@ -28,7 +28,7 @@ export default defineMain({
   // Sidebar order: the three top-level pages, then the design kit's Journeys, then the components.
   "storySorts": [
     {
-      order: ["Intro", "MCP Server", "Changelog", "Journeys", "Atoms", "Molecules", "Organisms", "Foundations"],
+      order: ["Intro", "MCP Server", "Changelog", "Journeys", "Atoms", "Molecules", "Organisms", "Patterns", "Foundations"],
     },
   ],
   // The design kit hides these tabs; keep them, the play tests and fn() args report there.

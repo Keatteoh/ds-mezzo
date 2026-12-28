@@ -1,0 +1,111 @@
+import { Meta, Title, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as FilterPanelStories from './filter-panel.stories'
+
+<Meta of={FilterPanelStories} />
+
+<Title />
+
+The Filters button and the panel it opens: status checkboxes, a vendor select and an amount range,
+with Reset and Apply. Put the button beside the SearchBar above a list, and show the applied
+filters as [ActiveFilters](?path=/docs/molecules-activefilters--docs) chips below it. See
+[Search and filters](?path=/docs/patterns-search-and-filters--docs) for the whole page.
+
+<Canvas of={FilterPanelStories.Desktop} />
+<Controls of={FilterPanelStories.Desktop} />
+
+## Anatomy
+
+From the Kalka Filter trigger (Default, Active, Open) and FilterPanel (Desktop, Mobile) frames on
+the Components page.
+
+- **Trigger:** the Secondary button with a list-filter icon and "Filters". With filters applied, a
+  20 px count pill on `primary/default` follows the label; it counts chips (each status, the
+  vendor, and the amount range as one). While the panel is open the button takes the pressed
+  colours on `primary/subtle`.
+- **Header:** 52 px, the title "Filters" (16 px semibold) over a `border/default` line.
+- **Body:** 16 px padding, 24 px between groups.
+  - **Status:** CheckboxFields, one column on desktop, two on phones.
+  - **Vendor:** a SelectField, "Any vendor" first.
+  - **Amount:** Min and Max TextFields side by side, 12 px apart.
+- **Footer:** a `border/default` line above; Reset (Tertiary), then Apply (Primary).
+
+### Desktop and phone
+
+- **Desktop:** a 360 px Popover 8 px under the trigger, aligned to its left edge. No shadow
+  and no close button; Escape or a click outside closes it. The buttons sit on the right.
+- **Phone:** a bottom Sheet over the `overlay/scrim`, with radius 12 on the top corners, a Close
+  button in the header and Apply filling the rest of the footer.
+
+`layout="auto"` (the default) picks the sheet when the window is under 640 px wide. Set
+`layout="popover"` or `"sheet"` to choose.
+
+### What isn't here
+
+- **Date range:** we have no date range picker yet, so there is no Date filter.
+- **Several vendors:** the Select takes one value and we have no multi-select combobox. "Any vendor"
+  removes the vendor filter.
+
+## Data and state
+
+FilterPanel is **controlled** for the filters that are applied:
+
+- `value` holds them: `statuses` (option values), `vendor` (one value or `null`) and `minAmount`
+  and `maxAmount` (numbers or `null`, both ends included).
+- `onApply(next)` reports Apply. Store `next` and filter your rows by it; the panel then closes.
+- `statusOptions` and `vendorOptions` list what can be picked. Statuses come back in this order,
+  whatever order they were ticked in.
+- `open`, `defaultOpen` and `onOpenChange` control the panel itself, if the page needs to.
+
+**The panel edits a draft.** Each time it opens it starts from `value`. Ticking, choosing and typing
+change only the draft. Apply sends it; closing in any other way (Escape, a click outside, Close)
+throws it away. Reset clears the draft's fields but applies nothing until Apply.
+
+`emptyFilters` and `countFilters` come from `filter-panel-value.ts`, for the page's own state and
+chips.
+
+## Micro-interaction spec
+
+Structure: trigger, rules, feedback, loops and modes.
+
+### Trigger
+
+- **User:** a click, Enter or Space on Filters; ticking a status; choosing a vendor; typing an
+  amount; Reset, Apply or Close; Escape or a click outside; Enter in an amount field (applies).
+- **System:** the page changing `value` (the count follows), `open`, or the window crossing 640 px
+  (`layout="auto"`).
+
+### Rules
+
+1. **Opening moves focus into the panel:** the first checkbox on desktop, the Close button on
+   phones. Focus stays inside until the panel closes, then goes back to Filters.
+2. **Nothing changes until Apply** (see the draft, above). Apply closes the panel.
+3. **Amounts:** type digits, with or without `$` and commas. Leaving a field writes the amount out
+   in full, such as `$1,000`. An empty field is no limit.
+4. **Errors show on Apply.** If an amount isn't a number, or Max is less than Min, Apply does
+   nothing: the message shows under the field and focus moves to it. The message then follows each
+   change and goes when the field is fixed.
+5. **Reset** unticks every status, sets Vendor to Any vendor and empties both amounts. Focus stays
+   on Reset.
+6. **Tab order:** the status checkboxes, Vendor, Min, Max, Reset, Apply (Close comes first on
+   phones).
+7. **Screen readers** hear the trigger as "Filters 2 applied", the panel as the "Filters" dialog,
+   and the statuses as the "Status" group.
+
+### Feedback
+
+| Moment | What changes | Tokens |
+| --- | --- | --- |
+| Filters applied | The count pill shows the number of chips | `primary`, `text-on-primary` |
+| Panel open | The trigger fills; text, border and pill darken | `primary-subtle`, `primary-pressed` |
+| Popover opens or closes | Fades | `--mz-duration-fast`, `--mz-easing-standard` |
+| Sheet opens | Slides up over the scrim as it fades in | `--mz-duration-slow`, `--mz-easing-emphasized`, `overlay/scrim` |
+| Sheet closes | Slides down | `--mz-duration-fast`, `--mz-easing-standard` |
+| Range error | Red ring and message under Max | `destructive` |
+| Hover, focus, press | The CheckboxField, SelectField, TextField and Button states | see each |
+
+### Loops and modes
+
+- **Loop:** none.
+- **Phone mode:** the sheet, by window width with `layout="auto"`.
+- **Reduced motion:** the panel appears and disappears without fading or sliding.
+- **Dark mode:** the same rules; the semantic tokens swap to their Dark values.

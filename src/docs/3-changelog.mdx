@@ -7,6 +7,18 @@ import { Meta } from '@storybook/addon-docs/blocks'
 Every pull request merged into `main`, newest first. Times are when it merged, in UTC. Each links
 to the full pull request on GitHub.
 
+## 28 December 2026
+
+### [#21](https://github.com/Keatteoh/ds-mezzo/pull/21) Search and filters · 04:11
+
+Search and filtering for lists. A SearchBar molecule reports every change, and Escape or its clear
+button empties it; debouncing is up to the app. A FilterPanel organism puts a Filters button with
+an applied count in front of status checkboxes, a vendor select and an amount range. It opens as a
+popover on desktop and a bottom sheet under 640 px, and changes take effect on Apply. An
+ActiveFilters molecule shows each applied filter as a removable chip, with Clear all. Popover and
+Sheet join the atoms, and a new Patterns section shows all three filtering the purchase orders in
+the DataTable. Date range is left out until there is a date range picker.
+
 ## 24 December 2026
 
 ### [#20](https://github.com/Keatteoh/ds-mezzo/pull/20) PageHeader · 17:35
