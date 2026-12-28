@@ -40,18 +40,29 @@ export function primitive(name: string, step: string) {
   return found
 }
 
+type RawColor = { components: [number, number, number]; alpha?: number; hex: string }
+
+/** A semantic value: the primitive it points at, or a raw colour such as a translucent shadow. */
+function semanticValue(value: unknown) {
+  if (typeof value === 'string') {
+    const alias = value.replace(/^\{color\.|\}$/g, '')
+    // The primitive, not the semantic variable, which follows the page's theme.
+    return { alias, cssVar: `var(--mz-color-${alias.replace('.', '-')})` }
+  }
+  const { components, alpha = 1, hex } = value as RawColor
+  if (alpha === 1) return { alias: hex.toUpperCase(), cssVar: hex }
+  const [r, g, b] = components.map((c) => Math.round(c * 255))
+  return { alias: `${hex.toUpperCase()} at ${Math.round(alpha * 100)}%`, cssVar: `rgba(${r}, ${g}, ${b}, ${alpha})` }
+}
+
 /** Semantic tokens of one mode, each with the primitive it points at. */
 export function semantic(mode: 'Light' | 'Dark') {
   return entries(read(`source/Semantic/${mode}`)).flatMap(([group, tokens]) =>
-    entries(tokens).map(([name, token]) => {
-      const alias = String((token as Token).$value).replace(/^\{color\.|\}$/g, '')
-      return {
-        name: `${group}/${name}`,
-        alias,
-        // The primitive, not the semantic variable, which follows the page's theme.
-        cssVar: `var(--mz-color-${alias.replace('.', '-')})`,
-      }
-    }),
+    entries(tokens).map(([name, token]) => ({
+      name: `${group}/${name}`,
+      variable: `--mz-${group}-${name}`,
+      ...semanticValue((token as Token).$value),
+    })),
   )
 }
 
@@ -64,6 +75,23 @@ export const radii = entries(dimensions.radius)
   .map(([name, token]) => ({ name, px: px((token as Token).$value) }))
   .filter((radius) => radius.px > 0)
   .sort((a, b) => a.px - b.px)
+
+/** Fixed sizes for controls, icons and avatars: `{ name: 'control-md', px: 44 }`. */
+export const sizes = entries(dimensions.size)
+  .map(([name, token]) => ({ name, px: px((token as Token).$value) }))
+  .sort((a, b) => a.name.split('-')[0].localeCompare(b.name.split('-')[0]) || a.px - b.px)
+
+export const fontFamily = ((typography.family as Group).sans as Token).$value as string[]
+export const fontSizes = entries(dimensions['font-size']).map(([name]) => name)
+export const fontWeights = entries(typography.weight).map(([name, token]) => ({
+  name,
+  value: (token as Token).$value as number,
+}))
+/** The style each size is for, such as Body or Heading 1. */
+export const styleFor = (size: string) =>
+  ((typography['weight-for'] as Group)[size] as Token & { $description?: string }).$description ?? ''
+export const weightFor = (size: string) =>
+  String(((typography['weight-for'] as Group)[size] as Token).$value).replace(/^\{font\.weight\.|\}$/g, '')
 
 export const fontSize = (size: string) => px(((dimensions['font-size'] as Group)[size] as Token).$value)
 export const lineHeight = (size: string) => px(((typography['line-height'] as Group)[size] as Token).$value)

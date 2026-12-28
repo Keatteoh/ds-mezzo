@@ -19,5 +19,10 @@ export function ThemedDocsContainer(props: PropsWithChildren<DocsContainerProps>
     return () => channel.off(GLOBALS_UPDATED, update)
   }, [channel])
 
+  // Unattached docs pages run no story, so no beforeEach sets the class their tokens read.
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark')
+  }, [theme])
+
   return <DocsContainer {...props} theme={theme === 'dark' ? themes.dark : themes.light} />
 }
