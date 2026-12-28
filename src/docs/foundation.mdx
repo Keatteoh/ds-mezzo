@@ -1,0 +1,80 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import {
+  ColorRamps,
+  FontWeights,
+  Motion,
+  Radius,
+  SemanticColors,
+  Sizes,
+  Spacing,
+  TypeScale,
+} from './foundation-blocks'
+
+<Meta title="Foundation" />
+
+# Foundation
+
+The colours, type, spacing, radius, sizes and motion of DS Mezzo, as CSS variables. They're built into `src/styles/mezzo.css` by
+`npm run tokens`, and this page reads the same token files, so it changes when they do.
+
+## Semantic colours
+
+Use these in components. They follow the theme: switch to Dark in the toolbar to see the Dark values.
+
+<Unstyled>
+  <SemanticColors />
+</Unstyled>
+
+## Colour palette
+
+The primitives the semantic colours point at.
+
+<Unstyled>
+  <ColorRamps />
+</Unstyled>
+
+## Typography
+
+<Unstyled>
+  <TypeScale />
+</Unstyled>
+
+### Weights
+
+Labels at `sm` use semibold instead of the size's default weight.
+
+<Unstyled>
+  <FontWeights />
+</Unstyled>
+
+## Spacing
+
+A 4 px base.
+
+<Unstyled>
+  <Spacing />
+</Unstyled>
+
+## Radius
+
+Controls use `md`.
+
+<Unstyled>
+  <Radius />
+</Unstyled>
+
+## Sizes
+
+Controls are 44 px tall by default, for touch.
+
+<Unstyled>
+  <Sizes />
+</Unstyled>
+
+## Motion
+
+Every animation stops under reduced motion.
+
+<Unstyled>
+  <Motion />
+</Unstyled>
