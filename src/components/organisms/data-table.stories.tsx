@@ -149,6 +149,14 @@ export const DarkSelection = meta.story({
 
 export const DarkDense = meta.story({ args: { density: 'dense' }, globals: { theme: 'dark' } })
 
+export const EmptyDark = meta.story({ args: Empty.input.args, globals: { theme: 'dark' } })
+
+export const LoadingDark = meta.story({ args: Loading.input.args, globals: { theme: 'dark' } })
+
+export const ErrorDark = meta.story({ name: 'Error dark', args: ErrorState.input.args, globals: { theme: 'dark' } })
+
+export const RowMenuOpenDark = meta.story({ play: RowMenuOpen.input.play, globals: { theme: 'dark' } })
+
 // Interactions
 
 /** Clicking a header sorts ascending, then descending, then back to unsorted; aria-sort follows. */
@@ -325,11 +333,18 @@ export const Retries = meta.story({
 // Narrow screens: the Kalka DataTable / Mobile frames, at 375 px.
 
 /**
- * At most 375 px wide, the width of the Kalka Mobile frames, so it also fits inside Storybook's
- * smaller mobile viewports. The layout follows the box, not the window.
+ * 375 px wide, the width of the Kalka Mobile frames. Fixed, so a 375 px window with the canvas
+ * padding doesn't squeeze it and change what fits. The layout follows the box, not the window.
  */
 const narrow = (Story: () => React.ReactNode) => (
-  <div className="w-full max-w-[375px]">
+  <div className="w-[375px]">
+    <Story />
+  </div>
+)
+
+/** 1040 px wide, the width of the Kalka desktop frames, fixed so the desktop layout holds. */
+const wide = (Story: () => React.ReactNode) => (
+  <div className="w-[1040px]">
     <Story />
   </div>
 )
@@ -337,6 +352,11 @@ const narrow = (Story: () => React.ReactNode) => (
 const container = (canvasElement: HTMLElement) =>
   canvasElement.querySelector<HTMLElement>('[data-slot="table-container"]')!
 const dataTable = (canvasElement: HTMLElement) => canvasElement.querySelector<HTMLElement>('[data-slot="data-table"]')!
+/** Scrolls the narrow table 228 px, to the Requester column, as in the Kalka mobile frames. */
+const scrollToRequester = async (canvasElement: HTMLElement) => {
+  container(canvasElement).scrollLeft = 228
+  await waitFor(() => expect(dataTable(canvasElement)).toHaveAttribute('data-scrolled', 'true'))
+}
 
 /** Not scrolled yet: no edge shadow. The checkbox and PO number columns will stay put. */
 export const MobileAtStart = meta.story({
@@ -352,12 +372,19 @@ export const MobileAtStart = meta.story({
 export const MobileScrolled = meta.story({
   decorators: [narrow],
   play: async ({ canvasElement }) => {
-    const box = container(canvasElement)
-    box.scrollLeft = 228
-    await waitFor(() => expect(dataTable(canvasElement)).toHaveAttribute('data-scrolled', 'true'))
+    await scrollToRequester(canvasElement)
     // The checkbox and the order number haven't moved.
-    const checkbox = within(box).getByRole('checkbox', { name: 'Select PO-20417' })
-    await expect(checkbox.getBoundingClientRect().left - box.getBoundingClientRect().left).toBeLessThan(52)
+    const checkbox = within(container(canvasElement)).getByRole('checkbox', { name: 'Select PO-20417' })
+    await expect(checkbox.getBoundingClientRect().left - container(canvasElement).getBoundingClientRect().left).toBeLessThan(52)
+  },
+})
+
+/** The sticky checkbox still selects its row while the table is scrolled. */
+export const MobileScrolledSelects = meta.story({
+  decorators: [narrow],
+  play: async ({ canvasElement }) => {
+    await scrollToRequester(canvasElement)
+    const checkbox = within(container(canvasElement)).getByRole('checkbox', { name: 'Select PO-20417' })
     await userEvent.click(checkbox)
     await expect(checkbox).toHaveAttribute('aria-checked', 'true')
   },
@@ -367,10 +394,7 @@ export const MobileScrolled = meta.story({
 export const MobileScrolledDark = meta.story({
   decorators: [narrow],
   globals: { theme: 'dark' },
-  play: async ({ canvasElement }) => {
-    container(canvasElement).scrollLeft = 228
-    await waitFor(() => expect(dataTable(canvasElement)).toHaveAttribute('data-scrolled', 'true'))
-  },
+  play: async ({ canvasElement }) => scrollToRequester(canvasElement),
 })
 
 /** Two rows selected: the bulk bar takes two lines, the count and Clear selection, then the actions. */
@@ -378,6 +402,7 @@ export const MobileSelection = meta.story({
   decorators: [narrow],
   args: { defaultSelectedIds: selectedPurchaseOrderIds },
   play: async ({ canvasElement }) => {
+    await scrollToRequester(canvasElement)
     const canvas = within(canvasElement)
     const count = canvas.getByText('2 selected')
     const exportButton = canvas.getByRole('button', { name: 'Export' })
@@ -401,7 +426,8 @@ const fourBulkActions = () => [
 export const MobileBulkOverflow = meta.story({
   decorators: [narrow],
   args: { defaultSelectedIds: selectedPurchaseOrderIds, bulkActions: fourBulkActions() },
-  play: async ({ args, canvasElement }) => {
+  play: async ({ canvasElement }) => {
+    await scrollToRequester(canvasElement)
     const canvas = within(canvasElement)
     await expect(canvas.getByRole('button', { name: 'Approve' })).toBeVisible()
     await expect(canvas.getByRole('button', { name: 'Export' })).toBeVisible()
@@ -410,13 +436,24 @@ export const MobileBulkOverflow = meta.story({
     const menu = await within(document.body).findByRole('menu')
     await expect(within(menu).getAllByRole('menuitem').map((item) => item.textContent)).toEqual(['Archive', 'Delete'])
     await expect(within(menu).getByRole('separator')).toBeInTheDocument()
-    await userEvent.click(within(menu).getByRole('menuitem', { name: 'Delete' }))
-    await expect(args.bulkActions![3].onSelect).toHaveBeenCalledWith(selectedPurchaseOrderIds, expect.any(Array))
   },
 })
 
-/** The same four actions at full width all fit, in order, with no More menu. */
+/** An action chosen from the More menu runs with the selected rows. */
+export const MobileBulkOverflowRuns = meta.story({
+  ...MobileBulkOverflow.input,
+  args: { defaultSelectedIds: selectedPurchaseOrderIds, bulkActions: fourBulkActions() },
+  play: async (context) => {
+    await MobileBulkOverflow.input.play!(context)
+    const menu = within(document.body).getByRole('menu')
+    await userEvent.click(within(menu).getByRole('menuitem', { name: 'Delete' }))
+    await expect(context.args.bulkActions![3].onSelect).toHaveBeenCalledWith(selectedPurchaseOrderIds, expect.any(Array))
+  },
+})
+
+/** The same four actions at 1040 px all fit, in order, with no More menu. */
 export const BulkActionsFit = meta.story({
+  decorators: [wide],
   args: { defaultSelectedIds: selectedPurchaseOrderIds, bulkActions: fourBulkActions() },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)

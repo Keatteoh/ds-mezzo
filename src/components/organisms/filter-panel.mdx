@@ -24,7 +24,7 @@ the Components page.
   colours on `primary/subtle`.
 - **Header:** 52 px, the title "Filters" (16 px semibold) over a `border/default` line.
 - **Body:** 16 px padding, 24 px between groups.
-  - **Status:** CheckboxFields, one column on desktop, two on phones.
+  - **Status:** CheckboxFields in one column.
   - **Vendor:** a SelectField, "Any vendor" first.
   - **Amount:** Min and Max TextFields side by side, 12 px apart.
 - **Footer:** a `border/default` line above; Reset (Tertiary), then Apply (Primary).
@@ -109,3 +109,18 @@ Structure: trigger, rules, feedback, loops and modes.
 - **Phone mode:** the sheet, by window width with `layout="auto"`.
 - **Reduced motion:** the panel appears and disappears without fading or sliding.
 - **Dark mode:** the same rules; the semantic tokens swap to their Dark values.
+
+## All states
+
+The trigger, with and without applied filters:
+
+<Canvas of={FilterPanelStories.TriggerDefault} />
+<Canvas of={FilterPanelStories.TriggerActive} />
+
+The open panel on desktop is at the top of this page. With Max less than Min after Apply:
+
+<Canvas of={FilterPanelStories.RangeError} />
+
+The phone sheet is modal: it hides everything else on the page from screen readers, so it isn't
+shown here. Open Mobile and Mobile Dark in the sidebar. The interaction stories (keyboard, Apply,
+Reset, closing without applying) are there too.

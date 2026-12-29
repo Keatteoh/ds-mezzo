@@ -52,9 +52,12 @@ const meta = preview.meta({
   ],
 })
 
-/** 1040 px wide, the width of the Kalka desktop frames. */
+/**
+ * 1040 px wide, the width of the Kalka desktop frames. Fixed, so the desktop layout and its tests
+ * hold in a narrow window too: the canvas scrolls instead.
+ */
 const wide = (Story: () => React.ReactNode) => (
-  <div className="w-full max-w-[1040px]">
+  <div className="w-[1040px]">
     <Story />
   </div>
 )
@@ -193,6 +196,16 @@ export const OverflowOpen = meta.story({
 export const DetailDark = meta.story({ args: detailArgs(), decorators: [wide], globals: { theme: 'dark' } })
 
 export const MobileDark = meta.story({ args: detailArgs(), decorators: [narrow], globals: { theme: 'dark' } })
+
+export const LongTitleDark = meta.story({ ...LongTitle.input, globals: { theme: 'dark' } })
+
+export const TruncatedTitleDark = meta.story({ args: TruncatedTitle.input.args, decorators: [wide], globals: { theme: 'dark' } })
+
+export const PrimaryLoadingDark = meta.story({ ...PrimaryLoading.input, globals: { theme: 'dark' } })
+
+export const OverflowOpenDark = meta.story({ ...OverflowOpen.input, globals: { theme: 'dark' } })
+
+export const MobileOverflowOpenDark = meta.story({ ...MobileOverflowOpen.input, globals: { theme: 'dark' } })
 
 // Interactions.
 

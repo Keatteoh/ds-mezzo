@@ -1,0 +1,49 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+import * as DataTableStories from './data-table.stories'
+import * as PageHeaderStories from './page-header.stories'
+import * as ToastStories from './toast.stories'
+import * as SearchAndFiltersStories from '../../patterns/search-and-filters.stories'
+
+<Meta title="Organisms/Overview" />
+
+# Organisms
+
+Organisms are the larger parts of a screen, built from atoms and molecules. Each one takes its
+data, state and callbacks through props, so the app decides what it shows and what happens next.
+The examples use purchase orders.
+
+| Organism | Use it for | Built from |
+| --- | --- | --- |
+| [DataTable](?path=/docs/organisms-datatable--docs) | A list people compare, sort, select, page through and act on | Table, Checkbox, Button, DropdownMenu, Pagination, Skeleton |
+| [FilterPanel](?path=/docs/organisms-filterpanel--docs) | Narrowing a list by status, vendor and amount | Button, Popover, Sheet, CheckboxField, SelectField, TextField |
+| [PageHeader](?path=/docs/organisms-pageheader--docs) | The top of every page: where you are, what the page is, what you can do | Breadcrumb, Badge, Button, DropdownMenu, Tooltip |
+| [Toast](?path=/docs/organisms-toast--docs) | A short message about something that just happened | Button, Radix Toast |
+
+To see them working together, open [Search and filters](?path=/docs/patterns-search-and-filters--docs).
+
+## What every organism has
+
+- Stories for every state, including empty, loading and error where they apply, in light and dark.
+- A docs page with usage rules and a micro-interaction spec: trigger, rules, feedback, loops and
+  modes.
+- Play tests for the key interactions, keyboard included.
+- Motion from the motion tokens only, switched off under reduced motion.
+- No accessibility violations.
+
+## DataTable
+
+<Canvas of={DataTableStories.Selection} />
+
+## FilterPanel
+
+The Filters button beside the SearchBar, with the applied filters as chips below.
+
+<Canvas of={SearchAndFiltersStories.Desktop} />
+
+## PageHeader
+
+<Canvas of={PageHeaderStories.Detail} />
+
+## Toast
+
+<Canvas of={ToastStories.Success} />

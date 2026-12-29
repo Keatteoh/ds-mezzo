@@ -117,7 +117,8 @@ function PageHeader({
     >
       <div className="flex flex-col gap-3 p-4 @2xl/page-header:p-6">
         {breadcrumbs.length > 0 && (
-          <Breadcrumb>
+          // Flex, so the back link's negative margins aren't padded back out by a 24 px line box.
+          <Breadcrumb className="flex">
             <BreadcrumbList className="hidden @2xl/page-header:flex">
               {breadcrumbs.map((crumb) => (
                 <React.Fragment key={crumb.href}>
