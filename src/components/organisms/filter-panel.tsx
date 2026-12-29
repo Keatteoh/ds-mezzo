@@ -287,7 +287,7 @@ function FilterForm({ value, statusOptions, vendorOptions, labels, formatAmount,
       <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-4">
         <fieldset className="flex flex-col gap-1">
           <legend className="mb-1 text-sm font-semibold text-foreground">{labels.status}</legend>
-          <div className={cn("grid", asSheet ? "grid-cols-2" : "grid-cols-1")}>
+          <div className="grid grid-cols-1">
             {statusOptions.map((option) => (
               <CheckboxField
                 key={option.value}

@@ -110,7 +110,7 @@ export const Desktop = meta.story({
   },
 })
 
-/** Kalka FilterPanel / Mobile: a bottom sheet over the scrim, statuses in two columns. */
+/** Kalka FilterPanel / Mobile: a bottom sheet over the scrim, statuses in one column. */
 export const Mobile = meta.story({
   args: { value: designedFilters, defaultOpen: true, layout: 'sheet', frame: 'mobile' },
   play: async () => {
@@ -127,6 +127,8 @@ export const MobileDark = meta.story({
   args: { value: designedFilters, defaultOpen: true, layout: 'sheet', frame: 'mobile' },
   globals: { theme: 'dark' },
 })
+
+export const TriggerActiveDark = meta.story({ ...TriggerActive.input, globals: { theme: 'dark' } })
 
 // Behaviour.
 
@@ -203,6 +205,7 @@ export const CloseDiscardsChanges = meta.story({
 })
 
 /** A max below the min isn't applied: the error shows under Max and focus moves there. */
+/** Max less than Min: Apply does nothing, and the error shows under Max with focus on it. */
 export const RangeError = meta.story({
   play: async ({ args, canvasElement }) => {
     await userEvent.click(trigger(canvasElement))
@@ -215,12 +218,21 @@ export const RangeError = meta.story({
     await expect(max).toHaveAttribute('aria-invalid', 'true')
     await expect(max).toHaveAccessibleDescription('Enter an amount at least as large as the min amount.')
     await expect(max).toHaveFocus()
-    // Fixing it clears the error.
+  },
+})
+
+/** Fixing the amount clears the error as you type. */
+export const FixingClearsRangeError = meta.story({
+  play: async (context) => {
+    await RangeError.input.play!(context)
+    const max = within(await panel()).getByRole('textbox', { name: 'Max amount' })
     await userEvent.clear(max)
     await userEvent.type(max, '9000')
     await expect(max).not.toHaveAttribute('aria-invalid')
   },
 })
+
+export const RangeErrorDark = meta.story({ ...RangeError.input, globals: { theme: 'dark' } })
 
 /** On a phone the sheet's Close button closes it without applying. */
 export const MobileClose = meta.story({

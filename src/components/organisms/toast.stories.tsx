@@ -66,6 +66,12 @@ export const Warning = meta.story({ args: message('warning') })
 export const Danger = meta.story({ args: message('danger') })
 export const Info = meta.story({ args: message('info') })
 
+export const NeutralDark = meta.story({ args: message('neutral'), globals: { theme: 'dark' } })
+export const SuccessDark = meta.story({ args: message('success'), globals: { theme: 'dark' } })
+export const WarningDark = meta.story({ args: message('warning'), globals: { theme: 'dark' } })
+export const DangerDark = meta.story({ args: message('danger'), globals: { theme: 'dark' } })
+export const InfoDark = meta.story({ args: message('info'), globals: { theme: 'dark' } })
+
 /** A title is enough for a small confirmation. */
 export const TitleOnly = meta.story({
   args: { tone: 'neutral', title: toastMessages.titleOnly.title, description: undefined, action: undefined },
@@ -81,6 +87,8 @@ export const LongText = meta.story({
 
 /** Kalka State = Focus: F8, then Tab, puts keyboard focus on the toast. Its timer is paused. */
 export const Focus = meta.story({ parameters: { pseudo: { focusVisible: ['[data-slot="toast"]'] } } })
+
+export const FocusDark = meta.story({ ...Focus.input, globals: { theme: 'dark' } })
 
 /** Tab from the toast reaches the action, with the Button focus ring. */
 export const ActionFocus = meta.story({
