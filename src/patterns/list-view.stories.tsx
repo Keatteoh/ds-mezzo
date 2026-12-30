@@ -25,6 +25,7 @@ import {
   filterPurchaseOrders,
   purchaseOrderFilterChips,
   purchaseOrderNoMatches,
+  purchaseOrderNoSearchMatches,
   purchaseOrderSearchCopy,
   purchaseOrderStatusOptions,
   purchaseOrderVendorOptions,
@@ -74,6 +75,7 @@ function PurchaseOrderListPage({
 
   const rows = useMemo(() => filterPurchaseOrders(orders, search, filters), [orders, search, filters])
   const chips = purchaseOrderFilterChips(filters)
+  const noMatches = chips.length > 0 ? purchaseOrderNoMatches : purchaseOrderNoSearchMatches
 
   const changeSearch = (next: string) => {
     setSearch(next)
@@ -86,8 +88,9 @@ function PurchaseOrderListPage({
   const clearSearchAndFilters = () => {
     changeSearch('')
     changeFilters(emptyFilters)
-    // The button that was pressed goes away with the message.
-    filtersTrigger.current?.focus()
+    // The button that was pressed goes away with the message, so focus moves to what it cleared.
+    if (chips.length > 0) filtersTrigger.current?.focus()
+    else frame?.querySelector<HTMLInputElement>('[data-slot=search-bar] input')?.focus()
   }
   const archive = (order: PurchaseOrder) => {
     setOrders((previous) => previous.filter((other) => other.id !== order.id))
@@ -182,10 +185,10 @@ function PurchaseOrderListPage({
           empty={
             search || chips.length > 0
               ? {
-                  title: purchaseOrderNoMatches.title,
-                  description: purchaseOrderNoMatches.description,
+                  title: noMatches.title,
+                  description: noMatches.description,
                   action: {
-                    label: purchaseOrderNoMatches.clear,
+                    label: noMatches.clear,
                     variant: 'secondary',
                     onClick: clearSearchAndFilters,
                   },
@@ -312,6 +315,30 @@ export const ClearFiltersResetsBoth = meta.story({
     await expect(chipGroup(canvasElement)).toBeNull()
     await expect(within(canvasElement).getByText('1–10 of 30')).toBeVisible()
     await expect(filtersTrigger(canvasElement)).toHaveFocus()
+  },
+})
+
+/** With only a search, the message is about the search, and Clear search returns to the field. */
+export const SearchNoResults = meta.story({
+  args: { initialSearch: 'Haldne' },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getByText('No purchase orders match your search')).toBeVisible()
+    await expect(canvas.queryByRole('button', { name: 'Clear filters' })).toBeNull()
+  },
+})
+
+export const SearchNoResultsDark = meta.story({ args: { initialSearch: 'Haldne' }, globals: dark })
+
+export const ClearSearchReturnsToField = meta.story({
+  args: { initialSearch: 'Haldne' },
+  play: async ({ canvasElement }) => {
+    const message = within(canvasElement).getByText('No purchase orders match your search').parentElement!
+    within(message).getByRole('button', { name: 'Clear search' }).focus()
+    await userEvent.keyboard('{Enter}')
+    await expect(search(canvasElement)).toHaveValue('')
+    await expect(search(canvasElement)).toHaveFocus()
+    await expect(within(canvasElement).getByText('1–10 of 30')).toBeVisible()
   },
 })
 

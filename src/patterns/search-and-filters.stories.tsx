@@ -21,6 +21,7 @@ import {
   filterPurchaseOrders,
   purchaseOrderFilterChips,
   purchaseOrderNoMatches,
+  purchaseOrderNoSearchMatches,
   purchaseOrderSearchCopy,
   purchaseOrderStatusOptions,
   purchaseOrderVendorOptions,
@@ -48,6 +49,7 @@ function PurchaseOrderList({ initialSearch = '', initialFilters = emptyFilters, 
 
   const rows = useMemo(() => filterPurchaseOrders(purchaseOrders, search, filters), [search, filters])
   const chips = purchaseOrderFilterChips(filters)
+  const noMatches = chips.length > 0 ? purchaseOrderNoMatches : purchaseOrderNoSearchMatches
   const narrow = layout === 'sheet'
 
   const changeSearch = (next: string) => {
@@ -106,10 +108,10 @@ function PurchaseOrderList({ initialSearch = '', initialFilters = emptyFilters, 
         empty={
           search || chips.length > 0
             ? {
-                title: purchaseOrderNoMatches.title,
-                description: purchaseOrderNoMatches.description,
+                title: noMatches.title,
+                description: noMatches.description,
                 action: {
-                  label: purchaseOrderNoMatches.clear,
+                  label: noMatches.clear,
                   variant: 'secondary',
                   onClick: () => {
                     changeSearch('')
