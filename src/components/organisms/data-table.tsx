@@ -311,11 +311,10 @@ function DataTable<T extends RowData>({
   const pageRows = table.getRowModel().rows
   const first = pagination.pageIndex * pageSize + 1
 
-  // Whether the table is scrolled sideways (for the sticky edge shadow), whether it can scroll
-  // (then the scroll box takes keyboard focus) and how wide the visible part is (to centre the
-  // empty and error messages in it).
+  // Whether the table is scrolled sideways (for the sticky edge shadow) and how wide the visible
+  // part is (to centre the empty and error messages in it).
   const containerRef = React.useRef<HTMLDivElement>(null)
-  const [scroll, setScroll] = React.useState({ scrolled: false, scrollable: false, width: 0 })
+  const [scroll, setScroll] = React.useState({ scrolled: false, width: 0 })
   React.useLayoutEffect(() => {
     const container = containerRef.current
     if (!container) return
@@ -323,11 +322,9 @@ function DataTable<T extends RowData>({
       setScroll((previous) => {
         const next = {
           scrolled: container.scrollLeft > 0,
-          scrollable: container.scrollWidth > container.clientWidth + 1,
           width: container.clientWidth,
         }
         return previous.scrolled === next.scrolled &&
-          previous.scrollable === next.scrollable &&
           previous.width === next.width
           ? previous
           : next
@@ -380,13 +377,7 @@ function DataTable<T extends RowData>({
         aria-label={label}
         aria-busy={loading || undefined}
         className={cn("table-fixed", tableClassName)}
-        containerProps={{
-          ref: containerRef,
-          // A box that scrolls sideways must be reachable from the keyboard to scroll it.
-          ...(scroll.scrollable && { tabIndex: 0, role: "region", "aria-label": `${label}, scrolls sideways` }),
-          className:
-            "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid",
-        }}
+        containerProps={{ ref: containerRef }}
       >
         <colgroup>
           {leafColumns.map((leaf) => (
