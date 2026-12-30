@@ -110,6 +110,7 @@ function PurchaseOrderList({ initialSearch = '', initialFilters = emptyFilters, 
                 description: purchaseOrderNoMatches.description,
                 action: {
                   label: purchaseOrderNoMatches.clear,
+                  variant: 'secondary',
                   onClick: () => {
                     changeSearch('')
                     changeFilters(emptyFilters)

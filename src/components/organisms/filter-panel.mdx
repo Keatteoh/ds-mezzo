@@ -39,6 +39,14 @@ the Components page.
 `layout="auto"` (the default) picks the sheet when the window is under 640 px wide. Set
 `layout="popover"` or `"sheet"` to choose.
 
+### Icon trigger
+
+Where the row is short, such as a phone, `trigger="icon"` drops the word and moves the count to the
+button's corner. `trigger="auto"` does this whenever the panel is a sheet, as in
+[ListView](?path=/docs/patterns-listview--docs). Screen readers hear the same name either way.
+
+<Canvas of={FilterPanelStories.TriggerIcon} />
+
 ### What isn't here
 
 - **Date range:** we have no date range picker yet, so there is no Date filter.

@@ -94,9 +94,9 @@ export function removePurchaseOrderFilter(filters: FilterPanelValue, id: string)
   return { ...filters, statuses: filters.statuses.filter((value) => value !== status) }
 }
 
-/** The DataTable's empty message when the search and filters leave no rows. */
+/** The DataTable's empty message when the search and filters leave no rows. Its button clears both. */
 export const purchaseOrderNoMatches = {
-  title: 'No purchase orders match',
-  description: 'Try other words, or remove a filter.',
-  clear: 'Clear search and filters',
+  title: 'No purchase orders match these filters',
+  description: 'Try removing a filter or searching for something else.',
+  clear: 'Clear filters',
 } as const

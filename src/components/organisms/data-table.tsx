@@ -52,7 +52,12 @@ type SortDirection = "ascending" | "descending"
 /** The sorted column (its id) and direction, or null for the order the rows came in. */
 type DataTableSort = { key: string; direction: SortDirection } | null
 
-type DataTableAction = { label: string; onClick?: () => void }
+type DataTableAction = {
+  label: string
+  onClick?: () => void
+  /** `default` (Primary) or `secondary`. The empty message uses Primary, the error Secondary. */
+  variant?: "default" | "secondary"
+}
 
 /** The empty or error message: a title, one sentence and one optional button. */
 type DataTableMessage = { title: string; description?: string; action?: DataTableAction }
@@ -708,7 +713,7 @@ function Message({
         {message.description && <p className="text-muted-foreground">{message.description}</p>}
       </div>
       {message.action && (
-        <Button variant={variant} size={buttonSize} onClick={message.action.onClick}>
+        <Button variant={message.action.variant ?? variant} size={buttonSize} onClick={message.action.onClick}>
           {message.action.label}
         </Button>
       )}
