@@ -1,3 +1,5 @@
+import { expect, userEvent, waitFor, within } from 'storybook/test'
+
 import preview from '../../../.storybook/preview'
 import { purchaseOrders } from '@/prototype/purchase-orders'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './table'
@@ -43,3 +45,50 @@ export const RowHover = meta.story({ parameters: { pseudo: { hover: ['tbody tr:n
 export const Dense = meta.story({ args: { density: 'dense' } })
 
 export const Dark = meta.story({ globals: { theme: 'dark' } })
+
+/**
+ * When the table is wider than its box, the box scrolls sideways and takes keyboard focus, so the
+ * arrow keys can scroll it. Screen readers hear it as "Purchase orders, scrolls sideways".
+ */
+export const Scrolls = meta.story({
+  decorators: [
+    (Story) => (
+      <div className="w-60">
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvasElement }) => {
+    const box = await within(canvasElement).findByRole('region', { name: 'Purchase orders, scrolls sideways' })
+    await userEvent.tab()
+    await expect(box).toHaveFocus()
+  },
+})
+
+/** The focus ring sits inside the box, so nothing around the table cuts it off. */
+export const ScrollsFocused = meta.story({
+  decorators: Scrolls.input.decorators,
+  parameters: { pseudo: { focusVisible: ['[data-slot=table-container]'] } },
+})
+
+export const ScrollsFocusedDark = meta.story({
+  decorators: Scrolls.input.decorators,
+  parameters: ScrollsFocused.input.parameters,
+  globals: { theme: 'dark' },
+})
+
+/** A table that fits its box adds no extra Tab stop. */
+export const Fits = meta.story({
+  decorators: [
+    (Story) => (
+      <div className="w-160">
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvasElement }) => {
+    const box = canvasElement.querySelector('[data-slot=table-container]')
+    await waitFor(() => expect(box).not.toHaveAttribute('tabindex'))
+    await expect(within(canvasElement).queryByRole('region')).toBeNull()
+  },
+})
