@@ -100,3 +100,10 @@ export const purchaseOrderNoMatches = {
   description: 'Try removing a filter or searching for something else.',
   clear: 'Clear filters',
 } as const
+
+/** The same message when there is only a search, so there are no filters to mention. */
+export const purchaseOrderNoSearchMatches = {
+  title: 'No purchase orders match your search',
+  description: 'Check the spelling or try other words.',
+  clear: 'Clear search',
+} as const

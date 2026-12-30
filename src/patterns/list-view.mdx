@@ -26,7 +26,8 @@ Each slot is a prop. `header` and `children` are required.
 ## States
 
 - **No results:** when a search or filter is on and nothing matches, pass DataTable an `empty`
-  message that says so, with a Secondary Clear filters button. Keep the plain empty message for a
+  message that says so, with a Secondary Clear filters button. If only a search is on, say nothing
+  matches the search and label the button Clear search. Keep the plain empty message for a
   list that has nothing in it yet.
 - **Loading and error:** set `loading` or `error` on DataTable. The header, search and filters stay.
 
@@ -59,7 +60,8 @@ Structure: trigger, rules, feedback, loops and modes.
 2. **Clear all** (beside the chips) removes the filters and leaves the search text.
 3. **Clear filters** (in the no-results message) removes the filters and the search text, so the
    whole list always comes back.
-4. **Focus** goes to Filters after either one, since the button that was pressed is gone.
+4. **Focus** goes to Filters after either one, since the button that was pressed is gone. Clear search,
+   which replaces Clear filters when only a search is on, goes back to the search field.
 5. **Tab order:** header, search, Filters, chips, list.
 
 ### Feedback
@@ -67,7 +69,7 @@ Structure: trigger, rules, feedback, loops and modes.
 | Moment | What changes |
 | --- | --- |
 | Filters applied | A chip for each, and the count on Filters |
-| Nothing matches | The no-results message replaces the rows |
+| Nothing matches | The no-results message replaces the rows, and mentions filters only if some are on |
 | Loading | Skeleton rows under the table header |
 | Loading failed | The error message, announced as an alert, with Try again |
 | A row action finished | A toast, with Undo when it can be undone |
