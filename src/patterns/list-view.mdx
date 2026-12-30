@@ -1,0 +1,82 @@
+import { Meta, Title, Canvas, Stories } from '@storybook/addon-docs/blocks'
+import * as ListViewStories from './list-view.stories'
+
+<Meta of={ListViewStories} />
+
+<Title />
+
+A page that lists things people search, filter and act on. ListView places five parts and owns
+nothing else: the page keeps the search text, filters and rows, and passes them to each part. The
+examples are purchase orders.
+
+<Canvas of={ListViewStories.Desktop} />
+
+## Slots
+
+Each slot is a prop. `header` and `children` are required.
+
+| Slot | Put here |
+| --- | --- |
+| `header` | [PageHeader](?path=/docs/organisms-pageheader--docs) |
+| `toolbar` | [SearchBar](?path=/docs/molecules-searchbar--docs), then [FilterPanel](?path=/docs/organisms-filterpanel--docs) with `trigger="auto"` |
+| `activeFilters` | [ActiveFilters](?path=/docs/molecules-activefilters--docs) |
+| `children` | [DataTable](?path=/docs/organisms-datatable--docs), in any of its states |
+| `toastRegion` | The page's [Toaster](?path=/docs/organisms-toast--docs), unless the app has one at its root |
+
+## States
+
+- **No results:** when a search or filter is on and nothing matches, pass DataTable an `empty`
+  message that says so, with a Secondary Clear filters button. Keep the plain empty message for a
+  list that has nothing in it yet.
+- **Loading and error:** set `loading` or `error` on DataTable. The header, search and filters stay.
+
+<Canvas of={ListViewStories.DesktopNoResults} />
+
+## Narrow screens
+
+Below 672 px of its own width, the same point at which PageHeader changes:
+
+- The search field fills the row beside Filters, and the list runs edge to edge.
+- With `trigger="auto"`, Filters is an icon button with the count on its corner. This follows
+  FilterPanel's sheet layout, which starts when the window is under 640 px.
+- A toast can cover part of the page. That is fine: it closes on its own or with its close button.
+
+<Canvas of={ListViewStories.PhoneNoResults} />
+
+## Micro-interaction spec
+
+Structure: trigger, rules, feedback, loops and modes.
+
+### Trigger
+
+- **User:** types in the search field, applies filters, removes a chip, presses Clear all or Clear
+  filters, or acts on a row.
+- **System:** the rows load or fail to load.
+
+### Rules
+
+1. **A new search or filter starts on page 1.**
+2. **Clear all** (beside the chips) removes the filters and leaves the search text.
+3. **Clear filters** (in the no-results message) removes the filters and the search text, so the
+   whole list always comes back.
+4. **Focus** goes to Filters after either one, since the button that was pressed is gone.
+5. **Tab order:** header, search, Filters, chips, list.
+
+### Feedback
+
+| Moment | What changes |
+| --- | --- |
+| Filters applied | A chip for each, and the count on Filters |
+| Nothing matches | The no-results message replaces the rows |
+| Loading | Skeleton rows under the table header |
+| Loading failed | The error message, announced as an alert, with Try again |
+| A row action finished | A toast, with Undo when it can be undone |
+
+### Loops and modes
+
+- **Loop:** none of its own. Each part's motion and reduced-motion rules are on its own page.
+- **Dark mode:** the same rules; the semantic tokens swap to their Dark values.
+
+## All states
+
+<Stories />

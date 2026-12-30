@@ -130,7 +130,7 @@ purchase order example is `src/prototype/purchase-order-columns.tsx`.
 | `label` | The table's accessible name |
 | `rowActions` | The row menu: `{ label, icon, onSelect(row), destructive }`. A separator comes before the first destructive item. Leave it out for no menu column |
 | `bulkActions` | The bulk bar's buttons: `{ label, icon, onSelect(ids, rows), destructive }`. Destructive ones use the Destructive button |
-| `empty`, `errorMessage` | `{ title, description, action: { label, onClick } }` for the empty and error states |
+| `empty`, `errorMessage` | `{ title, description, action: { label, onClick, variant } }` for the empty and error states. The button is Primary when empty and Secondary on error; set `variant` to change it |
 | `locale` | For dates and amounts. Defaults to `en-GB`, which gives "$12,480.00" and "18 Dec 2026" as in Kalka. Pass another, such as `en-US`, to change both |
 
 `formatAmount(amount, locale, currency)` and `formatDate(isoDate, locale)` format in the same

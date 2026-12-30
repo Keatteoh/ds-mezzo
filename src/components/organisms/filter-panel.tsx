@@ -17,6 +17,8 @@ import { countFilters, type FilterPanelOption, type FilterPanelValue } from "./f
 // - Trigger: the Secondary button with a 20 px list-filter icon, "Filters" and, once filters are
 //   applied, a 20 px count pill on primary/default (12/16 semibold, text/on-primary), 8 px apart and
 //   16 px in. While the panel is open it takes the pressed colours on primary/subtle.
+// - Icon trigger (Kalka ListView / Phone): a 44 px Secondary icon button, with the count as a 20 px
+//   pill over its top right corner.
 // - Panel: a 52 px header with the title over a border/default line, then the body (16 px padding,
 //   24 px between groups): Status checkboxes, the Vendor select and a Min and Max amount pair 12 px
 //   apart. The footer (border/default line above, 12 x 16 px padding) puts Reset (Tertiary) before
@@ -112,6 +114,11 @@ type FilterPanelProps = {
    * window is under 640 px wide, otherwise a popover.
    */
   layout?: Layout
+  /**
+   * `label` shows the icon and "Filters"; `icon` only the icon, with the same accessible name;
+   * `auto` is the icon whenever the panel is a sheet.
+   */
+  trigger?: "auto" | "label" | "icon"
   /** Formats amounts in the Min and Max fields. Defaults to US dollars. */
   formatAmount?: (amount: number) => string
   labels?: Partial<FilterPanelLabels>
@@ -136,6 +143,7 @@ function FilterPanel({
   defaultOpen = false,
   onOpenChange,
   layout = "auto",
+  trigger: triggerStyle = "label",
   formatAmount = defaultFormatAmount,
   labels: labelOverrides,
   container,
@@ -154,23 +162,30 @@ function FilterPanel({
   }
 
   const count = countFilters(value)
+  const iconOnly = triggerStyle === "icon" || (triggerStyle === "auto" && asSheet)
 
   const trigger = (
     <Button
       ref={triggerRef}
       variant="secondary"
+      size={iconOnly ? "icon" : "default"}
       iconLeft={<ListFilterIcon aria-hidden="true" />}
       className={cn(
-        "gap-2 px-4 aria-expanded:border-primary-pressed aria-expanded:text-primary-pressed",
+        iconOnly ? "relative" : "gap-2 px-4",
+        "aria-expanded:border-primary-pressed aria-expanded:text-primary-pressed",
         className
       )}
     >
-      {labels.trigger}
+      {iconOnly ? <span className="sr-only">{labels.trigger}</span> : labels.trigger}
       {/* Screen readers hear "Filters 2 applied". */}
       {count > 0 && (
         <span
           data-slot="filter-count"
-          className="grid h-5 min-w-8 place-items-center rounded-full bg-primary px-1.5 text-xs leading-4 font-semibold text-primary-foreground transition-colors duration-(--mz-duration-fast) ease-(--mz-easing-standard) group-aria-expanded/button:bg-primary-pressed motion-reduce:transition-none"
+          className={cn(
+            "grid h-5 place-items-center rounded-full bg-primary text-xs leading-4 font-semibold text-primary-foreground transition-colors duration-(--mz-duration-fast) ease-(--mz-easing-standard) group-aria-expanded/button:bg-primary-pressed motion-reduce:transition-none",
+            // 8 px outside the button, plus its 1 px border.
+            iconOnly ? "absolute -top-2.25 -right-2.25 min-w-5 px-1" : "min-w-8 px-1.5"
+          )}
         >
           {count}
         </span>

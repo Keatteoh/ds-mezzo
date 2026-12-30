@@ -68,6 +68,7 @@ const meta = preview.meta({
     open: { control: false },
     defaultOpen: { control: false },
     layout: { control: 'inline-radio', options: ['auto', 'popover', 'sheet'] },
+    trigger: { control: 'inline-radio', options: ['auto', 'label', 'icon'] },
   },
 })
 
@@ -92,6 +93,25 @@ export const TriggerActive = meta.story({
     await expect(trigger(canvasElement)).toHaveAccessibleName('Filters 4 applied')
   },
 })
+
+/** Kalka ListView / Phone: only the icon, with the count on its corner. The name is unchanged. */
+export const TriggerIcon = meta.story({
+  args: { value: designedFilters, trigger: 'icon' },
+  // The docs canvas is short: only the trigger matters here.
+  play: async ({ canvasElement }) => {
+    await expect(trigger(canvasElement)).toHaveAccessibleName('Filters 4 applied')
+    await expect(trigger(canvasElement).getBoundingClientRect().width).toBe(44)
+  },
+})
+
+export const TriggerIconNoFilters = meta.story({
+  args: { trigger: 'icon' },
+  play: async ({ canvasElement }) => {
+    await expect(trigger(canvasElement)).toHaveAccessibleName('Filters')
+  },
+})
+
+export const TriggerIconDark = meta.story({ ...TriggerIcon.input, globals: { theme: 'dark' } })
 
 /** Kalka FilterPanel / Desktop and Filter trigger / Open: the popover under the trigger. */
 export const Desktop = meta.story({
